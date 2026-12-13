@@ -501,15 +501,7 @@ h1,h2,h3,h4,.page-title h1,.panel h2,.card h3,.hero h1,
    </article>
   </div>
   <div class="panel command-roster"><h2 data-i18n="commandRosterTitle">주요 장성 명부</h2><p data-i18n="commandRosterIntro">흑색 연맹의 주요 군 지휘관.</p><div class="roster-list"><span><strong>알렉산드르 사하롭스키</strong><br>Александр Сахаровский</span><span><strong>유리 드로즈도프</strong><br>Юрий Дроздов</span><span><strong>알렉산드르 라자렌코</strong><br>Александр Лазаренко</span><span><strong>보리스 스테클랴르</strong><br>Борис Стекляр</span><span><strong>드미트리 토카레프</strong><br>Дмитрий Токарев</span><span><strong>예브게니 사빈체프</strong><br>Евгений Савинцев</span><span><strong>그리고리 보야리노프</strong><br>Григорий Бояринов</span><span><strong>니콜라이 두신</strong><br>Николай Душин</span><span><strong>빅토르 그리고리예프</strong><br>Виктор Григорьев</span><span><strong>안드레이 마트비옌코</strong><br>Андрей Матвиенко</span></div></div>
-  <div class="personnel-heading civilian-heading"><span class="role">CIVILIAN FILES</span><h2 data-i18n="civilianFilesTitle">민간인 기록</h2></div>
-  <div class="cards">
-   <article class="card person"><span class="role">CIVILIAN / OMSK</span><h3>안나 소콜로바<br><small>Анна Соколова</small></h3><p data-i18n="annaDesc">23세. 옴스크 중앙구에 거주하는 평범한 사무직 민간인. 전쟁과 국가 이념보다 자신의 일상과 가까운 사람들을 소중히 여긴다.</p></article>
-   <article class="card person"><span class="role">CIVILIAN / USER FILE</span><h3 data-i18n="userFile">방문자 기록</h3><p data-i18n="userDesc">안나의 오랜 친구. 이름과 세부 신상은 이용자 설정에 따라 달라지는 가변 기록입니다.</p></article>
-  </div>
-  <p class="notice" data-i18n="imageDisclaimer">※ 인물 초상은 TNO 팬 위키에 소개된 게임 이미지 자료를 사용합니다. 본 사이트는 비공식 팬메이드 프로젝트입니다.</p>
- </section>
-
- <section class="section" id="news">
+  <section class="section" id="news">
   <div class="page-title"><div class="kicker">06 / PUBLIC BULLETINS</div><h1 data-i18n="newsTitle">정부 공보</h1><p data-i18n="newsIntro">대시련 D−30 시점의 가상 공지 및 도시 소식.</p></div>
   <article class="panel">
    <div class="news-list">
@@ -629,26 +621,24 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 (function(){
  const soundButton=document.getElementById('soundToggle');
  let soundOn=true,audio=null,lastTick=0;
- function tick(){
-   if(!soundOn||!audio)return;
-   const now=audio.currentTime;if(now-lastTick<0.035)return;lastTick=now;
-   const osc=audio.createOscillator(),gain=audio.createGain();
-   osc.type='square';osc.frequency.setValueAtTime(1050+Math.random()*350,now);
-   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.003);gain.gain.exponentialRampToValueAtTime(.0001,now+.028);
-   osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+.03);
+ function getAudio(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC();}return audio;}
+ function tone(freq,duration,volume){
+  const ctx=getAudio();if(!ctx||ctx.state!=='running'||!soundOn)return;
+  const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type='square';osc.frequency.setValueAtTime(freq,now);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.004);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.005);
  }
+ function tick(){const ctx=getAudio();if(!soundOn||!ctx||ctx.state!=='running')return;const now=ctx.currentTime;if(now-lastTick<.035)return;lastTick=now;tone(1050+Math.random()*350,.025,.028);}
  window.playTypeTick=tick;
- function unlockAudio(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC();}if(audio&&audio.state==='suspended')audio.resume();}
- if(soundButton){
-   soundButton.addEventListener('click',function(){
-     const needsUnlock=!audio;
-     unlockAudio();
-     if(!needsUnlock)soundOn=!soundOn;
-     soundButton.setAttribute('aria-pressed',String(soundOn));
-     soundButton.textContent=soundOn?'♪ 타자기 소리 ON':'♪ 타자기 소리 OFF';
-   });
- }
- /* Text animation is handled only by the unified controller below. */
+ if(soundButton)soundButton.addEventListener('click',async()=>{
+  const ctx=getAudio();if(!ctx){soundButton.textContent='♪ 오디오를 지원하지 않음';return;}
+  if(ctx.state!=='running'){try{await ctx.resume();}catch(e){}soundOn=true;}
+  else soundOn=!soundOn;
+  soundButton.setAttribute('aria-pressed',String(soundOn));
+  soundButton.textContent=soundOn?'♪ 타자기 소리 ON':'♪ 타자기 소리 OFF';
+  if(soundOn)tone(1180,.05,.045);
+ });
 })();
 </script>
 
