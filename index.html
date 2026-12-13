@@ -659,17 +659,20 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
  };
  let enabled=false,lastKey=0,lastSpace=0;
  const pools={};
- Object.keys(urls).forEach(name=>{pools[name]=Array.from({length:4},()=>{const audio=new Audio(urls[name]);audio.preload='auto';audio.volume=.42;return audio;});});
+ Object.keys(urls).forEach(name=>{pools[name]=Array.from({length:8},()=>{const audio=new Audio(urls[name]);audio.preload='auto';audio.volume=.36;return audio;});});
  const cursors={key:0,forward:0,line:0,space:0};
  function playClip(name){
   if(!enabled)return;
   const now=performance.now();
-  if(name==='key'&&now-lastKey<48)return;
-  if(name==='space'&&now-lastSpace<110)return;
+  if(name==='key'&&now-lastKey<55)return;
+  if(name==='space'&&now-lastSpace<150)return;
   if(name==='key')lastKey=now;
   if(name==='space')lastSpace=now;
-  const pool=pools[name],audio=pool[cursors[name]++%pool.length];
-  try{audio.pause();audio.currentTime=0;const p=audio.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+  const pool=pools[name];
+  const audio=pool.find(item=>item.paused||item.ended);
+  // Never restart a sound that is still playing: let each original clip finish naturally.
+  if(!audio)return;
+  try{audio.currentTime=0;const p=audio.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
  }
  function ding(){
   if(!enabled)return;
@@ -694,7 +697,6 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
   button.addEventListener('click',()=>{
    enabled=!enabled;update();
    if(enabled){
-    try{const p=pools.key[0].play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
     // Do not restart the typewriter here: its restart routine clears text nodes first.
     // Sound begins with the next character while the current typing animation continues.
    }else{
