@@ -403,12 +403,20 @@ dateline:"1960年代 · 大試練 D−30",alert:"国家非常警戒態勢"
 }
 };
 let lang="ko";
+const koreanOriginals=new Map();
+document.querySelectorAll("[data-i18n]").forEach(el=>koreanOriginals.set(el,el.innerHTML));
+const koreanDateline=document.getElementById("dateline").textContent;
+const koreanAlert=document.getElementById("alert").textContent;
 function setLang(code){
  lang=code;document.documentElement.lang=code;
- document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[code][key])el.innerHTML=translations[code][key]});
- if(code!=="ko"){document.getElementById("dateline").textContent=translations[code].dateline;document.getElementById("alert").textContent=translations[code].alert;}
- else{document.getElementById("dateline").textContent="1960년대 · 대시련 D−30";document.getElementById("alert").textContent="국가 비상 경계 태세";}
- document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===code));
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(code==="ko"){if(koreanOriginals.has(el))el.innerHTML=koreanOriginals.get(el);}
+  else if(translations[code]&&translations[code][key])el.innerHTML=translations[code][key];
+ });
+ document.getElementById("dateline").textContent=code==="ko"?koreanDateline:translations[code].dateline;
+ document.getElementById("alert").textContent=code==="ko"?koreanAlert:translations[code].alert;
+ document.querySelectorAll(".lang button").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===code));
  const bootcopy=document.getElementById("bootcopy");
  const bootText=code==="en"?["This site is based on the fictional setting of the HOI4 mod The New Order: Last Days of Europe.","The events and records presented here are fictional alternate history, not real history.","This site does not support extremist ideologies.","FLASHING LIGHTS WARNING"]:code==="ja"?["本サイトはHOI4 MOD『The New Order: Last Days of Europe』の架空の世界観に基づいています。","掲載されている出来事や記録は実際の歴史ではなく、架空の歴史設定です。","本サイトはいかなる過激思想も支持しません。","点滅する画面にご注意ください"]:["본 사이트는 HOI4 모드 《The New Order: Last Days of Europe》의 가상 세계관을 바탕으로 제작되었습니다.","수록된 사건과 기록은 실제 역사가 아닙니다. 대체역사적 허구이며 게임 속 설정으로 이해해야 합니다.","본 사이트는 어떠한 극단주의 이념도 지지하지 않습니다.","점멸하는 화면 및 강한 시각 효과 주의"];
  bootcopy.innerHTML=bootText.map((t,i)=>`<p${i===3?' class="red"':''}>${t}</p>`).join("");
@@ -485,12 +493,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
    }
    step();
  }
- function startIntro(){
-   const lines=Array.from(document.querySelectorAll('#bootcopy p'));
-   lines.forEach((p,i)=>{p.dataset.typed='0';p.textContent=p.textContent;p.classList.remove('typing');});
-   let delay=180;
-   lines.forEach((p,i)=>{setTimeout(()=>{p.dataset.typed='0';typeElement(p,19);},delay);delay+=Math.min(1700,p.textContent.length*20+260);});
- }
+ function startIntro(){ /* replaced by unified clear-first animation */ }
  window.addEventListener('load',()=>{startIntro();});
  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{setTimeout(startIntro,30);}));
  document.querySelectorAll('.section.active .hero h1,.section.active .hero p').forEach((el,i)=>setTimeout(()=>typeElement(el,i?13:30),1800+i*700));
@@ -540,29 +543,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 <script>
 (function(){
  const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- function typeAll(container,delay=9){
-  if(!container)return;
-  const walker=document.createTreeWalker(container,NodeFilter.SHOW_TEXT,{
-   acceptNode(node){
-    const p=node.parentElement;
-    if(!p||!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-    if(p.closest('script,style,noscript,textarea,input,select,option,[aria-hidden="true"],.section:not(.active)'))return NodeFilter.FILTER_REJECT;
-    return NodeFilter.FILTER_ACCEPT;
-   }
-  });
-  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  const saved=nodes.map(n=>n.nodeValue);
-  nodes.forEach(n=>{n.nodeValue='';});
-  let ni=0,ci=0;
-  function step(){
-   if(ni>=nodes.length)return;
-   const value=saved[ni];
-   if(ci<value.length){nodes[ni].nodeValue+=value.charAt(ci++);setTimeout(step,delay+(value.charAt(ci-1)===' '?0:Math.random()*9));}
-   else{ni++;ci=0;setTimeout(step,22);}
-  }
-  if(reduced){nodes.forEach((n,i)=>n.nodeValue=saved[i]);return;}
-  step();
- }
+ function typeAll(container,delay=9){ /* replaced by unified clear-first animation */ }
  function animatePage(){
   const active=document.querySelector('.section.active');
   if(!active)return;
@@ -642,5 +623,42 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 })();
 </script>
 
+
+<script>
+/* Single animation controller: cancel previous run, clear text nodes, then type. */
+(function(){
+ let generation=0;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function run(){
+  const token=++generation;
+  const active=document.querySelector('.section.active');
+  const roots=[document.getElementById('bootcopy'),active].filter(Boolean);
+  const entries=[];
+  roots.forEach(root=>{
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   while(walker.nextNode()){
+    const node=walker.currentNode, parent=node.parentElement;
+    if(!parent||!node.nodeValue.trim()||parent.closest('button,input,textarea,select,script,style,[aria-hidden="true"]'))continue;
+    entries.push({node,value:node.nodeValue});
+   }
+  });
+  entries.forEach(x=>x.node.nodeValue='');
+  if(reduce){entries.forEach(x=>x.node.nodeValue=x.value);return;}
+  let n=0,pos=0;
+  function next(){
+   if(token!==generation||n>=entries.length)return;
+   const x=entries[n];
+   if(pos<x.value.length){x.node.nodeValue+=x.value[pos++];setTimeout(next,15+Math.random()*12);}
+   else{n++;pos=0;setTimeout(next,28);}
+  }
+  setTimeout(next,160);
+ }
+ window.restartArchiveTyping=run;
+ document.querySelectorAll('.lang button').forEach(btn=>btn.addEventListener('click',()=>setTimeout(run,0)));
+ document.querySelectorAll('nav [data-page]').forEach(btn=>btn.addEventListener('click',()=>setTimeout(run,150)));
+ const boot=document.getElementById('bootbtn'),skip=document.getElementById('bootskip');
+ [boot,skip].filter(Boolean).forEach(btn=>btn.addEventListener('click',()=>setTimeout(run,200)));
+})();
+</script>
 </body>
 </html>
