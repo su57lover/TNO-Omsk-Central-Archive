@@ -364,6 +364,17 @@ nav button,.lang button,.brand-title,.role,.tag,.statusbar,
 }
 </style>
 
+<style id="remove-negative-heading-inset">
+/* Headings must remain inside their containers; remove all negative left offsets. */
+h1,h2,h3,h4,.page-title h1,.panel h2,.card h3,.hero h1,
+.personnel-heading h2,.portrait-card h3,.command-roster h2 {
+ box-sizing:border-box!important;margin-left:0!important;margin-inline-start:0!important;
+ padding-left:0!important;padding-inline-start:0!important;text-indent:0!important;
+ clip-path:none!important;overflow:visible!important;max-width:100%;min-width:0;
+}
+.page-title,.panel,.card,.hero,.personnel-heading,.portrait-card,.command-roster{min-width:0}
+</style>
+
 </head>
 <body>
 <div class="boot" id="boot">
@@ -629,7 +640,13 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
  window.playTypeTick=tick;
  function unlockAudio(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC();}if(audio&&audio.state==='suspended')audio.resume();}
  if(soundButton){
-   soundButton.addEventListener('click',function(){unlockAudio();soundOn=!soundOn;soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.textContent=soundOn?'♪ 타자기 소리 ON':'♪ 타자기 소리 OFF';});
+   soundButton.addEventListener('click',function(){
+     const needsUnlock=!audio;
+     unlockAudio();
+     if(!needsUnlock)soundOn=!soundOn;
+     soundButton.setAttribute('aria-pressed',String(soundOn));
+     soundButton.textContent=soundOn?'♪ 타자기 소리 ON':'♪ 타자기 소리 OFF';
+   });
  }
  /* Text animation is handled only by the unified controller below. */
 })();
