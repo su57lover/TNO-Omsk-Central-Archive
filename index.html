@@ -695,7 +695,8 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
    enabled=!enabled;update();
    if(enabled){
     try{const p=pools.key[0].play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
-    if(window.restartArchiveTyping)window.restartArchiveTyping();
+    // Do not restart the typewriter here: its restart routine clears text nodes first.
+    // Sound begins with the next character while the current typing animation continues.
    }else{
     Object.values(pools).flat().forEach(audio=>{audio.pause();try{audio.currentTime=0;}catch(e){}});
     if(window.__omsKTypeAudio&&window.__omsKTypeAudio.state!=='closed')window.__omsKTypeAudio.suspend().catch(()=>{});
