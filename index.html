@@ -387,6 +387,16 @@ html[lang="en"] body, html[lang="en"] body * { font-family:"Aldrich",sans-serif 
 html[lang="ja"] body, html[lang="ja"] body * { font-family:"DotGothic16",sans-serif !important; }
 </style>
 
+<style id="territory-map-image-style">
+.territory-map-panel{grid-column:1/-1;min-width:0}
+.map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.map-heading h2{margin:4px 0 0}
+.map-live{flex:none;border:1px solid #287078;color:#7de9e8;padding:3px 8px;font:10px/1.4 monospace;letter-spacing:.08em}
+.territory-map-figure{margin:0;border:1px solid #1b555b;background:#02080b;overflow:hidden}
+.territory-map-figure img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#02080b}
+.territory-map-figure figcaption{padding:9px 12px;border-top:1px solid #16434a;color:#8daeb0;font-size:11px}
+@media(max-width:640px){.map-heading{align-items:flex-start}.territory-map-figure img{max-height:none}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -460,6 +470,13 @@ html[lang="ja"] body, html[lang="ja"] body * { font-family:"DotGothic16",sans-se
     <tr><th data-i18n="labelStatus">정세</th><td data-i18n="status">전시 동원 및 비상 경계</td></tr>
    </table></article>
    <article class="panel"><h2 data-i18n="territoryTitle">영토와 행정</h2><p data-i18n="territoryDesc">정부의 중심은 옴스크에 있으며, 서시베리아의 주요 행정·산업 거점과 교통망을 관리합니다. 전시 상황으로 인해 지방 행정기관의 권한과 일상 행정 절차는 중앙의 비상 지침에 따라 조정됩니다.</p><div class="notice" data-i18n="territoryNote">세부 경계와 행정 구역은 세계관 진행에 따라 달라질 수 있습니다.</div></article>
+   <article class="panel territory-map-panel">
+    <div class="map-heading"><div><span class="role">WEST SIBERIAN THEATER · REFERENCE MAP</span><h2 data-i18n="territoryMapTitle">서시베리아 지도</h2></div><span class="map-live">ARCHIVE IMAGE</span></div>
+    <figure class="territory-map-figure">
+     <img src="https://img.youtube.com/vi/rDgf0ADcYjg/hqdefault.jpg" alt="사용자가 제공한 유튜브 영상 썸네일 지도 이미지" loading="lazy" referrerpolicy="no-referrer">
+     <figcaption data-i18n="territoryMapCaption">제공된 영상 썸네일을 지도 참고 이미지로 수록했습니다.</figcaption>
+    </figure>
+   </article>
   </div>
  </section>
 
@@ -546,6 +563,7 @@ overviewTitle:"STATE OVERVIEW",overviewDesc:"Following the reunification of Russ
 statEra:"ERA",statTrial:"UNTIL THE GREAT TRIAL",statCapital:"CENTRAL CITY",notice:"A fan-made fictional government portal for TNO roleplay. This is not an official in-game website.",
 latestTitle:"LATEST BULLETINS",news1:"Nationwide alert status raised",news1d:"Access procedures and civil defense notices have been reinforced.",news2:"Underground shelter inspection notice",news2d:"Civilian shelter zones and emergency supplies are being reviewed.",news3:"Changes to public office hours",news3d:"Some public services have been adjusted under emergency administration.",ticker:"PUBLIC BROADCAST — Citizens are advised to follow official announcements and remain calm. · CENTRAL ARCHIVE · GREAT TRIAL D−30 · ",
 stateTitle:"State Information",stateIntro:"Administrative overview and general profile of the West Siberian Provisional Authority.",basicTitle:"Basic Information",labelOfficial:"Official designation",official:"West Siberian Provisional Authority",labelCommon:"Common names",common:"Omsk / Siberian Black League",labelCapital:"Central city",labelLanguage:"Language",russian:"Russian",labelCurrency:"Currency",ruble:"Ruble",labelStatus:"Current status",status:"Wartime mobilization and heightened alert",territoryTitle:"Territory and Administration",territoryDesc:"The government is centered in Omsk and administers major western Siberian administrative, industrial, and transport centers. Due to wartime conditions, local administrative authority and ordinary procedures are adjusted under central emergency directives.",territoryNote:"Exact borders and administrative divisions may vary as the roleplay setting develops.",
+territoryMapTitle:"Western Siberia Map",territoryMapCaption:"The supplied video thumbnail is included as a map reference image.",
 historyTitle:"Historical Records",historyIntro:"From the collapse of Russia to the eve of the Great Trial.",hist1:"Fragmentation of Western Siberia",hist1d:"Following the Soviet collapse and German invasion, power across Russia fragmented, and Western Siberia became a contested region.",hist2:"Omsk seized",hist2d:"The All-Russian Black League, centered around Dmitry Karbyshev, seized power in Omsk and established a militarized state.",hist3:"Construction of a fortress city",hist3d:"Industrialization and fortification advanced, while the military and state institutions gained influence over society.",hist4:"Rise of Yazov and the officer clique",hist4d:"After a leadership transition and internal power struggles, Dmitry Yazov and the officer clique increased their influence, further militarizing the regime.",hist5:"Preparing for the final trial",hist5d:"After reunifying Russia, the government adopted the designation West Siberian Provisional Authority and prepared for the final confrontation with Germany.",
 govTitle:"Government and Administration",govIntro:"Central administration operating under wartime conditions.",gov1:"Central Leadership",gov1d:"Determines the strategic direction and wartime policies of the state, overseeing major administrative bodies.",gov2:"Officer Clique",gov2d:"A power bloc exercising strong influence over military and security affairs.",gov3:"Civil Administration",gov3d:"Responsible for rationing, transport, public facilities, and civil defense.",govCautionTitle:"Administrative Notice",govCaution:"The administrative structure and bulletins on this site are fictional roleplay materials. Specific offices and officials may be added as the story develops.",
 milTitle:"Defense and Emergency Preparedness",milIntro:"National alert conditions and civilian safety information ahead of the Great Trial.",milPostureTitle:"National Alert Posture",milPosture:"Security has been reinforced around major infrastructure and transport hubs. Operational military details are excluded from public records; civilian safety notices are distributed through official bulletins.",shelterTitle:"Civil Defense and Shelters",shelterDesc:"The government is preparing underground shelters and emergency supply systems for worst-case scenarios, including the possibility of nuclear war. Residents are directed to consult official local evacuation notices.",milNotice:"This section is fictional worldbuilding and does not replace real emergency guidance.",
@@ -561,6 +579,7 @@ overviewTitle:"国家概要",overviewDesc:"ロシア統一後、シベリア黒�
 statEra:"時代",statTrial:"大試練まで",statCapital:"中心都市",notice:"TNOのロールプレイ用に制作されたファンメイドの架空政府ポータルです。公式ゲームサイトではありません。",
 latestTitle:"最新公報",news1:"全国警戒態勢の引き上げ",news1d:"主要施設の出入手続きと民間防衛案内が強化されました。",news2:"地下避難施設の点検公告",news2d:"市民避難区域と緊急物資の状況を再点検します。",news3:"公共機関の営業時間変更",news3d:"非常行政体制に伴い、一部の窓口業務が変更されます。",ticker:"政府放送 — 市民の皆様は公式発表を確認し、冷静に行動してください。 · 中央記録保管所 · 大試練 D−30 · ",
 stateTitle:"国家情報",stateIntro:"西シベリア暫定政府の行政概要と国家プロフィール。",basicTitle:"基本情報",labelOfficial:"正式名称",official:"西シベリア暫定政府",labelCommon:"通称",common:"オムスク / シベリア黒連盟",labelCapital:"中心都市",labelLanguage:"公用語",russian:"ロシア語",labelCurrency:"通貨",ruble:"ルーブル",labelStatus:"情勢",status:"戦時動員・警戒態勢強化",territoryTitle:"領土と行政",territoryDesc:"政府の中心はオムスクにあり、西シベリアの主要な行政・産業・交通拠点を管理しています。戦時状況により、地方行政機関の権限と通常の行政手続きは中央の非常指針に従って調整されます。",territoryNote:"詳細な境界と行政区分はロールプレイの進行に応じて変わる場合があります。",
+territoryMapTitle:"西シベリア地図",territoryMapCaption:"提供された動画サムネイルを地図の参考画像として掲載しています。",
 historyTitle:"歴史記録",historyIntro:"ソ連崩壊から大試練を目前に控えた現在まで。",hist1:"西シベリアの分裂",hist1d:"ソ連崩壊とドイツの侵攻後、ロシア各地の権力は分裂し、西シベリアも諸勢力の争奪地となりました。",hist2:"オムスクの掌握",hist2d:"ドミトリー・カルビシェフを中心とする全ロシア黒連盟がオムスクで権力を掌握し、軍事国家体制を築きました。",hist3:"要塞都市の建設",hist3d:"工業化と要塞化が進み、軍と国家機関は社会全体に強い影響力を持つようになりました。",hist4:"ヤゾフと将校団の台頭",hist4d:"指導部の交代と権力闘争を経て、ドミトリー・ヤゾフと将校団の影響力が増し、体制はさらに軍事化されました。",hist5:"最終決戦を前に",hist5d:"ロシア統一後、政府は西シベリア暫定政府の名称を使用し、ドイツとの最終決戦に備えています。",
 govTitle:"政府と行政",govIntro:"戦時体制下で運営される中央行政機構。",gov1:"中央指導部",gov1d:"国家の戦略方針と戦時政策を決定し、主要行政機関を統括します。",gov2:"将校団",gov2d:"軍事・安全保障分野で強い影響力を持つ権力集団です。",gov3:"民間行政",gov3d:"配給、交通、公共施設、民間防衛など市民生活に関わる業務を担当します。",govCautionTitle:"行政公告",govCaution:"本サイトの行政組織と公報はロールプレイ用の架空資料です。物語の進行に応じて役職や担当者が追加される場合があります。",
 milTitle:"国防と緊急対策",milIntro:"大試練を前にした国家警戒状況と市民向け安全情報。",milPostureTitle:"国家警戒態勢",milPosture:"主要インフラと交通拠点の警備が強化されています。軍事作戦の詳細は公開記録から除外され、市民向けの安全案内は公式公報を通じて提供されます。",shelterTitle:"民間防衛と避難施設",shelterDesc:"政府は核戦争の可能性を含む最悪の事態に備え、地下避難施設と緊急物資体制を準備しています。市民は地域の公式避難案内を確認してください。",milNotice:"この項目は架空の世界設定であり、実際の災害対応指針に代わるものではありません。",
