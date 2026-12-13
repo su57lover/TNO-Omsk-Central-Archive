@@ -276,6 +276,37 @@ h1,h2,h3,.hero h1,.page-title h1,.panel h2,.card h3{font-family:'IBM Plex Mono',
 @media(max-width:620px){.omsk-seal{width:72px;height:52px;flex-basis:72px}.brand{min-width:0;gap:9px}.brand-title{min-width:0;letter-spacing:.025em}.page-title{padding-left:20px;padding-right:16px}.page-title h1{font-size:clamp(25px,7vw,32px);letter-spacing:0}}
 
 </style>
+
+<style id="mobile-text-clipping-fix">
+/* Global mobile glyph clipping guard */
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+main,.section,.section.active,.page-title,.panel,.card,.portrait-card,.hero,
+.head,.brand,nav,.lang,.grid,.cols,.cards,.stats{min-width:0}
+h1,h2,h3,h4,.page-title h1,.panel h2,.card h3,.hero h1,
+.personnel-heading h2,.portrait-card h3{
+  display:block;max-width:100%;min-width:0;
+  overflow:visible!important;clip-path:none!important;
+  text-indent:0!important;white-space:normal;
+  overflow-wrap:anywhere;word-break:keep-all;
+  padding-left:.2em!important;margin-left:-.2em!important;
+  padding-right:.12em;line-height:1.42;
+}
+.page-title,.panel,.card,.portrait-card,.hero{overflow:visible}
+.page-title{padding-left:clamp(16px,4vw,24px);padding-right:clamp(16px,4vw,24px)}
+nav button,.lang button,.brand-title,.role,.tag,.statusbar,
+.archive-item,.archive-item small,.roster-list span,
+.data-table th,.data-table td{
+  min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+@media(max-width:620px){
+  main{padding-left:16px!important;padding-right:16px!important}
+  .page-title h1,.panel h2,.card h3,.hero h1{font-size:clamp(21px,6.2vw,27px)}
+  .head{padding-left:14px!important;padding-right:14px!important}
+  nav button{white-space:normal;line-height:1.4}
+  .portrait-card h3{font-size:19px}
+}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
