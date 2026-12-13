@@ -657,11 +657,12 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
   line:'https://blog.kakaocdn.net/dna/pT8Nk/btqHzEIEtlC/AAAAAAAAAAAAAAAAAAAAAJFBOwlq9ZhfLqkpSK9scKMmEyzslAKjjR5GiKMakz_x/typewriter-line-break-1.mp3?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=BthQ8rP8Cql%2B%2Bh7HMVC0iQvktg%3D&attach=1&knm=tfile.mp3',
   space:'https://blog.kakaocdn.net/dna/coN4fO/btqHBR78LYy/AAAAAAAAAAAAAAAAAAAAADvCkbLjuoZCBK5C-ZhCfIObdRACsE20wa91JzRW7f9B/typewriter-space-bar-1.mp3?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=OIT%2F5RZi3KnKwHILnU56PxvsQjc%3D&attach=1&knm=tfile.mp3'
  };
- let enabled=false,lastKey=0,lastSpace=0;
+ let enabled=false;
  const pools={},active=new Set(),fadeJobs=new Map();
  Object.keys(urls).forEach(name=>{
-  pools[name]=Array.from({length:6},()=>{
-   const audio=new Audio(urls[name]);audio.preload='auto';audio.volume=.25;return audio;
+  const count=name==='key'?12:6;
+  pools[name]=Array.from({length:count},()=>{
+   const audio=new Audio(urls[name]);audio.preload='auto';audio.volume=.25;audio.load();return audio;
   });
  });
  function fadeOut(audio,duration){
@@ -682,23 +683,19 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
  function stopAll(){active.forEach(audio=>fadeOut(audio,160));}
  function playClip(name){
   if(!enabled)return;
-  const now=performance.now();
-  if(name==='key'&&now-lastKey<65)return;
-  if(name==='space'&&now-lastSpace<140)return;
-  if(name==='key')lastKey=now;
-  if(name==='space')lastSpace=now;
   const audio=pools[name]&&pools[name].find(item=>item.paused||item.ended);
-  if(!audio)return;
-  // Fade the previous keystroke before it can build into a long overlapping tail.
-  active.forEach(previous=>fadeOut(previous,45));
+  if(!audio)return; // Never queue an old keystroke: a missed sound must not play late.
+  // Fade only the previous short key accents; paragraph and space sounds keep their own identity.
+  if(name==='key')active.forEach(previous=>{if(previous.dataset&&previous.dataset.kind==='key')fadeOut(previous,28);});
   audio.volume=.25;
+  if(audio.dataset)audio.dataset.kind=name;
   try{
    audio.currentTime=0;active.add(audio);
    const result=audio.play();
    if(result&&result.catch)result.catch(()=>active.delete(audio));
   }catch(e){active.delete(audio);}
   audio.onended=()=>{active.delete(audio);const timer=fadeJobs.get(audio);if(timer)clearInterval(timer);fadeJobs.delete(audio);audio.volume=.25;};
-  if(name==='key'||name==='space')setTimeout(()=>fadeOut(audio,65),105);
+  if(name==='key'||name==='space')setTimeout(()=>fadeOut(audio,55),85);
  }
  window.stopTypeSounds=stopAll;
  window.playTypeTick=()=>playClip('key');
