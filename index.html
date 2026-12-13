@@ -445,7 +445,7 @@ html[lang="ja"] body, html[lang="ja"] body * { font-family:"DotGothic16",sans-se
    <p>본 사이트는 어떠한 극단주의 이념도 지지하지 않습니다.</p>
    <p class="red">점멸하는 화면 및 강한 시각 효과 주의</p>
   </div>
-  <div class="boot-actions"><button class="boot-btn" id="bootbtn" type="button" onclick="document.getElementById('boot').classList.add('done')">확인하고 계속</button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">♪ 타자기 소리 ON</button></div><button class="boot-skip" id="bootskip" type="button" onclick="document.getElementById('boot').classList.add('done')">[ INTRO 건너뛰기 / SKIP INTRO ]</button>
+  <div class="boot-actions"><button class="boot-btn" id="bootbtn" type="button" onclick="document.getElementById('boot').classList.add('done')">확인하고 계속</button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">♪ 타자기 소리 ON</button><button class="sound-toggle" id="bgmToggle" type="button" aria-pressed="false">♫ 배경음악: OFF</button></div><button class="boot-skip" id="bootskip" type="button" onclick="document.getElementById('boot').classList.add('done')">[ INTRO 건너뛰기 / SKIP INTRO ]</button>
  </div>
 </div>
 <header>
@@ -637,7 +637,7 @@ html[lang="ja"] body, html[lang="ja"] body * { font-family:"DotGothic16",sans-se
 </main>
 <section class="soundcloud-bgm" aria-label="Archive background music">
  <h2 class="bgm-heading">ARCHIVE BACKGROUND MUSIC</h2>
- <iframe title="Ayden George - Our Final War on SoundCloud" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fza-ki-15226225%2Fayden-george-our-final-war&color=%23c6a76a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
+ <iframe id="soundcloudPlayer" title="Ayden George - Our Final War on SoundCloud" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fza-ki-15226225%2Fayden-george-our-final-war&color=%23c6a76a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
  <p class="bgm-note">재생 버튼을 눌러 음악을 시작하세요. 외부 SoundCloud 플레이어를 사용합니다.</p>
 </section>
 <footer>WEST SIBERIAN PROVISIONAL AUTHORITY · CENTRAL ARCHIVE<br>FAN-MADE FICTIONAL PROJECT BASED ON TNO · NOT AN OFFICIAL WEBSITE</footer>
@@ -736,6 +736,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 </script>
 
 
+<script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
 (function(){
  const button=document.getElementById('soundToggle');
@@ -796,6 +797,30 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 })();
 </script>
 
+
+
+<script>
+(function(){
+ const button=document.getElementById('bgmToggle');
+ const frame=document.getElementById('soundcloudPlayer');
+ if(!button||!frame||!window.SC||!SC.Widget)return;
+ const widget=SC.Widget(frame);
+ let enabled=false,ready=false;
+ function update(){
+  button.setAttribute('aria-pressed',String(enabled));
+  button.textContent=enabled?'♫ 배경음악: ON':'♫ 배경음악: OFF';
+ }
+ widget.bind(SC.Widget.Events.READY,function(){
+  ready=true;
+  if(enabled)widget.play();else widget.pause();
+ });
+ button.addEventListener('click',function(){
+  enabled=!enabled;update();
+  if(ready){if(enabled)widget.play();else widget.pause();}
+ });
+ update();
+})();
+</script>
 
 <script>
 (function(){
