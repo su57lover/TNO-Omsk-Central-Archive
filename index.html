@@ -657,23 +657,48 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
   line:'https://blog.kakaocdn.net/dna/pT8Nk/btqHzEIEtlC/AAAAAAAAAAAAAAAAAAAAAJFBOwlq9ZhfLqkpSK9scKMmEyzslAKjjR5GiKMakz_x/typewriter-line-break-1.mp3?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=BthQ8rP8Cql%2B%2Bh7HMVC0iQvktg%3D&attach=1&knm=tfile.mp3',
   space:'https://blog.kakaocdn.net/dna/coN4fO/btqHBR78LYy/AAAAAAAAAAAAAAAAAAAAADvCkbLjuoZCBK5C-ZhCfIObdRACsE20wa91JzRW7f9B/typewriter-space-bar-1.mp3?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=OIT%2F5RZi3KnKwHILnU56PxvsQjc%3D&attach=1&knm=tfile.mp3'
  };
- let enabled=false,activeAudio=null,lastKey=0,lastSpace=0;
- const clips={};
- Object.keys(urls).forEach(name=>{const audio=new Audio(urls[name]);audio.preload='auto';audio.volume=.36;clips[name]=audio;});
- function stopAll(){
-  if(activeAudio){activeAudio.pause();try{activeAudio.currentTime=0;}catch(e){}activeAudio=null;}
-  if(window.__omsKTypeAudio&&window.__omsKTypeAudio.state!=='closed')window.__omsKTypeAudio.suspend().catch(()=>{});
+ let enabled=false,lastKey=0,lastSpace=0;
+ const pools={},active=new Set(),fadeJobs=new Map();
+ Object.keys(urls).forEach(name=>{
+  pools[name]=Array.from({length:6},()=>{
+   const audio=new Audio(urls[name]);audio.preload='auto';audio.volume=.25;return audio;
+  });
+ });
+ function fadeOut(audio,duration){
+  if(!audio||audio.paused||audio.ended)return;
+  const old=fadeJobs.get(audio);if(old)clearInterval(old);
+  const startVolume=audio.volume,startTime=performance.now();
+  const timer=setInterval(()=>{
+   const progress=Math.min(1,(performance.now()-startTime)/duration);
+   audio.volume=startVolume*(1-progress);
+   if(progress>=1){
+    clearInterval(timer);fadeJobs.delete(audio);
+    audio.pause();try{audio.currentTime=0;}catch(e){}
+    audio.volume=.25;active.delete(audio);
+   }
+  },16);
+  fadeJobs.set(audio,timer);
  }
+ function stopAll(){active.forEach(audio=>fadeOut(audio,160));}
  function playClip(name){
-  if(!enabled||(activeAudio&&!activeAudio.paused&&!activeAudio.ended))return;
+  if(!enabled)return;
   const now=performance.now();
-  if(name==='key'&&now-lastKey<75)return;
-  if(name==='space'&&now-lastSpace<180)return;
-  if(name==='key')lastKey=now;if(name==='space')lastSpace=now;
-  const audio=clips[name];if(!audio)return;activeAudio=audio;
-  try{audio.currentTime=0;const p=audio.play();if(p&&p.catch)p.catch(()=>{if(activeAudio===audio)activeAudio=null;});}
-  catch(e){activeAudio=null;}
-  audio.onended=()=>{if(activeAudio===audio)activeAudio=null;};
+  if(name==='key'&&now-lastKey<65)return;
+  if(name==='space'&&now-lastSpace<140)return;
+  if(name==='key')lastKey=now;
+  if(name==='space')lastSpace=now;
+  const audio=pools[name]&&pools[name].find(item=>item.paused||item.ended);
+  if(!audio)return;
+  // Fade the previous keystroke before it can build into a long overlapping tail.
+  active.forEach(previous=>fadeOut(previous,45));
+  audio.volume=.25;
+  try{
+   audio.currentTime=0;active.add(audio);
+   const result=audio.play();
+   if(result&&result.catch)result.catch(()=>active.delete(audio));
+  }catch(e){active.delete(audio);}
+  audio.onended=()=>{active.delete(audio);const timer=fadeJobs.get(audio);if(timer)clearInterval(timer);fadeJobs.delete(audio);audio.volume=.25;};
+  if(name==='key'||name==='space')setTimeout(()=>fadeOut(audio,65),105);
  }
  window.stopTypeSounds=stopAll;
  window.playTypeTick=()=>playClip('key');
