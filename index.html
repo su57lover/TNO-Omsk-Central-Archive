@@ -473,6 +473,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
    gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.003);gain.gain.exponentialRampToValueAtTime(.0001,now+.028);
    osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+.03);
  }
+ window.playTypeTick=tick;
  function unlockAudio(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC();}if(audio&&audio.state==='suspended')audio.resume();}
  if(soundButton){
    soundButton.addEventListener('click',function(){unlockAudio();soundOn=!soundOn;soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.textContent=soundOn?'♪ 타자기 소리 ON':'♪ 타자기 소리 OFF';});
@@ -540,125 +541,65 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 </script>
 
 
-<script>
-(function(){
- const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- function typeAll(container,delay=9){ /* replaced by unified clear-first animation */ }
- function animatePage(){
-  const active=document.querySelector('.section.active');
-  if(!active)return;
-  typeAll(active,8);
- }
- addEventListener('load',()=>{
-  if(reduced)return;
-  const intro=document.getElementById('bootcopy');
-  if(intro){
-   const ps=[...intro.querySelectorAll('p')], originals=ps.map(p=>p.textContent);
-   ps.forEach(p=>{p.textContent='';p.classList.add('typing');});
-   let index=0,letter=0;
-   function introStep(){
-    if(index>=ps.length){ps.forEach(p=>p.classList.remove('typing'));return;}
-    if(letter<originals[index].length){ps[index].textContent+=originals[index].charAt(letter++);setTimeout(introStep,17);}
-    else{ps[index].classList.remove('typing');index++;letter=0;setTimeout(introStep,220);}
-   }
-   setTimeout(introStep,350);
-  }
- });
- const boot=document.getElementById('bootbtn');
- if(boot)boot.addEventListener('click',()=>setTimeout(animatePage,700));
- const skip=document.getElementById('bootskip');
- if(skip)skip.addEventListener('click',()=>setTimeout(animatePage,80));
- document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>setTimeout(animatePage,130)));
- document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(animatePage,120)));
-})();
-</script>
 
-<script>
-/* Reliable language switching + true clear-then-type animation */
-(function(){
- let runId=0;
- const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
- function clearAndRetype(){
-  const id=++runId;
-  const roots=[document.getElementById('bootcopy'),document.querySelector('.section.active')].filter(Boolean);
-  const nodes=[];
-  roots.forEach(root=>{
-   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
-    acceptNode(node){
-     const p=node.parentElement;
-     if(!p||!node.nodeValue.length)return NodeFilter.FILTER_REJECT;
-     if(p.closest('script,style,noscript,input,textarea,select,button,[aria-hidden="true"]'))return NodeFilter.FILTER_REJECT;
-     return NodeFilter.FILTER_ACCEPT;
-    }
-   });
-   while(walker.nextNode())nodes.push({node:walker.currentNode,text:walker.currentNode.nodeValue});
-  });
-  /* First erase every visible text node in one synchronous pass. */
-  nodes.forEach(x=>{x.node.nodeValue='';});
-  if(reduced){nodes.forEach(x=>{x.node.nodeValue=x.text;});return;}
-  let ni=0,ci=0;
-  function typeNext(){
-   if(id!==runId||ni>=nodes.length)return;
-   const item=nodes[ni];
-   if(ci<item.text.length){
-    item.node.nodeValue+=item.text.charAt(ci++);
-    const ch=item.text.charAt(ci-1);
-    setTimeout(typeNext,ch===' '?7:14+Math.random()*9);
-   }else{ni++;ci=0;setTimeout(typeNext,35);}
-  }
-  setTimeout(typeNext,180);
- }
- window.restartArchiveTyping=clearAndRetype;
- /* The language buttons update translations first; this listener runs after them. */
- document.querySelectorAll('.lang button').forEach(button=>{
-  button.addEventListener('click',()=>setTimeout(clearAndRetype,0));
- });
- /* Page navigation and initial entry also use the same clear-first behavior. */
- document.querySelectorAll('nav [data-page]').forEach(button=>{
-  button.addEventListener('click',()=>setTimeout(clearAndRetype,180));
- });
- const enter=document.getElementById('bootbtn');
- const skip=document.getElementById('bootskip');
- [enter,skip].filter(Boolean).forEach(button=>button.addEventListener('click',()=>setTimeout(clearAndRetype,260)));
-})();
-</script>
+
+
+
+
 
 
 <script>
-/* Single animation controller: cancel previous run, clear text nodes, then type. */
+/* One clear-first typewriter controller for language and page changes. */
 (function(){
  let generation=0;
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- function run(){
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function animateVisibleText(){
   const token=++generation;
-  const active=document.querySelector('.section.active');
-  const roots=[document.getElementById('bootcopy'),active].filter(Boolean);
+  const boot=document.getElementById('boot');
+  const introVisible=boot&&!boot.classList.contains('done');
+  const root=introVisible?document.getElementById('bootcopy'):document.querySelector('.section.active');
+  if(!root)return;
   const entries=[];
-  roots.forEach(root=>{
-   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-   while(walker.nextNode()){
-    const node=walker.currentNode, parent=node.parentElement;
-    if(!parent||!node.nodeValue.trim()||parent.closest('button,input,textarea,select,script,style,[aria-hidden="true"]'))continue;
-    entries.push({node,value:node.nodeValue});
-   }
-  });
-  entries.forEach(x=>x.node.nodeValue='');
-  if(reduce){entries.forEach(x=>x.node.nodeValue=x.value);return;}
-  let n=0,pos=0;
-  function next(){
-   if(token!==generation||n>=entries.length)return;
-   const x=entries[n];
-   if(pos<x.value.length){x.node.nodeValue+=x.value[pos++];setTimeout(next,15+Math.random()*12);}
-   else{n++;pos=0;setTimeout(next,28);}
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+   const node=walker.currentNode,parent=node.parentElement;
+   if(!parent||!node.nodeValue.length)continue;
+   if(parent.closest('button,input,textarea,select,script,style,noscript,[hidden],[aria-hidden="true"]'))continue;
+   entries.push({node,value:node.nodeValue});
   }
-  setTimeout(next,160);
+  // Clear every text node first, before the first character is retyped.
+  entries.forEach(item=>{item.node.nodeValue='';});
+  if(reduced){entries.forEach(item=>{item.node.nodeValue=item.value;});return;}
+  let index=0,offset=0;
+  function typeNext(){
+   if(token!==generation||index>=entries.length)return;
+   const item=entries[index];
+   if(offset<item.value.length){
+    const ch=item.value.charAt(offset++);
+    item.node.nodeValue+=ch;
+    if(ch.trim()&&window.playTypeTick)window.playTypeTick();
+    setTimeout(typeNext,ch===' '?8:17);
+   }else{
+    index++;offset=0;
+    setTimeout(typeNext,32);
+   }
+  }
+  setTimeout(typeNext,120);
  }
- window.restartArchiveTyping=run;
- document.querySelectorAll('.lang button').forEach(btn=>btn.addEventListener('click',()=>setTimeout(run,0)));
- document.querySelectorAll('nav [data-page]').forEach(btn=>btn.addEventListener('click',()=>setTimeout(run,150)));
- const boot=document.getElementById('bootbtn'),skip=document.getElementById('bootskip');
- [boot,skip].filter(Boolean).forEach(btn=>btn.addEventListener('click',()=>setTimeout(run,200)));
+ window.restartArchiveTyping=animateVisibleText;
+ document.querySelectorAll('.lang button').forEach(button=>{
+  button.addEventListener('click',()=>setTimeout(animateVisibleText,0));
+ });
+ document.querySelectorAll('nav [data-page]').forEach(button=>{
+  button.addEventListener('click',()=>setTimeout(animateVisibleText,120));
+ });
+ ['bootbtn','bootskip'].forEach(id=>{
+  const button=document.getElementById(id);
+  if(button)button.addEventListener('click',()=>setTimeout(animateVisibleText,180));
+ });
+ window.addEventListener('load',()=>setTimeout(animateVisibleText,220));
 })();
 </script>
+
 </body>
 </html>
