@@ -631,27 +631,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
  if(soundButton){
    soundButton.addEventListener('click',function(){unlockAudio();soundOn=!soundOn;soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.textContent=soundOn?'♪ 타자기 소리 ON':'♪ 타자기 소리 OFF';});
  }
- function typeElement(el, speed){
-   if(!el||el.dataset.typed==='1')return;
-   const original=el.innerHTML;
-   if(original.indexOf('<')!==-1 && !/^<br/.test(original)) {
-     const holder=document.createElement('div');holder.innerHTML=original;
-     if(holder.querySelector('*'))return;
-   }
-   const text=el.textContent;el.dataset.typed='1';el.textContent='';el.classList.add('typing');
-   let i=0;
-   function step(){
-     if(!el.isConnected)return;
-     if(i<text.length){el.textContent+=text.charAt(i++);if(text.charAt(i-1).trim())tick();setTimeout(step,speed+(Math.random()*18));}
-     else{el.classList.remove('typing');}
-   }
-   step();
- }
- function startIntro(){ /* replaced by unified clear-first animation */ }
- window.addEventListener('load',()=>{startIntro();});
- document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{setTimeout(startIntro,30);}));
- document.querySelectorAll('.section.active .hero h1,.section.active .hero p').forEach((el,i)=>setTimeout(()=>typeElement(el,i?13:30),1800+i*700));
- document.querySelectorAll('nav [data-page]').forEach(b=>b.addEventListener('click',()=>{setTimeout(()=>{const section=document.querySelector('.section.active');if(!section)return;section.querySelectorAll('.page-title h1,.page-title p').forEach((el,i)=>{el.dataset.typed='0';typeElement(el,18);});},120);}));
+ /* Text animation is handled only by the unified controller below. */
 })();
 </script>
 
