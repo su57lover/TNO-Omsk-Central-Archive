@@ -631,51 +631,56 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 
 <script>
 (function(){
- const soundButton=document.getElementById('soundToggle');
- let soundEnabled=false,audio=null,lastTick=0;
- function getAudio(){
-  if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC();}
-  return audio;
+ const button=document.getElementById('soundToggle');
+ const urls={
+  key:'https://blog.kakaocdn.net/dna/bdGwtm/btqHEehG7m6/AAAAAAAAAAAAAAAAAAAAAJjMFehE18a57LKNTRgBr2x-gVHb2y2-DYoafNu1i02O/typewriter-1.mp3?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=MwZiC3wPkp7YQMVL44UD6AaNThQ%3D&attach=1&knm=tfile.mp3',
+  forward:'https://blog.kakaocdn.net/dna/cTXxDF/btqHAWaXEHz/AAAAAAAAAAAAAAAAAAAAALuhDzTqmGwWNkOax5ZlWXVQwa3hku3CYhj2F2p8TQue/typewriter-forward-1.mp3?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=IEqS48TTRR7%2FBn%2BXwp8qV5BMOBc%3D&attach=1&knm=tfile.mp3',
+  line:'https://blog.kakaocdn.net/dna/pT8Nk/btqHzEIEtlC/AAAAAAAAAAAAAAAAAAAAAJFBOwlq9ZhfLqkpSK9scKMmEyzslAKjjR5GiKMakz_x/typewriter-line-break-1.mp3?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=BthQ8rP8Cql%2B%2Bh7HMVC0iQvktg%3D&attach=1&knm=tfile.mp3',
+  space:'https://blog.kakaocdn.net/dna/coN4fO/btqHBR78LYy/AAAAAAAAAAAAAAAAAAAAADvCkbLjuoZCBK5C-ZhCfIObdRACsE20wa91JzRW7f9B/typewriter-space-bar-1.mp3?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=OIT%2F5RZi3KnKwHILnU56PxvsQjc%3D&attach=1&knm=tfile.mp3'
+ };
+ let enabled=false,lastKey=0,lastSpace=0;
+ const pools={};
+ Object.keys(urls).forEach(name=>{pools[name]=Array.from({length:4},()=>{const audio=new Audio(urls[name]);audio.preload='auto';audio.volume=.42;return audio;});});
+ const cursors={key:0,forward:0,line:0,space:0};
+ function playClip(name){
+  if(!enabled)return;
+  const now=performance.now();
+  if(name==='key'&&now-lastKey<48)return;
+  if(name==='space'&&now-lastSpace<110)return;
+  if(name==='key')lastKey=now;
+  if(name==='space')lastSpace=now;
+  const pool=pools[name],audio=pool[cursors[name]++%pool.length];
+  try{audio.pause();audio.currentTime=0;const p=audio.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
  }
- function tone(freq,duration,volume,type='square'){
-  const ctx=getAudio();if(!ctx||ctx.state!=='running'||!soundEnabled)return;
-  const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.type=type;osc.frequency.setValueAtTime(freq,now);
-  gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(volume,now+.005);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
-  osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.01);
+ function ding(){
+  if(!enabled)return;
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{
+   const ctx=window.__omsKTypeAudio||(window.__omsKTypeAudio=new AC());
+   if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+   const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(1046,now);osc.frequency.setValueAtTime(1318,now+.11);
+   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.28);
+   osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+.3);
+  }catch(e){}
  }
- function tick(){
-  const ctx=getAudio();if(!soundEnabled||!ctx||ctx.state!=='running')return;
-  const now=ctx.currentTime;if(now-lastTick<.045)return;lastTick=now;
-  tone(1150+Math.random()*260,.028,.035,'square');
- }
- function sentenceDing(){
-  const ctx=getAudio();if(!soundEnabled||!ctx||ctx.state!=='running')return;
-  tone(1046,.16,.055,'sine');
-  setTimeout(()=>tone(1318,.20,.045,'sine'),85);
- }
- window.playTypeTick=tick;
- window.playSentenceDing=sentenceDing;
- function updateButton(){
-  if(!soundButton)return;
-  soundButton.setAttribute('aria-pressed',String(soundEnabled));
-  soundButton.textContent=soundEnabled?'♪ 소리 끄기':'♪ 소리 켜기';
- }
- if(soundButton){
-  updateButton();
-  soundButton.addEventListener('click',()=>{
-   const ctx=getAudio();
-   if(!ctx){soundButton.textContent='♪ 오디오 미지원';return;}
-   if(soundEnabled){soundEnabled=false;updateButton();return;}
-   ctx.resume().then(()=>{
-    if(ctx.state!=='running')throw new Error('AudioContext not running');
-    soundEnabled=true;updateButton();
+ window.playTypeTick=()=>playClip('key');
+ window.playTypeSpace=()=>playClip('space');
+ window.playTypeLineBreak=()=>playClip('forward');
+ window.playTypeParagraphBreak=()=>playClip('line');
+ window.playSentenceDing=ding;
+ function update(){if(!button)return;button.setAttribute('aria-pressed',String(enabled));button.textContent=enabled?'♪ 타자기 소리: ON':'♪ 타자기 소리: OFF';}
+ if(button){
+  update();
+  button.addEventListener('click',()=>{
+   enabled=!enabled;update();
+   if(enabled){
+    try{const p=pools.key[0].play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
     if(window.restartArchiveTyping)window.restartArchiveTyping();
-   }).catch(()=>{
-    soundEnabled=false;updateButton();soundButton.textContent='♪ 오디오 활성화 실패';
-   });
+   }else{
+    Object.values(pools).flat().forEach(audio=>{audio.pause();try{audio.currentTime=0;}catch(e){}});
+    if(window.__omsKTypeAudio&&window.__omsKTypeAudio.state!=='closed')window.__omsKTypeAudio.suspend().catch(()=>{});
+   }
   });
  }
 })();
@@ -756,7 +761,9 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
    if(offset<item.value.length){
     const ch=item.value.charAt(offset++);
     item.node.nodeValue+=ch;
-    if(/[.!?。！？…]/.test(ch)){if(window.playSentenceDing)window.playSentenceDing();}
+    if(/[.!?。！？…]/.test(ch)){if(window.playTypeTick)window.playTypeTick();if(window.playSentenceDing)window.playSentenceDing();}
+    else if(ch==='\n'){if(offset<item.value.length&&item.value.charAt(offset)==='\n'){if(window.playTypeParagraphBreak)window.playTypeParagraphBreak();}else if(window.playTypeLineBreak)window.playTypeLineBreak();}
+    else if(ch===' '||ch==='\t'){if(window.playTypeSpace)window.playTypeSpace();}
     else if(ch.trim()&&window.playTypeTick)window.playTypeTick();
     setTimeout(typeNext,ch===' '?8:17);
    }else{
