@@ -632,46 +632,49 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 <script>
 (function(){
  const soundButton=document.getElementById('soundToggle');
- let soundOn=false,audio=null,lastTick=0;
+ let soundEnabled=false,audio=null,lastTick=0;
  function getAudio(){
   if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC();}
   return audio;
  }
- function tone(freq,duration,volume){
-  const ctx=getAudio();if(!ctx||ctx.state!=='running'||!soundOn)return;
+ function tone(freq,duration,volume,type='square'){
+  const ctx=getAudio();if(!ctx||ctx.state!=='running'||!soundEnabled)return;
   const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.type='square';osc.frequency.setValueAtTime(freq,now);
+  osc.type=type;osc.frequency.setValueAtTime(freq,now);
   gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(volume,now+.006);
+  gain.gain.exponentialRampToValueAtTime(volume,now+.005);
   gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
   osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.01);
  }
  function tick(){
-  const ctx=getAudio();if(!soundOn||!ctx||ctx.state!=='running')return;
+  const ctx=getAudio();if(!soundEnabled||!ctx||ctx.state!=='running')return;
   const now=ctx.currentTime;if(now-lastTick<.045)return;lastTick=now;
-  tone(1150+Math.random()*260,.032,.04);
+  tone(1150+Math.random()*260,.028,.035,'square');
+ }
+ function sentenceDing(){
+  const ctx=getAudio();if(!soundEnabled||!ctx||ctx.state!=='running')return;
+  tone(1046,.16,.055,'sine');
+  setTimeout(()=>tone(1318,.20,.045,'sine'),85);
  }
  window.playTypeTick=tick;
+ window.playSentenceDing=sentenceDing;
  function updateButton(){
   if(!soundButton)return;
-  soundButton.setAttribute('aria-pressed',String(soundOn));
-  soundButton.textContent=soundOn?'♪ 타자기 소리 ON':'♪ 타자기 소리 OFF';
+  soundButton.setAttribute('aria-pressed',String(soundEnabled));
+  soundButton.textContent=soundEnabled?'♪ 소리 끄기':'♪ 소리 켜기';
  }
  if(soundButton){
   updateButton();
   soundButton.addEventListener('click',()=>{
    const ctx=getAudio();
-   if(!ctx){soundButton.textContent='♪ 오디오를 지원하지 않음';return;}
-   if(soundOn){soundOn=false;updateButton();return;}
-   // Resume directly from the tap gesture, then test the sound.
-   const resumePromise=ctx.resume();
-   soundOn=true;updateButton();
-   Promise.resolve(resumePromise).then(()=>{
-    if(!soundOn)return;
-    tone(1250,.12,.08);
+   if(!ctx){soundButton.textContent='♪ 오디오 미지원';return;}
+   if(soundEnabled){soundEnabled=false;updateButton();return;}
+   ctx.resume().then(()=>{
+    if(ctx.state!=='running')throw new Error('AudioContext not running');
+    soundEnabled=true;updateButton();
     if(window.restartArchiveTyping)window.restartArchiveTyping();
    }).catch(()=>{
-    soundOn=false;updateButton();soundButton.textContent='♪ 오디오 활성화 실패';
+    soundEnabled=false;updateButton();soundButton.textContent='♪ 오디오 활성화 실패';
    });
   });
  }
@@ -753,7 +756,8 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
    if(offset<item.value.length){
     const ch=item.value.charAt(offset++);
     item.node.nodeValue+=ch;
-    if(ch.trim()&&window.playTypeTick)window.playTypeTick();
+    if(/[.!?。！？…]/.test(ch)){if(window.playSentenceDing)window.playSentenceDing();}
+    else if(ch.trim()&&window.playTypeTick)window.playTypeTick();
     setTimeout(typeNext,ch===' '?8:17);
    }else{
     index++;offset=0;
