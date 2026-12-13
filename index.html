@@ -376,26 +376,15 @@ h1,h2,h3,h4,.page-title h1,.panel h2,.card h3,.hero h1,
 </style>
 
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.601/neodgm/style.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@1.601/neodgm/style.css">
 <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=DotGothic16&display=swap" rel="stylesheet">
 <style id="language-specific-fonts">
-/* Korean: Neo둥근모 */
-html[lang="ko"] body,
-html[lang="ko"] body * {
-  font-family: "NeoDunggeunmo", monospace !important;
-}
-/* English: Aldrich */
-html[lang="en"] body,
-html[lang="en"] body * {
-  font-family: "Aldrich", sans-serif !important;
-}
-/* Japanese: DotGothic16 */
-html[lang="ja"] body,
-html[lang="ja"] body * {
-  font-family: "DotGothic16", sans-serif !important;
-}
+html[lang="ko"] body, html[lang="ko"] body * { font-family:"NeoDunggeunmo",monospace !important; }
+html[lang="en"] body, html[lang="en"] body * { font-family:"Aldrich",sans-serif !important; }
+html[lang="ja"] body, html[lang="ja"] body * { font-family:"DotGothic16",sans-serif !important; }
 </style>
 
 </head>
@@ -643,25 +632,49 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 <script>
 (function(){
  const soundButton=document.getElementById('soundToggle');
- let soundOn=true,audio=null,lastTick=0;
- function getAudio(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC();}return audio;}
+ let soundOn=false,audio=null,lastTick=0;
+ function getAudio(){
+  if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC();}
+  return audio;
+ }
  function tone(freq,duration,volume){
   const ctx=getAudio();if(!ctx||ctx.state!=='running'||!soundOn)return;
   const now=ctx.currentTime,osc=ctx.createOscillator(),gain=ctx.createGain();
   osc.type='square';osc.frequency.setValueAtTime(freq,now);
-  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.004);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
-  osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.005);
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(volume,now+.006);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.01);
  }
- function tick(){const ctx=getAudio();if(!soundOn||!ctx||ctx.state!=='running')return;const now=ctx.currentTime;if(now-lastTick<.035)return;lastTick=now;tone(1050+Math.random()*350,.025,.028);}
+ function tick(){
+  const ctx=getAudio();if(!soundOn||!ctx||ctx.state!=='running')return;
+  const now=ctx.currentTime;if(now-lastTick<.045)return;lastTick=now;
+  tone(1150+Math.random()*260,.032,.04);
+ }
  window.playTypeTick=tick;
- if(soundButton)soundButton.addEventListener('click',async()=>{
-  const ctx=getAudio();if(!ctx){soundButton.textContent='♪ 오디오를 지원하지 않음';return;}
-  if(ctx.state!=='running'){try{await ctx.resume();}catch(e){}soundOn=true;}
-  else soundOn=!soundOn;
+ function updateButton(){
+  if(!soundButton)return;
   soundButton.setAttribute('aria-pressed',String(soundOn));
   soundButton.textContent=soundOn?'♪ 타자기 소리 ON':'♪ 타자기 소리 OFF';
-  if(soundOn)tone(1180,.05,.045);
- });
+ }
+ if(soundButton){
+  updateButton();
+  soundButton.addEventListener('click',()=>{
+   const ctx=getAudio();
+   if(!ctx){soundButton.textContent='♪ 오디오를 지원하지 않음';return;}
+   if(soundOn){soundOn=false;updateButton();return;}
+   // Resume directly from the tap gesture, then test the sound.
+   const resumePromise=ctx.resume();
+   soundOn=true;updateButton();
+   Promise.resolve(resumePromise).then(()=>{
+    if(!soundOn)return;
+    tone(1250,.12,.08);
+    if(window.restartArchiveTyping)window.restartArchiveTyping();
+   }).catch(()=>{
+    soundOn=false;updateButton();soundButton.textContent='♪ 오디오 활성화 실패';
+   });
+  });
+ }
 })();
 </script>
 
