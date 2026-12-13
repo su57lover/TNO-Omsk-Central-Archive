@@ -307,6 +307,63 @@ nav button,.lang button,.brand-title,.role,.tag,.statusbar,
   .portrait-card h3{font-size:19px}
 }
 </style>
+
+<style id="final-heading-and-omsk-seal-fix">
+/* Final heading inset: never pull the first glyph outside its own box. */
+.page-title h1,
+.panel h2,
+.card h3,
+.hero h1,
+.personnel-heading h2,
+.portrait-card h3 {
+  box-sizing: border-box !important;
+  display: block;
+  overflow: visible !important;
+  clip-path: none !important;
+  text-indent: 0 !important;
+  margin-inline-start: 0 !important;
+  padding-inline-start: .28em !important;
+  padding-inline-end: .12em !important;
+  max-width: 100%;
+}
+/* Show only the centered Omsk insignia; crop away the black outer canvas. */
+.omsk-seal {
+  width: 60px !important;
+  height: 60px !important;
+  flex: 0 0 60px !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  background: transparent !important;
+  clip-path: none !important;
+  filter: drop-shadow(0 0 5px rgba(198,166,93,.28));
+}
+.omsk-seal img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  mix-blend-mode: screen !important;
+}
+@media (max-width:620px) {
+  .omsk-seal {
+    width: 52px !important;
+    height: 52px !important;
+    flex-basis: 52px !important;
+  }
+  .page-title h1,
+  .panel h2,
+  .card h3,
+  .hero h1,
+  .personnel-heading h2,
+  .portrait-card h3 {
+    padding-inline-start: .3em !important;
+    margin-inline-start: 0 !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="boot" id="boot">
