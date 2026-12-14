@@ -898,6 +898,38 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 .portrait-lightbox-close{position:absolute;right:8px;top:8px;z-index:1;width:38px;height:38px;border:1px solid #a17b5c;background:rgba(12,14,14,.92);color:#e3d5b9;font-size:25px;cursor:pointer}
 @media(max-width:620px){.portrait-lightbox{padding:10px}.portrait-lightbox-sheet{padding:12px}.portrait-lightbox-sheet img{max-height:76vh}}
 </style>
+
+<style id="omsks-government-economy-civilian-style">
+.omsks-org-chart{margin-top:18px;position:relative;overflow:hidden}
+.org-root{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;max-width:420px;margin:20px auto 26px;padding:15px 18px;border:1px solid #98605a;background:linear-gradient(145deg,#261719,#101517);text-align:center}
+.org-root:after{content:"";position:absolute;left:50%;top:100%;height:20px;width:1px;background:#93645b}
+.org-root span{color:#cb6868;font:9px var(--pixel-font);letter-spacing:.14em}
+.org-root strong{color:#eadcc3;font:700 18px/1.5 var(--font-display)}
+.org-root small{color:#8ca09a;font:10px/1.6 var(--font-ui)}
+.org-branches{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.org-branches:before{content:"";position:absolute;left:16.66%;right:16.66%;top:-10px;height:1px;background:#73524c}
+.org-branches article{position:relative;min-width:0;padding:12px;border:1px solid #34464a;background:linear-gradient(145deg,#11191b,#0a1114)}
+.org-branches article:before{content:"";position:absolute;left:50%;bottom:100%;height:10px;width:1px;background:#73524c}
+.org-branches article b{color:#b99a68;font:9px var(--pixel-font);letter-spacing:.12em}
+.org-branches article h3{margin:7px 0 4px;color:#e2d5bd;font:700 13px/1.45 var(--font-display)}
+.org-branches article p{margin:0;color:#91a19d;font:10px/1.65 var(--font-ui)}
+.record-open-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:13px;padding:10px 14px;border:1px solid #825a50;background:#211619;color:#e0c59a;font:10px var(--pixel-font);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.record-open-button:hover{background:#422126;border-color:#c2746b;transform:translateY(-1px)}
+.ledger-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:15px}
+.ledger-table>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 10px;padding:11px 12px;border:1px solid #344348;background:#0a1114}
+.ledger-table span{color:#c5b48f;font:11px var(--pixel-font)}
+.ledger-table b{color:#d4c6a8;text-align:right;font:10px var(--font-ui);font-weight:600}
+.ledger-table small{grid-column:1/-1;color:#667e80;font:8px var(--pixel-font);letter-spacing:.12em}
+.ledger-note{display:block;margin-top:12px;color:#80918e;font:9px/1.7 var(--font-ui)}
+.civilian-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.civilian-service-grid>div{padding:13px;border:1px solid #364348;background:linear-gradient(145deg,#11191b,#0a1114)}
+.civilian-service-grid>div>span{color:#bd5b5f;font:9px var(--pixel-font);letter-spacing:.12em}
+.civilian-service-grid h3{margin:7px 0 4px;color:#e0d4bc;font:700 14px var(--font-display)}
+.civilian-service-grid p{margin:0;color:#98a7a1;font:11px/1.7 var(--font-ui)}
+.civilian-service-actions{display:flex;gap:9px;flex-wrap:wrap}
+@media(max-width:760px){.org-branches{grid-template-columns:repeat(2,minmax(0,1fr))}.org-branches:before{display:none}.org-branches article:before{display:none}}
+@media(max-width:620px){.org-branches,.ledger-table,.civilian-service-grid{grid-template-columns:1fr}.org-root{margin-bottom:16px}.org-root:after{display:none}.ledger-table>div{grid-template-columns:1fr}.ledger-table b{text-align:left}.civilian-service-actions .record-open-button{width:100%}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -1041,6 +1073,24 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
    <article class="card"><span class="tag">OFFICER CLIQUE</span><h3 data-i18n="gov2">장교단</h3><p data-i18n="gov2d">군사·안보 분야에서 강한 영향력을 행사하는 권력 집단입니다.</p></article>
    <article class="card"><span class="tag">CIVIL ADMINISTRATION</span><h3 data-i18n="gov3">민간 행정</h3><p data-i18n="gov3d">배급, 교통, 공공시설, 민방위 등 시민 생활과 관련된 업무를 담당합니다.</p></article>
   </div>
+  <article class="panel omsks-org-chart">
+   <div class="record-meta">CENTRAL ADMINISTRATIVE COUNCIL / STRUCTURE REGISTER</div>
+   <h2 data-i18n="orgTitle">중앙 행정기관 편제</h2>
+   <p data-i18n="orgIntro">공개 열람용 행정 조직 요약. 각 부서는 담당 업무를 구분하고 필요한 사안을 중앙 행정위원회에 보고한다.</p>
+   <div class="org-root"><span>SUPERVISORY BODY</span><strong data-i18n="orgRootTitle">중앙 행정위원회</strong><small data-i18n="orgRootDesc">행정 조정 · 부서 간 보고 취합 · 공공 업무 감독</small></div>
+   <div class="org-branches">
+    <article><b>01 / INTERNAL</b><h3 data-i18n="orgInternalTitle">내무행정 부서</h3><p data-i18n="orgInternalDesc">지역 행정소, 주민 등록, 공공 질서 관련 행정 업무.</p></article>
+    <article><b>02 / FINANCE</b><h3 data-i18n="orgFinanceTitle">재정·계획 부서</h3><p data-i18n="orgFinanceDesc">공공 예산 편성, 물자 배정, 행정 계획 조정.</p></article>
+    <article><b>03 / INDUSTRY</b><h3 data-i18n="orgIndustryTitle">산업관리국</h3><p data-i18n="orgIndustryDesc">산업 시설 유지, 생산 부문 보고, 자원 현황 취합.</p></article>
+    <article><b>04 / TRANSPORT</b><h3 data-i18n="orgTransportTitle">교통행정 부서</h3><p data-i18n="orgTransportDesc">철도·도로의 공공 운송과 지역 간 물류 조정.</p></article>
+    <article><b>05 / CIVIL</b><h3 data-i18n="orgCivilTitle">민정행정 부서</h3><p data-i18n="orgCivilDesc">배급, 주거, 시민 민원 및 공공 서비스 담당.</p></article>
+    <article><b>06 / HEALTH</b><h3 data-i18n="orgHealthTitle">보건행정 부서</h3><p data-i18n="orgHealthDesc">의료기관 운영 현황과 공공 보건 안내.</p></article>
+    <article><b>07 / EDUCATION</b><h3 data-i18n="orgEducationTitle">교육행정 부서</h3><p data-i18n="orgEducationDesc">학교 운영, 교육 행정 및 공공 교육 자료.</p></article>
+    <article><b>08 / FOREIGN</b><h3 data-i18n="orgForeignTitle">외무부</h3><p data-i18n="orgForeignDesc">대외 공보, 외교 문서 및 공개 정세 보고.</p></article>
+    <article><b>09 / RECORDS</b><h3 data-i18n="orgRecordsTitle">기록보존 부서</h3><p data-i18n="orgRecordsDesc">문서 분류, 보존, 공개 등급 및 열람 관리.</p></article>
+   </div>
+   <button type="button" class="record-open-button" data-open-doc="doc5" data-i18n="orgOpen">행정 조직 안내 문서 열람 →</button>
+  </article>
   <div class="panel" style="margin-top:16px"><h2 data-i18n="govCautionTitle">행정 공지</h2><p data-i18n="govCaution">본 사이트의 행정 조직과 공보는 팬메이드 역할극을 위한 설정입니다. 세부 직책과 담당자는 이야기 진행에 따라 추가될 수 있습니다.</p></div>
  </section>
 
@@ -1051,6 +1101,20 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
    <article class="panel"><h2 data-i18n="rationTitle">배급과 물자 관리</h2><p data-i18n="rationDesc">식량·연료·생활필수품은 행정기관을 통해 관리된다. 지역별 공급 상황과 운송 여건에 따라 배급 일정이 달라질 수 있다.</p></article>
   </div>
   <article class="panel" style="margin-top:16px"><h2 data-i18n="transportTitle">교통과 물류</h2><p data-i18n="transportDesc">철도와 주요 도로는 산업 거점과 도시를 연결한다. 민간 운송과 물자 이동은 비상 행정 지침에 따라 조정된다.</p></article>
+  <article class="panel omsks-industry-ledger" style="margin-top:16px">
+   <div class="record-meta">INDUSTRIAL REGISTER / PUBLIC SUMMARY</div>
+   <h2 data-i18n="ledgerTitle">산업 현황 장부</h2>
+   <p data-i18n="ledgerIntro">수치가 확인되지 않은 생산량 대신, 공개 보고서에 기재된 관리 분야와 행정 상태를 요약한다.</p>
+   <div class="ledger-table">
+    <div><span data-i18n="ledgerSector1">시설 유지</span><b data-i18n="ledgerStatus1">정기 점검 기록</b><small>FACILITY REGISTER</small></div>
+    <div><span data-i18n="ledgerSector2">원자재 배정</span><b data-i18n="ledgerStatus2">계획 검토</b><small>MATERIAL ALLOCATION</small></div>
+    <div><span data-i18n="ledgerSector3">철도 수송</span><b data-i18n="ledgerStatus3">운송 일정 관리</b><small>RAIL TRANSPORT</small></div>
+    <div><span data-i18n="ledgerSector4">연료·난방</span><b data-i18n="ledgerStatus4">민정 보고와 대조</b><small>WINTER SUPPLY</small></div>
+    <div><span data-i18n="ledgerSector5">민간 물자</span><b data-i18n="ledgerStatus5">배급 공고 참조</b><small>CIVILIAN DISTRIBUTION</small></div>
+   </div>
+   <small class="ledger-note" data-i18n="ledgerFoot">본 장부는 가상 세계관용 공개 행정 요약이며, 검증되지 않은 생산 통계나 실시간 지표를 표시하지 않는다.</small>
+   <button type="button" class="record-open-button" data-open-doc="doc7" data-i18n="ledgerOpen">산업 월간 보고서 열람 →</button>
+  </article>
  </section>
  <section class="section" id="society">
   <div class="page-title"><div class="kicker">05 / CIVILIAN LIFE</div><h1 data-i18n="societyTitle">사회와 시민 생활</h1><p data-i18n="societyIntro">공식 통계에 온전히 담기지 않는 시민 생활과 도시의 일상적 부담을 기록한다.</p></div>
@@ -1059,6 +1123,20 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
    <article class="card"><span class="tag">PUBLIC ORDER</span><h3 data-i18n="orderTitle">공공 질서</h3><p data-i18n="orderDesc">도시의 공공시설과 이동은 비상 행정 체계의 영향을 받는다. 시민들은 공식 공지와 지역 행정기관의 안내에 따라 생활한다.</p></article>
    <article class="card"><span class="tag">EDUCATION & MEMORY</span><h3 data-i18n="educationTitle">교육과 국가 기억</h3><p data-i18n="educationDesc">학교와 공공기관은 국가가 강조하는 역사와 공동체 의식을 전달한다. 전쟁의 기억은 기념행사와 공공 담론 속에서 시민 정체성에 영향을 준다.</p></article>
   </div>
+  <article class="panel omsks-civilian-board" style="margin-top:18px">
+   <div class="record-meta">CIVIL ADMINISTRATION / RESIDENT SERVICES</div>
+   <h2 data-i18n="serviceBoardTitle">시민 생활 서비스 안내</h2>
+   <div class="civilian-service-grid">
+    <div><span>01 / HEATING</span><h3 data-i18n="serviceHeatingTitle">난방 및 주거</h3><p data-i18n="serviceHeatingDesc">겨울철 난방 관련 문의와 공급 공지는 거주 지역 행정소의 안내를 기준으로 한다.</p></div>
+    <div><span>02 / RATIONS</span><h3 data-i18n="serviceRationTitle">식량 및 생활필수품</h3><p data-i18n="serviceRationDesc">배급 일정과 운영시간은 지역 공지판에 게시된 최신 안내를 확인한다.</p></div>
+    <div><span>03 / PETITIONS</span><h3 data-i18n="servicePetitionTitle">시민 민원</h3><p data-i18n="servicePetitionDesc">주거·교통·의료·교육 관련 민원은 담당 행정 부서로 분류해 전달한다.</p></div>
+    <div><span>04 / PUBLIC SERVICES</span><h3 data-i18n="servicePublicTitle">공공시설</h3><p data-i18n="servicePublicDesc">학교와 의료기관 등 공공시설의 운영 변경은 공식 공보를 통해 알린다.</p></div>
+   </div>
+   <div class="civilian-service-actions">
+    <button type="button" class="record-open-button" data-open-doc="doc6" data-i18n="serviceOpenRation">난방·배급 안내 문서 열람 →</button>
+    <button type="button" class="record-open-button" data-open-doc="doc9" data-i18n="serviceOpenPetition">시민 민원 기록 열람 →</button>
+   </div>
+  </article>
  </section>
  <section class="section" id="foreign">
   <div class="page-title"><div class="kicker">06 / EXTERNAL AFFAIRS · RESTRICTED</div><h1 data-i18n="foreignTitle">대외 관계 기록</h1><p data-i18n="foreignIntro">외무부 내부 회람 — 통일 이후의 외교 환경과 국경 너머 정세.</p></div>
@@ -1227,6 +1305,18 @@ archiveTitle:"中央記録保管所",archiveIntro:"保存・分類・審査を�
 featuredRecordsTitle:"代表記録の閲覧",featuredOpen:"文書を開く →",networkOnline:"記録網 正常",quickTitle:"記録網クイックアクセス",quickDesc:"よく閲覧される行政記録と市民資料へ移動します。",quickState:"国家情報",quickPeople:"人物名簿",quickNews:"政府公報",quickArchive:"文書閲覧室",registryTitle:"中央登録状況",registryRecords:"公開文書索引",registryLanguages:"対応言語",registryAccess:"閲覧権限",registryPublic:"公開閲覧",archiveSearchLabel:"文書検索",dateline:"1960年代 · 大試練 D−30",alert:"国家非常警戒態勢"
 }
 };
+
+Object.assign(translations.en,{
+ orgTitle:"Central Administrative Structure",orgIntro:"A public summary of the administrative system. Departments maintain distinct responsibilities and submit matters requiring coordination to the Central Administrative Council.",orgRootTitle:"Central Administrative Council",orgRootDesc:"Administrative coordination · Consolidated departmental reporting · Public service oversight",orgInternalTitle:"Department of Internal Administration",orgInternalDesc:"District offices, resident registration, and public administration.",orgFinanceTitle:"Finance and Planning Department",orgFinanceDesc:"Public budgets, allocation planning, and administrative coordination.",orgIndustryTitle:"Department of Industry",orgIndustryDesc:"Industrial facility maintenance, sector reports, and resource summaries.",orgTransportTitle:"Department of Transport",orgTransportDesc:"Public rail and road transport and interregional logistics.",orgCivilTitle:"Civil Administration Department",orgCivilDesc:"Rationing, housing, civilian petitions, and public services.",orgHealthTitle:"Department of Public Health",orgHealthDesc:"Medical facility status and public health notices.",orgEducationTitle:"Department of Education",orgEducationDesc:"School administration and public educational material.",orgForeignTitle:"Ministry of Foreign Affairs",orgForeignDesc:"Foreign bulletins, diplomatic records, and public situation reviews.",orgRecordsTitle:"Records Preservation Office",orgRecordsDesc:"Document classification, preservation, public access levels, and reading permissions.",orgOpen:"Open administrative directory →",
+ ledgerTitle:"Industrial Status Ledger",ledgerIntro:"Instead of unverified output figures, this ledger summarizes the management areas and administrative states described in public reports.",ledgerSector1:"Facility maintenance",ledgerStatus1:"Routine inspection records",ledgerSector2:"Raw material allocation",ledgerStatus2:"Planning review",ledgerSector3:"Rail transport",ledgerStatus3:"Schedule management",ledgerSector4:"Fuel and heating",ledgerStatus4:"Cross-checked with civil reports",ledgerSector5:"Civilian supplies",ledgerStatus5:"Refer to ration notices",ledgerFoot:"A fictional public administrative summary. Unverified production statistics and live indicators are not displayed.",ledgerOpen:"Open monthly industry report →",
+ serviceBoardTitle:"Civilian Service Directory",serviceHeatingTitle:"Heating and Housing",serviceHeatingDesc:"Winter heating inquiries and supply notices follow guidance issued by local district offices.",serviceRationTitle:"Food and Essential Goods",serviceRationDesc:"Check the latest public board for distribution schedules and service hours.",servicePetitionTitle:"Civilian Petitions",servicePetitionDesc:"Petitions concerning housing, transport, health, and education are routed to the responsible office.",servicePublicTitle:"Public Facilities",servicePublicDesc:"Changes to schools, clinics, and other public facilities are announced through official bulletins.",serviceOpenRation:"Open heating and ration notice →",serviceOpenPetition:"Open civilian petition record →"
+});
+Object.assign(translations.ja,{
+ orgTitle:"中央行政機構",orgIntro:"公開閲覧用の行政組織概要。各部門は担当業務を区分し、調整が必要な事項を中央行政委員会に報告する。",orgRootTitle:"中央行政委員会",orgRootDesc:"行政調整 · 部門報告の集約 · 公共業務の監督",orgInternalTitle:"内務行政部門",orgInternalDesc:"地区行政所、住民登録、公共行政を担当。",orgFinanceTitle:"財政・計画部門",orgFinanceDesc:"公共予算、配分計画、行政調整を担当。",orgIndustryTitle:"産業管理局",orgIndustryDesc:"産業施設の維持、部門報告、資源状況の集約。",orgTransportTitle:"交通行政部門",orgTransportDesc:"鉄道・道路の公共輸送と地域間物流。",orgCivilTitle:"民政行政部門",orgCivilDesc:"配給、住宅、市民請願、公共サービス。",orgHealthTitle:"保健行政部門",orgHealthDesc:"医療施設の運営状況と公衆衛生告知。",orgEducationTitle:"教育行政部門",orgEducationDesc:"学校運営と公教育資料。",orgForeignTitle:"外務省",orgForeignDesc:"対外公報、外交記録、公開情勢報告。",orgRecordsTitle:"記録保存部門",orgRecordsDesc:"文書分類、保存、公開等級、閲覧管理。",orgOpen:"行政機構案内を開く →",
+ ledgerTitle:"産業状況台帳",ledgerIntro:"未確認の生産量ではなく、公開報告に記載された管理分野と行政状況を要約する。",ledgerSector1:"施設維持",ledgerStatus1:"定期点検記録",ledgerSector2:"原材料配分",ledgerStatus2:"計画検討",ledgerSector3:"鉄道輸送",ledgerStatus3:"運行日程の管理",ledgerSector4:"燃料・暖房",ledgerStatus4:"民政報告と照合",ledgerSector5:"市民向け物資",ledgerStatus5:"配給公報を参照",ledgerFoot:"架空世界観の公開行政要約であり、未確認の生産統計やリアルタイム指標は表示しない。",ledgerOpen:"産業月次報告を開く →",
+ serviceBoardTitle:"市民サービス案内",serviceHeatingTitle:"暖房と住宅",serviceHeatingDesc:"冬季の暖房相談と供給告知は、居住地区の行政所が発行する案内に従う。",serviceRationTitle:"食料と生活必需品",serviceRationDesc:"配給日程と窓口時間は地域掲示板の最新告知を確認する。",servicePetitionTitle:"市民請願",servicePetitionDesc:"住宅、交通、医療、教育に関する請願は担当部門へ引き継がれる。",servicePublicTitle:"公共施設",servicePublicDesc:"学校や医療機関など公共施設の運営変更は公式公報で告知する。",serviceOpenRation:"暖房・配給案内を開く →",serviceOpenPetition:"市民請願記録を開く →"
+});
+
 let lang="ko";
 const koreanOriginals=new Map();
 document.querySelectorAll("[data-i18n]").forEach(el=>koreanOriginals.set(el,el.innerHTML));
