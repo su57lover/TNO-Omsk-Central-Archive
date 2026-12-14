@@ -1391,10 +1391,35 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
  };
  let enabled=false;
  const pools={},active=new Set(),fadeJobs=new Map();
+ let fallbackContext=null;
+ function fallbackTick(name){
+  if(!enabled)return;
+  try{
+   const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+   if(!fallbackContext)fallbackContext=new C();
+   if(fallbackContext.state==="suspended")fallbackContext.resume().catch(()=>{});
+   const now=fallbackContext.currentTime;
+   const oscillator=fallbackContext.createOscillator(),gain=fallbackContext.createGain();
+   const tones={key:1680,space:720,forward:1120,line:480},tone=tones[name]||900;
+   oscillator.type=name==="line"?"triangle":"square";
+   oscillator.frequency.setValueAtTime(tone,now);
+   oscillator.frequency.exponentialRampToValueAtTime(Math.max(160,tone*.52),now+.025);
+   gain.gain.setValueAtTime(.0001,now);
+   gain.gain.exponentialRampToValueAtTime(name==="key"?.018:.026,now+.003);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+(name==="line"?.095:.045));
+   oscillator.connect(gain);gain.connect(fallbackContext.destination);
+   oscillator.start(now);oscillator.stop(now+(name==="line"?.1:.05));
+  }catch(error){}
+ }
  Object.keys(urls).forEach(name=>{
-  const count=name==='key'?12:6;
+  const count=name==='key'?4:2;
   pools[name]=Array.from({length:count},()=>{
-   const audio=new Audio(urls[name]);audio.preload='auto';audio.volume=.25;audio.load();return audio;
+   const audio=new Audio(urls[name]);audio.preload='none';audio.volume=.25;
+   audio.addEventListener('error',()=>{
+    audio.dataset.failed='true';
+    if(audio.dataset.pending==='true'){audio.dataset.pending='false';active.delete(audio);fallbackTick(name);}
+   },{once:true});
+   return audio;
   });
  });
  function fadeOut(audio,duration){
@@ -1415,17 +1440,20 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
  function stopAll(){active.forEach(audio=>fadeOut(audio,160));}
  function playClip(name){
   if(!enabled)return;
-  const audio=pools[name]&&pools[name].find(item=>item.paused||item.ended);
-  if(!audio)return; // Never queue an old keystroke: a missed sound must not play late.
+  const audio=pools[name]&&pools[name].find(item=>!active.has(item)&&(item.paused||item.ended));
+  if(!audio){if(pools[name]&&pools[name].every(item=>item.dataset.failed==="true"))fallbackTick(name);return;}
+  if(audio.dataset.failed==="true"){fallbackTick(name);return;}
+  // Never queue an old keystroke: a missed sound must not play late.
   // Fade only the previous short key accents; paragraph and space sounds keep their own identity.
   if(name==='key')active.forEach(previous=>{if(previous.dataset&&previous.dataset.kind==='key')fadeOut(previous,28);});
   audio.volume=.25;
   if(audio.dataset)audio.dataset.kind=name;
   try{
-   audio.currentTime=0;active.add(audio);
+   audio.currentTime=0;active.add(audio);audio.dataset.pending='true';
    const result=audio.play();
-   if(result&&result.catch)result.catch(()=>active.delete(audio));
-  }catch(e){active.delete(audio);}
+   if(result&&result.then)result.then(()=>{audio.dataset.pending='false';}).catch(()=>{audio.dataset.pending='false';active.delete(audio);});
+   else audio.dataset.pending='false';
+  }catch(e){audio.dataset.pending='false';active.delete(audio);}
   audio.onended=()=>{active.delete(audio);const timer=fadeJobs.get(audio);if(timer)clearInterval(timer);fadeJobs.delete(audio);audio.volume=.25;};
   if(name==='key'||name==='space')setTimeout(()=>fadeOut(audio,55),85);
  }
