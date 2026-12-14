@@ -69,3 +69,12 @@
 /* Crisp render pass: do not let scanline overlays or low-DPR canvas soften the scene. */
 body:after{opacity:.045!important;background:repeating-linear-gradient(to bottom,transparent 0 4px,rgba(210,220,220,.035) 5px),linear-gradient(90deg,rgba(0,0,0,.08),transparent 18%,transparent 82%,rgba(0,0,0,.08))!important}
 .omsks-city-canvas{filter:saturate(.86) contrast(1.08)!important}
+
+/* Keep the 768px source map at native size instead of enlarging its pixels. */
+.territory-map-figure img{
+ width:min(100%,768px)!important;
+ max-width:768px!important;
+ height:auto!important;
+ margin-inline:auto!important;
+ image-rendering:auto!important;
+}
