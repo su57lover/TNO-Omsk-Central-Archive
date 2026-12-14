@@ -932,7 +932,6 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 </style>
   <link rel="stylesheet" href="assets/omsks-overhaul.css">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#090d0e">
 </head>
 <body>
 <div class="boot" id="boot">
@@ -2409,7 +2408,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
   };
   image.addEventListener("error",makeFallback,{once:true});
   if(image.complete&&image.naturalWidth===0)makeFallback();
-  image.tabIndex=0;image.setAttribute("role","button");image.setAttribute("aria-haspopup","dialog");image.setAttribute("aria-label",(image.alt||"인물 초상화")+" 크게 보기");
+  image.decoding="async";image.tabIndex=0;image.setAttribute("role","button");image.setAttribute("aria-haspopup","dialog");image.setAttribute("aria-label",(image.alt||"인물 초상화")+" 크게 보기");
   image.addEventListener("click",()=>show(image));
   image.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();show(image);}});
  });
