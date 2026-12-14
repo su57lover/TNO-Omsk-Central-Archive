@@ -45,7 +45,7 @@
  };
  let folders=[],selected=null,busy=false,done=false,started=0,raf=0;
  const key=()=>folders.join("/");
- const location=()=>"C:\\\\"+folders.join("\\\\");
+ const location=()=>"C:\\"+folders.join("\\");
  function localize(item){
   const entry=t().items[item.name]||null;
   const defaults=item.kind==="folder"?[t().folder,item.name.replaceAll("_"," ")] : [item.name.endsWith(".html")?(root.lang==="ko"?"HTML 문서":root.lang==="ja"?"HTML文書":"HTML Document"):(root.lang==="ko"?"텍스트 문서":root.lang==="ja"?"テキスト文書":"Text Document"),item.name];
