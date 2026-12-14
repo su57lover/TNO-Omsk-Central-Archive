@@ -738,6 +738,32 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
  .omsks-terminal button{grid-column:1/-1;width:100%}
 }
 </style>
+
+<style id="omsks-document-system">
+.archive-category{min-height:42px;min-width:132px;padding:8px 12px;border:1px solid #594047;background:#0a1114;color:#d9c8a3;font:12px var(--pixel-font);cursor:pointer}
+.archive-search-preview{display:block;margin-top:6px;color:#bca77e;font-size:11px;line-height:1.6;opacity:.92}
+.archive-search-preview:empty{display:none}
+#archiveSearchCount{white-space:nowrap}
+.archive-empty.visible{display:block}
+.document-extra{margin:6px 0 20px;padding:10px 12px;border:1px solid rgba(157,126,84,.38);background:rgba(0,0,0,.14);color:#a99570;font:10px/1.8 var(--pixel-font);letter-spacing:.035em}
+.document-controls{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:8px;margin-top:26px;padding-top:16px;border-top:1px solid rgba(171,144,100,.42)}
+.document-controls button{min-height:38px;padding:7px 10px;border:1px solid #806052;background:#171416;color:#d9c7a0;font:10px var(--pixel-font);cursor:pointer}
+.document-controls button:hover:not(:disabled){background:#3a1d22;border-color:#bd6465}
+.document-controls button:disabled{opacity:.32;cursor:not-allowed}
+#documentPosition{color:#9a8a6e;font:10px var(--pixel-font);white-space:nowrap}
+@media(max-width:620px){.archive-category{width:100%}.document-controls{grid-template-columns:1fr 1fr}.document-controls button{min-height:42px}#documentPosition{grid-column:1/-1;grid-row:2;text-align:center}.document-controls #documentPrint{grid-column:1/-1}}
+@media print{
+ body{background:#fff!important;color:#111!important}
+ body>*:not(#archive){display:none!important}
+ #archive{display:block!important;position:static!important}
+ #archive>*:not(#documentModal){display:none!important}
+ #documentModal{display:block!important;position:static!important;inset:auto!important;padding:0!important;background:#fff!important;backdrop-filter:none!important}
+ #documentModal .document-sheet{width:100%!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important}
+ #documentModal .document-top button,#documentModal .document-controls{display:none!important}
+ #documentModal .document-extra,#documentModal .document-date{color:#333!important;background:#fff!important}
+ #documentModal .document-sheet h2,#documentModal .document-body,#documentModal .document-body h3,#documentModal .document-body p,#documentModal .document-signature{color:#111!important}
+}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -952,6 +978,9 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 
    <div class="archive-tools">
     <label class="archive-search-wrap" for="archiveSearch"><span data-i18n="archiveSearchLabel">문서 검색</span><input id="archiveSearch" type="search" placeholder="제목 또는 문서 번호 검색" autocomplete="off"><kbd>⌕</kbd></label>
+    <select id="archiveCategory" class="archive-category" aria-label="문서 분류">
+     <option value="all">전체 분류</option><option value="history">역사</option><option value="admin">행정</option><option value="civil">시민 생활</option><option value="urban">도시</option>
+    </select>
     <span id="archiveSearchCount" class="archive-search-count" aria-live="polite">4 / 4 FILES</span>
    </div>
    <button class="archive-item archive-open" type="button" data-doc="doc1"><span><b data-i18n="doc1">국가 형성사 개요</b><br><span class="muted" data-i18n="doc1d">소련 붕괴 이후 옴스크의 형성과 통일 과정</span></span><small>HIST-001 / PUBLIC　↗</small></button>
@@ -961,7 +990,21 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
    <div class="notice" data-i18n="archiveNote">문서 제목을 선택하면 열람용 원문이 표시됩니다. 일부 내용은 역할극을 위한 가상 자료입니다.</div>
   </article>
   <div class="document-modal" id="documentModal" hidden role="dialog" aria-modal="true" aria-labelledby="documentTitle">
-   <div class="document-sheet"><div class="document-top"><span id="documentClass">CENTRAL ARCHIVE / PUBLIC RECORD</span><button type="button" id="documentClose" aria-label="Close document">×</button></div><div class="document-rule"></div><small id="documentNumber"></small><h2 id="documentTitle"></h2><p class="document-date" id="documentDate"></p><div class="document-body" id="documentBody"></div><div class="document-signature" id="documentSignature"></div></div>
+   <div class="document-sheet">
+    <div class="document-top"><span id="documentClass">CENTRAL ARCHIVE / PUBLIC RECORD</span><button type="button" id="documentClose" aria-label="Close document">×</button></div>
+    <div class="document-rule"></div>
+    <small id="documentNumber"></small><h2 id="documentTitle"></h2>
+    <p class="document-date" id="documentDate"></p>
+    <div class="document-extra" id="documentExtra"></div>
+    <div class="document-body" id="documentBody"></div>
+    <div class="document-signature" id="documentSignature"></div>
+    <div class="document-controls">
+     <button type="button" id="documentPrevious">← PREVIOUS FILE</button>
+     <span id="documentPosition">RECORD 01 / 04</span>
+     <button type="button" id="documentNext">NEXT FILE →</button>
+     <button type="button" id="documentPrint">PRINT COPY</button>
+    </div>
+   </div>
   </div>
  </section>
 </main>
@@ -1175,42 +1218,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 })();
 </script>
 
-<script>
-(function(){
- const root=document.documentElement;
- const progress=document.createElement('div');progress.id='readingProgress';document.body.appendChild(progress);
- const top=document.createElement('button');top.id='backToTop';top.type='button';top.setAttribute('aria-label','맨 위로');top.textContent='↑';document.body.appendChild(top);
- function updateScroll(){const max=root.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';top.classList.toggle('visible',scrollY>420);}
- addEventListener('scroll',updateScroll,{passive:true});addEventListener('resize',updateScroll);updateScroll();
- top.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
- const archive=document.getElementById('archive');
- if(archive){
-  const items=Array.from(archive.querySelectorAll('.archive-item'));
-  if(items.length){
-   const tools=document.createElement('div');tools.className='archive-tools';
-   const search=document.createElement('input');search.className='archive-search';search.type='search';search.placeholder='문서 제목 또는 내용 검색…';search.setAttribute('aria-label','기록 문서 검색');
-   const count=document.createElement('span');count.className='archive-count';count.setAttribute('aria-live','polite');
-   tools.append(search,count);archive.insertBefore(tools,items[0]);
-   const empty=document.createElement('div');empty.className='archive-empty';empty.textContent='검색 결과가 없습니다.';empty.hidden=true;tools.after(empty);
-   function filter(){const q=search.value.trim().toLocaleLowerCase();let n=0;items.forEach(item=>{const show=item.textContent.toLocaleLowerCase().includes(q);item.hidden=!show;if(show)n++;});count.textContent=n+' / '+items.length+' RECORDS';empty.hidden=n!==0;}
-   search.addEventListener('input',filter);filter();
-   const viewer=document.createElement('div');viewer.id='documentViewer';viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','기록 문서 열람');
-   viewer.innerHTML='<article class="document-sheet"><div class="document-meta"></div><h2></h2><p></p><span class="document-stamp">PUBLIC RECORD</span><button type="button" class="document-close">문서 닫기</button></article>';
-   document.body.appendChild(viewer);
-   const title=viewer.querySelector('h2'),meta=viewer.querySelector('.document-meta'),body=viewer.querySelector('p'),close=viewer.querySelector('.document-close');
-   let previous=null;
-   function hide(){viewer.classList.remove('open');if(previous)previous.focus();}
-   close.addEventListener('click',hide);viewer.addEventListener('click',e=>{if(e.target===viewer)hide();});
-   addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('open'))hide();if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!viewer.classList.contains('open')){e.preventDefault();search.focus();}});
-   items.forEach((item,i)=>{
-    item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label',item.textContent.trim()+' 문서 열기');
-    function openDoc(){previous=item;const heading=item.querySelector('b');const small=item.querySelector('small');const desc=item.querySelector('span');title.textContent=heading?heading.textContent.trim():('기록 문서 '+(i+1));meta.textContent=(small?small.textContent.trim():'CENTRAL ARCHIVE')+'  /  FILE '+String(i+1).padStart(3,'0');body.textContent=(desc?desc.textContent.trim():item.textContent.trim())+'\n\n본 문서는 TNO 팬메이드 세계관을 위한 가상 기록입니다. 실제 역사적 문서나 현실의 정부 자료가 아닙니다.\n\n열람 등급: 공개';viewer.classList.add('open');close.focus();}
-    item.addEventListener('click',openDoc);item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDoc();}});
-   });
-  }
- }
-})();
-</script>
+
 
 
 
@@ -1310,11 +1318,82 @@ doc2:["GOV-030","大試練準備に関する公報","中央公報局 · 公開�
 doc3:["CIV-014","オムスク中央区の生活記録","民政記録部 · 公開閲覧版",["オムスク中央区の日常は行政機関と産業施設の運営日程に密接に結びついている。通勤時間帯の鉄道と道路は混雑し、公共機関の業務時間は非常行政の告知により変更される場合がある。","食料と生活必需品は指定された配給所を通じて供給される。冬季の暖房と燃料割当は主要な行政課題であり、供給遅延は地区の月次記録に残される。","学校、医療施設、職場は限られた資源の中で運営を続ける。配給日程や施設運営の変更は公共掲示板と放送で伝えられる。"]],
 doc4:["URB-021","オムスク都市再建報告書","都市基盤局 · 公開閲覧版",["都市復旧は行政機能、鉄道輸送、産業設備、住宅基盤の維持を優先して検討する。資材供給、人員配置、冬季の作業条件を考慮し、事業を段階的に進める。","鉄道駅、主要道路、電力・暖房設備は優先点検対象である。老朽設備は修繕可能性を調査し、即時復旧が難しい施設には代替運用計画を設ける。","住宅区域の暖房、水道、医療へのアクセスは民政の重要課題である。学校や病院など公共施設の稼働状況は定期報告する。"]]}
 };
-(function(){const modal=document.getElementById('documentModal');if(!modal)return;let focus=null;
-function render(id){const d=archiveDocuments[document.documentElement.lang||'ko'][id]||archiveDocuments.ko[id];document.getElementById('documentNumber').textContent=d[0];document.getElementById('documentTitle').textContent=d[1];document.getElementById('documentDate').textContent=d[2];const heads=document.documentElement.lang==='en'?['Record Summary','Main Findings','Status and Measures']:document.documentElement.lang==='ja'?['記録概要','主な内容','現状と措置']:['기록 개요','주요 내용','현황 및 조치'];document.getElementById('documentBody').innerHTML=d[3].map((p,i)=>'<h3>'+(heads[i]|| (document.documentElement.lang==='en'?'Archivist Note':document.documentElement.lang==='ja'?'記録官注記':'기록관 주기'))+'</h3><p>'+p+'</p>').join('');document.getElementById('documentSignature').textContent=document.documentElement.lang==='en'?'CENTRAL ARCHIVE · END OF PUBLIC COPY':document.documentElement.lang==='ja'?'中央記録保管所 · 公開閲覧版終':'중앙 기록보관소 · 공개 열람본 끝';}
-function close(){modal.hidden=true;document.body.style.overflow='';if(focus)focus.focus();}
-document.querySelectorAll('.archive-open').forEach(b=>b.addEventListener('click',()=>{focus=b;modal.dataset.doc=b.dataset.doc;render(b.dataset.doc);modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('documentClose').focus();}));
-document.getElementById('documentClose').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(!modal.hidden&&e.key==='Escape')close()});window.refreshArchiveDocumentLanguage=()=>{if(!modal.hidden)render(modal.dataset.doc)};
+
+window.archiveDocuments=archiveDocuments;
+(function(){
+ const modal=document.getElementById("documentModal");
+ if(!modal)return;
+ const order=["doc1","doc2","doc3","doc4"];
+ const meta={
+  doc1:{kind:{ko:"역사 기록",en:"Historical record",ja:"歴史記録"},issuer:{ko:"역사기록국",en:"Historical Records Office",ja:"歴史記録局"}},
+  doc2:{kind:{ko:"행정 공보",en:"Administrative bulletin",ja:"行政公報"},issuer:{ko:"중앙 공보국",en:"Central Information Office",ja:"中央公報局"}},
+  doc3:{kind:{ko:"시민 생활 기록",en:"Civilian record",ja:"市民生活記録"},issuer:{ko:"민정기록부",en:"Civil Administration Records",ja:"民政記録部"}},
+  doc4:{kind:{ko:"도시 기반시설 보고",en:"Urban infrastructure report",ja:"都市基盤報告"},issuer:{ko:"도시기반시설국",en:"Department of Urban Infrastructure",ja:"都市基盤局"}}
+ };
+ const $=id=>document.getElementById(id);
+ const number=$("documentNumber"),title=$("documentTitle"),date=$("documentDate"),extra=$("documentExtra"),body=$("documentBody"),signature=$("documentSignature"),position=$("documentPosition");
+ const prev=$("documentPrevious"),next=$("documentNext"),closeButton=$("documentClose"),printButton=$("documentPrint");
+ let activeId=null,returnFocus=null;
+ function currentLang(){return ["ko","en","ja"].includes(document.documentElement.lang)?document.documentElement.lang:"ko";}
+ function label(key){const l=currentLang();const words={
+  ko:{public:"공개 열람본",copy:"열람용 사본",sections:"기록 단락",prev:"← 이전 문서",next:"다음 문서 →",end:"중앙 기록보관소 · 공개 열람본 끝",type:"문서 종류",issuer:"발행 부서",pages:"본문 단락",position:"문서"},
+  en:{public:"PUBLIC ACCESS",copy:"READING COPY",sections:"record sections",prev:"← PREVIOUS FILE",next:"NEXT FILE →",end:"CENTRAL ARCHIVE · END OF PUBLIC COPY",type:"DOCUMENT TYPE",issuer:"ISSUING OFFICE",pages:"BODY SECTIONS",position:"FILE"},
+  ja:{public:"公開閲覧版",copy:"閲覧用複製",sections:"記録項目",prev:"← 前の文書",next:"次の文書 →",end:"中央記録保管所 · 公開閲覧版終",type:"文書種別",issuer:"発行部門",pages:"本文項目",position:"文書"}
+ };return words[l][key];}
+ function render(id){
+  const lang=currentLang(),d=(window.archiveDocuments[lang]||window.archiveDocuments.ko)[id];
+  if(!d)return;
+  activeId=id;
+  const idx=order.indexOf(id),m=meta[id];
+  number.textContent=d[0];
+  title.textContent=d[1];
+  date.textContent=d[2];
+  $("documentClass").textContent="CENTRAL ARCHIVE / "+label("public");
+  extra.textContent=label("type")+": "+m.kind[lang]+"  ·  "+label("issuer")+": "+m.issuer[lang]+"  ·  "+d[3].length+" "+label("sections");
+  const heads=lang==="en"?["Record Summary","Main Findings","Status and Measures"]:lang==="ja"?["記録概要","主な内容","現状と措置"]:["기록 개요","주요 내용","현황 및 조치"];
+  body.innerHTML=d[3].map((p,i)=>"<h3>"+heads[i]+"</h3><p></p>").join("");
+  body.querySelectorAll("p").forEach((p,i)=>{p.textContent=d[3][i];});
+  signature.textContent=label("end");
+  position.textContent=String(idx+1).padStart(2,"0")+" / "+String(order.length).padStart(2,"0")+"  ·  "+label("position");
+  prev.textContent=label("prev");next.textContent=label("next");
+  prev.disabled=idx<=0;next.disabled=idx>=order.length-1;
+  modal.dataset.doc=id;
+ }
+ function open(id,trigger){
+  if(!order.includes(id))return;
+  returnFocus=trigger||document.activeElement;
+  render(id);modal.hidden=false;document.body.style.overflow="hidden";
+  closeButton.focus();
+ }
+ function close(){
+  modal.hidden=true;document.body.style.overflow="";
+  if(returnFocus&&typeof returnFocus.focus==="function")returnFocus.focus();
+ }
+ function move(delta){
+  const idx=order.indexOf(activeId),target=order[idx+delta];
+  if(target){render(target);closeButton.focus();}
+ }
+ document.querySelectorAll("#archive .archive-open").forEach(button=>{
+  button.addEventListener("click",()=>open(button.dataset.doc,button));
+ });
+ closeButton.addEventListener("click",close);
+ modal.addEventListener("click",event=>{if(event.target===modal)close();});
+ prev.addEventListener("click",()=>move(-1));next.addEventListener("click",()=>move(1));
+ printButton.addEventListener("click",()=>window.print());
+ document.addEventListener("keydown",event=>{
+  if(modal.hidden)return;
+  if(event.key==="Escape"){event.preventDefault();close();return;}
+  if(event.key==="ArrowLeft"){event.preventDefault();move(-1);return;}
+  if(event.key==="ArrowRight"){event.preventDefault();move(1);return;}
+  if(event.key==="Tab"){
+   const focusable=[closeButton,prev,next,printButton].filter(el=>!el.disabled);
+   const first=focusable[0],last=focusable[focusable.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
+ });
+ window.refreshArchiveDocumentLanguage=()=>{if(!modal.hidden&&activeId)render(activeId);};
+ window.openArchiveDocument=(id)=>open(id,null);
 })();
 </script>
 <script id="archive-language-preference">
@@ -1329,25 +1408,70 @@ document.getElementById('documentClose').addEventListener('click',close);modal.a
 
 <script id="archive-search-and-navigation">
 (function(){
+ "use strict";
  const search=document.getElementById("archiveSearch");
- if(!search)return;
- const items=[...document.querySelectorAll("#archive .archive-open")];
+ const category=document.getElementById("archiveCategory");
+ const items=Array.from(document.querySelectorAll("#archive .archive-open"));
  const count=document.getElementById("archiveSearchCount");
- const empty=document.createElement("div");
- empty.className="archive-empty";
- empty.textContent="일치하는 문서를 찾을 수 없습니다. 검색어를 바꾸어 주세요.";
- empty.setAttribute("role","status");
  const tools=document.querySelector("#archive .archive-tools");
+ if(!search||!category||!items.length)return;
+ const empty=document.createElement("div");empty.className="archive-empty";empty.setAttribute("role","status");empty.hidden=true;
+ empty.textContent="일치하는 문서를 찾을 수 없습니다. 검색어를 바꾸어 주세요.";
  if(tools)tools.insertAdjacentElement("afterend",empty);
+ const typeById={doc1:"history",doc2:"admin",doc3:"civil",doc4:"urban"};
+ const labels={
+  ko:{all:"전체 분류",history:"역사",admin:"행정",civil:"시민 생활",urban:"도시",none:"일치하는 문서를 찾을 수 없습니다.",count:(n,t)=>n+" / "+t+"개 문서"},
+  en:{all:"All categories",history:"History",admin:"Administration",civil:"Civilian life",urban:"Urban",none:"No matching records found.",count:(n,t)=>n+" / "+t+" FILES"},
+  ja:{all:"すべての分類",history:"歴史",admin:"行政",civil:"市民生活",urban:"都市",none:"一致する文書がありません。",count:(n,t)=>n+" / "+t+" 件"}
+ };
+ function lang(){return ["ko","en","ja"].includes(document.documentElement.lang)?document.documentElement.lang:"ko";}
+ function normalize(value){return String(value||"").normalize("NFKC").toLocaleLowerCase().replace(/\s+/g," ").trim();}
+ function setLanguage(){
+  const l=lang(),word=labels[l];
+  Array.from(category.options).forEach(option=>{const key=option.value;option.textContent=word[key]||key;});
+  empty.textContent=word.none;
+  search.placeholder=l==="en"?"Search title, file number, office or full text…":l==="ja"?"タイトル・文書番号・発行部門・本文を検索…":"제목·문서 번호·발행 부서·원문 검색…";
+  search.setAttribute("aria-label",l==="en"?"Search the full archive":l==="ja"?"記録保管所全体を検索":"기록보관소 전체 검색");
+ }
+ function sourceFor(item){
+  const id=item.dataset.doc;
+  const store=window.archiveDocuments||{};
+  const langKey=lang();
+  const localized=(store[langKey]&&store[langKey][id])||(store.ko&&store.ko[id]);
+  if(!localized)return {text:item.textContent,paragraphs:[]};
+  return {text:[localized[0],localized[1],localized[2],...localized[3]].join(" "),paragraphs:localized[3]};
+ }
  function update(){
-  const q=search.value.trim().toLocaleLowerCase();let shown=0;
-  items.forEach(item=>{const hay=(item.innerText+" "+(item.dataset.doc||"")).toLocaleLowerCase();const match=!q||hay.includes(q);item.hidden=!match;if(match)shown++;});
-  if(count)count.textContent=shown+" / "+items.length+" FILES";
+  const q=normalize(search.value),selected=category.value;
+  let shown=0;
+  items.forEach(item=>{
+   const id=item.dataset.doc,source=sourceFor(item);
+   const categoryMatch=selected==="all"||typeById[id]===selected;
+   const textMatch=!q||normalize(source.text+" "+item.textContent).includes(q);
+   const match=categoryMatch&&textMatch;
+   item.hidden=!match;
+   if(match)shown++;
+   let preview=item.querySelector(".archive-search-preview");
+   if(!preview){preview=document.createElement("span");preview.className="archive-search-preview";const content=item.querySelector("span");if(content)content.appendChild(preview);}
+   preview.textContent="";
+   if(q&&match){
+    const found=source.paragraphs.find(p=>normalize(p).includes(q))||source.text;
+    const compact=found.replace(/\s+/g," ").trim();
+    const index=normalize(compact).indexOf(q);
+    let snippet=compact;
+    if(index>=0){const start=Math.max(0,index-46),end=Math.min(compact.length,index+q.length+90);snippet=(start?"…":"")+compact.slice(start,end)+(end<compact.length?"…":"");}
+    preview.textContent=snippet;
+   }
+  });
+  const l=lang();count.textContent=labels[l].count(shown,items.length);empty.hidden=shown!==0;
   empty.classList.toggle("visible",shown===0);
  }
  search.addEventListener("input",update);
- document.querySelectorAll(".quick-links [data-page]").forEach(button=>button.addEventListener("click",()=>{if(typeof showPage==="function")showPage(button.dataset.page);}));
- update();
+ category.addEventListener("change",update);
+ document.querySelectorAll(".lang button").forEach(button=>button.addEventListener("click",()=>setTimeout(()=>{setLanguage();update();},0)));
+ setLanguage();update();
+ window.refreshArchiveSearch=()=>{setLanguage();update();};
+ document.querySelectorAll(".quick-links [data-page]").forEach(button=>button.addEventListener("click",()=>{if(typeof window.showPage==="function")window.showPage(button.dataset.page);}));
 })();
 </script>
 <script id="omsks-cinematic-script">
@@ -1461,6 +1585,9 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
   terminal.append(stamp,copy,returnButton);archiveSection.appendChild(terminal);
  }
  /* A vertical file-index rail, mapped to real document positions. */
+ const topButton=document.createElement("button");topButton.id="backToTop";topButton.type="button";topButton.textContent="↑";topButton.setAttribute("aria-label","맨 위로");document.body.appendChild(topButton);
+ topButton.addEventListener("click",()=>window.showPage("home"));
+ window.addEventListener("scroll",()=>topButton.classList.toggle("visible",window.scrollY>420),{passive:true});
  const rail=document.createElement("aside");rail.id="omsks-vertical-rail";rail.setAttribute("role","navigation");rail.setAttribute("aria-label","기록 구역 빠른 이동");
  rail.innerHTML='<i class="rail-track" aria-hidden="true"></i><i class="rail-fill" aria-hidden="true"></i>';
  const read=document.createElement("div");read.className="rail-read";
