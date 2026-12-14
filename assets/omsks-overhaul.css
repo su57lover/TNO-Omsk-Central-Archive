@@ -583,7 +583,7 @@ main>.section:not(#home):after{
 @keyframes oaOnlinePulse{0%,100%{opacity:.72}50%{opacity:1;text-shadow:0 0 8px rgba(211,108,109,.42)}}
 /* The city layer responds to the same restrained scroll parallax calculated by the scene script. */
 .omsks-city-canvas{transform:translate3d(0,var(--omsks-parallax,0px),0)}
-#documentModal:not([hidden]) .document-sheet:after{
+#documentModal:not([hidden]) .document-stamp{
  animation:oaSealPress .72s .22s cubic-bezier(.16,.78,.22,1) both;
  transform-origin:70% 30%;
 }
@@ -595,6 +595,6 @@ main>.section:not(#home):after{
 @media(prefers-reduced-motion:reduce){
  .omsks-view-reveal{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
  .oa-terminal-meter i,.oa-terminal-head b{animation:none!important}
- #documentModal:not([hidden]) .document-sheet:after{animation:none!important}
+ #documentModal:not([hidden]) .document-stamp{animation:none!important}
  .omsks-city-canvas{transform:none!important}
 }
