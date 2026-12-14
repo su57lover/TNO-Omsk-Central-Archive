@@ -872,6 +872,20 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 .city-record{scroll-margin-top:110px}
 @media(max-width:620px){.map-record-index-title{align-items:flex-start;flex-direction:column}.map-record-links{grid-template-columns:1fr}.map-record-links button{grid-template-columns:26px minmax(0,1fr) auto}.city-record{scroll-margin-top:88px}}
 </style>
+
+<style id="omsks-home-featured-records">
+.home-featured-records{margin:clamp(24px,4vh,42px) 0 25px;padding:16px;border:1px solid #59423a;background:linear-gradient(110deg,rgba(20,16,16,.92),rgba(9,15,17,.96));box-shadow:0 12px 34px rgba(0,0,0,.24)}
+.home-featured-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 11px;margin:0 0 10px;border-bottom:1px solid rgba(182,154,99,.35);color:#cfb37b;font:10px var(--pixel-font);letter-spacing:.14em}
+.home-featured-heading small{color:#758788;font-size:9px}
+.home-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.home-featured-record{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:142px;padding:13px;border:1px solid #3d3431;background:linear-gradient(145deg,#15191a,#0a1012);color:#ddd2bd;text-align:left;cursor:pointer;transition:transform .24s,border-color .24s,background .24s}
+.home-featured-record:hover{transform:translateY(-3px);border-color:#9c6257;background:linear-gradient(145deg,#251719,#0d1315)}
+.home-featured-record .featured-record-code{color:#c45a60;font:9px var(--pixel-font);letter-spacing:.1em}
+.home-featured-record b{margin:10px 0 5px;font:700 14px/1.45 var(--font-display)}
+.home-featured-record small{color:#91a19d;font:10px/1.65 var(--font-ui);text-align:left}
+.home-featured-record .featured-record-open{margin-top:auto;padding-top:10px;color:#c7a76b;font:9px var(--pixel-font)}
+@media(max-width:760px){.home-featured-grid{grid-template-columns:1fr}.home-featured-record{min-height:0}.home-featured-record b{margin-top:6px}.home-featured-heading{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -954,6 +968,14 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
     <div class="registry-row"><span data-i18n="registryAccess">열람 권한</span><b class="registry-open" data-i18n="registryPublic">PUBLIC ACCESS</b></div>
     <div class="registry-foot"><span>NETWORK NODE: OMSK-01</span><span>STATUS: <b data-i18n="networkOnline">정상</b></span></div>
    </article>
+  </div>
+  <div class="home-featured-records">
+   <div class="home-featured-heading"><span data-i18n="featuredRecordsTitle">대표 기록 열람</span><small>SELECTED PUBLIC RECORDS / 1960s</small></div>
+   <div class="home-featured-grid">
+    <button type="button" class="home-featured-record" data-open-doc="doc1"><span class="featured-record-code">HIST-001 / HISTORY</span><b data-i18n="doc1">국가 형성사 개요</b><small data-i18n="doc1d">소련 붕괴 이후 옴스크의 형성과 통일 과정</small><span class="featured-record-open" data-i18n="featuredOpen">문서 열람 →</span></button>
+    <button type="button" class="home-featured-record" data-open-doc="doc5"><span class="featured-record-code">ADM-012 / ADMINISTRATION</span><b data-i18n="doc5">중앙 행정기관 조직 안내</b><small data-i18n="doc5d">중앙 부서의 담당 업무와 보고 체계</small><span class="featured-record-open" data-i18n="featuredOpen">문서 열람 →</span></button>
+    <button type="button" class="home-featured-record" data-open-doc="doc10"><span class="featured-record-code">PUB-047 / BULLETIN</span><b data-i18n="doc10">서시베리아 중앙 공보 제47호</b><small data-i18n="doc10d">시민 공지와 신규 공개 자료의 정기 공보</small><span class="featured-record-open" data-i18n="featuredOpen">문서 열람 →</span></button>
+   </div>
   </div>
   <div class="ticker"><span data-i18n="ticker">국가 공보 방송 — 시민 여러분은 공식 발표를 확인하고 침착하게 일상 업무를 계속해 주십시오. · 중앙 기록보관소 · 대시련 D−30 · </span></div>
  </section>
@@ -1174,7 +1196,7 @@ economyTitle:"Industry and Economy",economyIntro:"Continuity matters as much as 
 peopleTitle:"Personnel Records",peopleIntro:"Profiles of figures and civilians appearing in the records of the state and city.",leadersTitle:"Central Leadership",leadersIntro:"Personnel files on the leadership and senior commanders of the Black League.",karbyshevDesc:"Founder of the Black League and head of state. In TNO, he is the central figure at the origin of the Omsk regime.",karbyshevImageNote:"Reference image: oil portrait of the historical figure",historicalPhoto:"Reference image: photograph of the historical figure",drozdovDesc:"Listed among the generals of the Black League. The photograph is a public historical portrait from 1998.",commandRosterTitle:"Command Staff Register",commandRosterIntro:"Names of senior generals appearing in TNO lore. Figures without a verified portrait are listed by name only.",civilianFilesTitle:"Civilian Files",imageDisclaimer:"Note: Portraits are game-image references presented by the TNO fan wiki. This is an unofficial fan-made project.",annaDesc:"Age 23. An ordinary clerical worker living in Omsk Central District. She values her daily life and close relationships more than war or state ideology.",userFile:"Visitor File",userDesc:"Anna's longtime friend. Name and personal details are variable and determined by the user's roleplay settings.",yazovDesc:"The military leader who succeeds Karbyshev. He leads the Black League's course from the center of the officer clique.",
 newsTitle:"Public Bulletins",newsIntro:"Administrative orders, public notices, and district circulars issued by the Central Information Office. Amended and withdrawn notices are marked separately.",bulletin1:"Central District nighttime travel notice",bulletin1d:"Residents are advised to avoid unnecessary travel at night and cooperate with identity checks.",bulletin2:"Changes to public ration office hours",bulletin2d:"Operating hours at selected ration offices have changed. Details are available from district administrative offices.",bulletin3:"Civilian alert broadcast test",bulletin3d:"Emergency broadcast equipment will be tested across the city.",bulletin4:"Central Archive access notice",bulletin4d:"Selected historical and administrative records are now available for digital viewing.",
 archiveTitle:"Central Archive",archiveIntro:"An index of records retained, classified, and cleared for public access after archival review.",doc1:"Overview of state formation",doc1d:"The formation of Omsk and reunification after the Soviet collapse",doc2:"Bulletin on preparations for the Great Trial",doc2d:"National emergency administration and public notices",doc3:"Life in Omsk Central District",doc3d:"Records on civilian life and the urban environment",doc4:"Omsk urban reconstruction report",doc4d:"Overview of major infrastructure and reconstruction plans",doc5:"Guide to central administrative offices",doc5d:"Responsibilities and reporting lines of central departments",doc6:"Winter heating and ration notice",doc6d:"Heating and distribution guidance for residents",doc7:"Monthly industrial facilities summary",doc7d:"A summary of industrial sectors and facility maintenance",doc8:"Regular foreign affairs review",doc8d:"A public overview of diplomatic conditions and trade relations",doc9:"Civilian petitions and administrative responses",doc9d:"Examples of everyday administrative case handling",doc10:"West Siberian Central Bulletin No. 47",doc10d:"Regular notices for residents and newly released records",archiveNote:"* Some documents are fictional roleplay materials and are not real government records.",
-networkOnline:"NETWORK ONLINE",quickTitle:"Quick Access to the Registry",quickDesc:"Jump to frequently consulted state records and public files.",quickState:"State Overview",quickPeople:"Personnel Register",quickNews:"Public Bulletins",quickArchive:"Document Reading Room",registryTitle:"Central Registry Status",registryRecords:"Public document index",registryLanguages:"Available languages",registryAccess:"Access permission",registryPublic:"PUBLIC ACCESS",archiveSearchLabel:"SEARCH RECORDS",dateline:"1960s · GREAT TRIAL D−30",alert:"NATIONAL ALERT STATUS"
+featuredRecordsTitle:"SELECTED ARCHIVE RECORDS",featuredOpen:"OPEN DOCUMENT →",networkOnline:"NETWORK ONLINE",quickTitle:"Quick Access to the Registry",quickDesc:"Jump to frequently consulted state records and public files.",quickState:"State Overview",quickPeople:"Personnel Register",quickNews:"Public Bulletins",quickArchive:"Document Reading Room",registryTitle:"Central Registry Status",registryRecords:"Public document index",registryLanguages:"Available languages",registryAccess:"Access permission",registryPublic:"PUBLIC ACCESS",archiveSearchLabel:"SEARCH RECORDS",dateline:"1960s · GREAT TRIAL D−30",alert:"NATIONAL ALERT STATUS"
 },
 ja:{
 navHome:"ホーム",navState:"国家情報",navHistory:"歴史",navGov:"政府",navEconomy:"産業・経済",navSociety:"社会・生活",navForeign:"対外関係",navCities:"都市・地域",navMilitary:"国防",navPeople:"人物",navNews:"公報",navArchive:"記録保管所",
@@ -1190,7 +1212,7 @@ economyTitle:"産業と経済",economyIntro:"生産量と同じく重要なの�
 peopleTitle:"人物記録",peopleIntro:"国家と都市の記録に登場する人物および民間人。",leadersTitle:"中央指導部",leadersIntro:"黒連盟の国家指導部と主要軍指揮官の人物記録。",karbyshevDesc:"黒連盟の創設者であり国家元首。TNO設定においてオムスク体制の出発点となる人物です。",karbyshevImageNote:"参考画像：実在人物を描いた油彩肖像画",historicalPhoto:"参考画像：実在人物の写真",drozdovDesc:"黒連盟の将軍名簿に含まれる人物。写真は1998年に撮影された実在人物の公開肖像です。",commandRosterTitle:"軍指揮部記録",commandRosterIntro:"TNO設定に登場する主要将軍の名簿。肖像資料を確認できない人物は名前のみ掲載しています。",civilianFilesTitle:"民間人記録",imageDisclaimer:"注：人物肖像はTNOファンWikiで紹介されているゲーム画像資料を使用しています。本サイトは非公式のファンメイド企画です。",annaDesc:"23歳。オムスク中央区に住む一般事務職の民間人。戦争や国家理念よりも、自分の日常と身近な人々を大切にしています。",userFile:"訪問者記録",userDesc:"アンナの幼なじみ。名前と詳細な個人情報は利用者の設定によって変わります。",yazovDesc:"カルビシェフの後を継ぐ軍人指導者。将校団の中心から黒連盟の路線を率います.",
 newsTitle:"政府公報",newsIntro:"中央広報局が発行した行政命令、市民向け案内、地区通達。修正・撤回された公告は別途表示します。",bulletin1:"中央区の夜間外出案内",bulletin1d:"市民は不要不急の夜間外出を控え、身分確認に協力してください。",bulletin2:"公共配給所の営業時間変更",bulletin2d:"一部配給所の営業時間が変更されました。詳細は地区行政事務所で確認できます。",bulletin3:"市民向け警報放送の試験",bulletin3d:"市内全域で緊急放送設備の点検が行われる予定です。",bulletin4:"中央記録保管所の閲覧案内",bulletin4d:"一部の歴史資料と行政記録がデジタル閲覧可能になりました。",
 archiveTitle:"中央記録保管所",archiveIntro:"保存・分類・審査を経て閲覧等級が付与された文書の目録。",doc1:"国家形成史の概要",doc1d:"ソ連崩壊後のオムスク形成と統一過程",doc2:"大試練準備に関する公報",doc2d:"国家非常体制と市民向け告知",doc3:"オムスク中央区の生活記録",doc3d:"民間人の日常と都市環境に関する記録",doc4:"オムスク都市再建報告書",doc4d:"主要インフラと復旧計画の概要",doc5:"中央行政機関案内",doc5d:"中央部門の担当業務と報告体制",doc6:"冬季暖房および配給案内",doc6d:"市民向けの暖房・配給告知",doc7:"産業施設月次状況報告",doc7d:"産業部門と施設維持状況の要約",doc8:"定期対外関係報告",doc8d:"外交環境と貿易関係の公開要約",doc9:"市民請願および行政回答記録",doc9d:"日常行政に関する請願処理事例",doc10:"西シベリア中央公報 第47号",doc10d:"市民向け告知と新規公開資料の定期公報",archiveNote:"* 一部の文書はロールプレイ用の架空資料であり、実際の政府文書ではありません。",
-networkOnline:"記録網 正常",quickTitle:"記録網クイックアクセス",quickDesc:"よく閲覧される行政記録と市民資料へ移動します。",quickState:"国家情報",quickPeople:"人物名簿",quickNews:"政府公報",quickArchive:"文書閲覧室",registryTitle:"中央登録状況",registryRecords:"公開文書索引",registryLanguages:"対応言語",registryAccess:"閲覧権限",registryPublic:"公開閲覧",archiveSearchLabel:"文書検索",dateline:"1960年代 · 大試練 D−30",alert:"国家非常警戒態勢"
+featuredRecordsTitle:"代表記録の閲覧",featuredOpen:"文書を開く →",networkOnline:"記録網 正常",quickTitle:"記録網クイックアクセス",quickDesc:"よく閲覧される行政記録と市民資料へ移動します。",quickState:"国家情報",quickPeople:"人物名簿",quickNews:"政府公報",quickArchive:"文書閲覧室",registryTitle:"中央登録状況",registryRecords:"公開文書索引",registryLanguages:"対応言語",registryAccess:"閲覧権限",registryPublic:"公開閲覧",archiveSearchLabel:"文書検索",dateline:"1960年代 · 大試練 D−30",alert:"国家非常警戒態勢"
 }
 };
 let lang="ko";
@@ -1753,8 +1775,9 @@ window.archiveDocuments=archiveDocuments;
   const idx=order.indexOf(activeId),target=order[idx+delta];
   if(target){recent=[target,...recent.filter(item=>item!==target)].slice(0,8);writeList(recentKey,recent);renderPersonalIndex();render(target);syncFavoriteButton();closeButton.focus();}
  }
- document.querySelectorAll("#archive .archive-open").forEach(button=>{
-  button.addEventListener("click",()=>open(button.dataset.doc,button));
+ document.querySelectorAll("#archive .archive-open,[data-open-doc]").forEach(button=>{
+  const id=button.dataset.doc||button.dataset.openDoc;
+  button.addEventListener("click",()=>open(id,button));
  });
  document.querySelectorAll("#news .news").forEach(article=>{
   article.tabIndex=0;article.setAttribute("role","button");
