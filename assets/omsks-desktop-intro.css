@@ -78,3 +78,8 @@ body:after{opacity:.045!important;background:repeating-linear-gradient(to bottom
  margin-inline:auto!important;
  image-rendering:auto!important;
 }
+
+.explorer-path button{padding:0 3px;border:0;background:transparent;color:#40565b;font:inherit;cursor:pointer}
+.explorer-path button:hover{color:#1d3c43;text-decoration:underline}
+.explorer-path button:focus-visible{outline:1px solid #6f9290;outline-offset:1px}
+.explorer-path>span{padding:0 3px;color:#9a7d4e}
