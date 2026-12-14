@@ -1435,6 +1435,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
   const max=Math.max(1,doc.scrollHeight-window.innerHeight);
   const progress=Math.max(0,Math.min(1,window.scrollY/max));
   fill.style.height=(progress*100).toFixed(2)+"%";
+  rail.classList.toggle("active",window.scrollY>30);
   const probe=window.scrollY+(header?header.getBoundingClientRect().height:0)+Math.max(130,window.innerHeight*.3);
   let current=sections[0];
   for(const section of sections){const top=section.getBoundingClientRect().top+window.scrollY;if(top<=probe)current=section;else break;}
@@ -1602,7 +1603,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
  const originalShow=window.showPage;
  if(typeof originalShow==="function"){window.showPage=function(page){originalShow(page);signalOnChapterChange();};}
  rebuildRail();requestProgress();
- if(boot){/* retain the existing boot/skip behavior; fade into the continuous archive once */}
+ 
 })();
 </script>
 </body>
