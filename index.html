@@ -1515,7 +1515,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
   window.dispatchEvent(new Event("omsks-audio-state"));
  }
  window.setArchiveMusicEnabled=setEnabled;
- window.getArchiveMusicEnabled=()=>enabled;
+ window.getArchiveMusicEnabled=()=>enabled&&!failed;
  function onReady(){
   if(ready)return;
   ready=true;failed=false;
