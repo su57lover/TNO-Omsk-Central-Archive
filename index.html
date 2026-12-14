@@ -886,6 +886,18 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 .home-featured-record .featured-record-open{margin-top:auto;padding-top:10px;color:#c7a76b;font:9px var(--pixel-font)}
 @media(max-width:760px){.home-featured-grid{grid-template-columns:1fr}.home-featured-record{min-height:0}.home-featured-record b{margin-top:6px}.home-featured-heading{align-items:flex-start;flex-direction:column}}
 </style>
+
+<style id="omsks-portrait-viewer-style">
+#people .portrait-img{cursor:zoom-in}
+.portrait-lightbox[hidden]{display:none!important}
+.portrait-lightbox{position:fixed;inset:0;z-index:3600;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.9);backdrop-filter:blur(9px)}
+.portrait-lightbox-sheet{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(560px,100%);max-height:92vh;padding:18px;border:1px solid #88664d;background:linear-gradient(145deg,#15191a,#080c0e);box-shadow:0 22px 80px rgba(0,0,0,.7)}
+.portrait-lightbox-sheet img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;object-fit:contain;background:#080d10}
+.portrait-lightbox-sheet strong{color:#e7dcc5;text-align:center;font:700 15px/1.5 var(--font-display)}
+.portrait-lightbox-sheet small{color:#87999a;text-align:center;font:9px/1.5 var(--font-meta)}
+.portrait-lightbox-close{position:absolute;right:8px;top:8px;z-index:1;width:38px;height:38px;border:1px solid #a17b5c;background:rgba(12,14,14,.92);color:#e3d5b9;font-size:25px;cursor:pointer}
+@media(max-width:620px){.portrait-lightbox{padding:10px}.portrait-lightbox-sheet{padding:12px}.portrait-lightbox-sheet img{max-height:76vh}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -1728,7 +1740,7 @@ window.archiveDocuments=archiveDocuments;
  function open(id,trigger){
   if(!order.includes(id))return;
   const fallback=document.querySelector('#archive .archive-open[data-doc="'+id+'"]');
-  returnFocus=(trigger&&trigger.closest(".archive-personal-entry"))?fallback:(trigger||fallback||document.activeElement);
+  returnFocus=(trigger&&(trigger.closest(".archive-personal-entry")||trigger.closest(".document-related-link")))?fallback:(trigger||fallback||document.activeElement);
   recent=[id,...recent.filter(item=>item!==id)].slice(0,8);writeList(recentKey,recent);renderPersonalIndex();
   render(id);modal.hidden=false;document.body.style.overflow="hidden";syncFavoriteButton();
   closeButton.focus();
@@ -1802,7 +1814,9 @@ window.archiveDocuments=archiveDocuments;
    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
   }
  });
- window.refreshArchiveDocumentLanguage=()=>{renderPersonalIndex();if(!modal.hidden){if(activeKind==="newspaper"&&activePublication)renderPublication(activePublication);else if(activeId){render(activeId);syncFavoriteButton();}}};
+ function syncNewsLabels(){document.querySelectorAll("#news .news").forEach(article=>{const heading=article.querySelector("b"),headline=heading?heading.textContent.trim():"";const l=currentLang();article.setAttribute("aria-label",(l==="en"?"Open newspaper article: ":l==="ja"?"新聞記事を開く: ":"신문 기사 열기: ")+headline);});}
+ syncNewsLabels();
+ window.refreshArchiveDocumentLanguage=()=>{renderPersonalIndex();syncNewsLabels();if(!modal.hidden){if(activeKind==="newspaper"&&activePublication)renderPublication(activePublication);else if(activeId){render(activeId);syncFavoriteButton();}}};
  window.openArchiveDocument=(id)=>open(id,null);
 })();
 </script>
@@ -2238,6 +2252,36 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
  });
   rebuildRail();requestProgress();
  
+})();
+</script>
+<script id="archive-portrait-viewer">
+(function(){
+ "use strict";
+ const images=Array.from(document.querySelectorAll("#people .portrait-img"));
+ if(!images.length)return;
+ const overlay=document.createElement("div");overlay.className="portrait-lightbox";overlay.hidden=true;overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","Portrait photograph viewer");
+ const sheet=document.createElement("div");sheet.className="portrait-lightbox-sheet";
+ const close=document.createElement("button");close.type="button";close.className="portrait-lightbox-close";close.textContent="×";close.setAttribute("aria-label","Close portrait");
+ const enlarged=document.createElement("img");enlarged.alt="";
+ const caption=document.createElement("strong"),credit=document.createElement("small");
+ sheet.append(close,enlarged,caption,credit);overlay.appendChild(sheet);document.body.appendChild(overlay);
+ let returnFocus=null;
+ function hide(){overlay.hidden=true;document.body.style.overflow="";if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
+ function show(image){
+  returnFocus=image;enlarged.src=image.currentSrc||image.src;enlarged.alt=image.alt||"Portrait photograph";
+  const card=image.closest(".portrait-card");
+  const heading=card&&card.querySelector("h3"),source=card&&card.querySelector(".image-credit");
+  caption.textContent=heading?heading.textContent.replace(/\s+/g," ").trim():"Personnel portrait";
+  credit.textContent=source?source.textContent.trim():"CENTRAL ARCHIVE · PERSONNEL FILE";
+  overlay.hidden=false;document.body.style.overflow="hidden";close.focus();
+ }
+ images.forEach(image=>{
+  image.tabIndex=0;image.setAttribute("role","button");image.setAttribute("aria-haspopup","dialog");image.setAttribute("aria-label",(image.alt||"인물 초상화")+" 크게 보기");
+  image.addEventListener("click",()=>show(image));
+  image.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();show(image);}});
+ });
+ close.addEventListener("click",hide);overlay.addEventListener("click",event=>{if(event.target===overlay)hide();});
+ document.addEventListener("keydown",event=>{if(overlay.hidden)return;if(event.key==="Escape"){event.preventDefault();hide();}else if(event.key==="Tab"){event.preventDefault();close.focus();}});
 })();
 </script>
 </body>
