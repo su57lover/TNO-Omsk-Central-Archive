@@ -1452,7 +1452,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
  const archiveSection=document.getElementById("archive");
  if(archiveSection&&!archiveSection.querySelector(".omsks-terminal")){
   const terminal=document.createElement("div");terminal.className="omsks-terminal";
-  const stamp=document.createElement("div");stamp.className="omsks-terminal-stamp";stamp.textContent="PUBLIC\\nCOPY";
+  const stamp=document.createElement("div");stamp.className="omsks-terminal-stamp";stamp.textContent="PUBLIC / COPY";
   const copy=document.createElement("div");copy.className="omsks-terminal-copy";
   const heading=document.createElement("strong");heading.textContent="END OF PUBLIC INDEX";
   const sub=document.createElement("span");sub.textContent="CENTRAL ARCHIVE · FILE SERIES HIST-001 / GOV-030 / CIV-014 / URB-021";
@@ -1659,6 +1659,22 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
  function signalOnChapterChange(){signalFlash();}
  const originalShow=window.showPage;
  if(typeof originalShow==="function"){window.showPage=function(page){originalShow(page);signalOnChapterChange();};}
+ /* Observe every chapter from the start: section changes must not leave passed titles invisible. */
+ const revealTargets=document.querySelectorAll(".page-title,.panel,.command-panel,.stat,.event,.card,.city-record,.archive-item,.news,.portrait-card");
+ let continuousReveal=null;
+ if(!reduce&&"IntersectionObserver" in window){
+  continuousReveal=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");continuousReveal.unobserve(entry.target);}});
+  },{threshold:.045,rootMargin:"0px 0px -3% 0px"});
+ }
+ revealTargets.forEach(element=>{
+  element.classList.add("motion-item");
+  const bounds=element.getBoundingClientRect();
+  const sticky=header?header.getBoundingClientRect().height:0;
+  if(reduce||bounds.bottom<=sticky+8)element.classList.add("is-visible");
+  else if(continuousReveal)continuousReveal.observe(element);
+  else element.classList.add("is-visible");
+ });
  rebuildRail();requestProgress();
  
 })();
