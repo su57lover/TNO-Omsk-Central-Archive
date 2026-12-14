@@ -102,3 +102,100 @@ body:after{opacity:.045!important;background:repeating-linear-gradient(to bottom
 #explorerFileList .archive-file:focus-visible{outline:2px solid #6f9691;outline-offset:-2px}
 @media(max-width:620px) and (max-height:700px){.desktop-notice{display:none}}
 @media(prefers-reduced-motion:reduce){.explorer-window,#explorerFileList .archive-file{animation:none!important;opacity:1!important;transform:none!important}}
+
+
+/* Quality pass 02 — paper-metal workstation, legible Korean UI, tactile controls */
+#boot .desktop-shell{
+ background:#10171b;
+ background-image:
+  radial-gradient(ellipse at 50% 12%,rgba(160,126,91,.18),transparent 42%),
+  linear-gradient(180deg,#1a2428 0%,#11191d 58%,#090f12 100%);
+}
+#boot .desktop-workspace{
+ background:
+  radial-gradient(ellipse at 72% 23%,rgba(171,126,91,.22),transparent 29%),
+  radial-gradient(ellipse at 16% 82%,rgba(68,111,116,.28),transparent 42%),
+  linear-gradient(135deg,#253137 0%,#111a1f 48%,#29251f 100%);
+}
+#boot .desktop-workspace:before{
+ opacity:.26;
+ background:
+  linear-gradient(160deg,transparent 0 46%,rgba(197,177,141,.13) 46.1%,transparent 46.4%),
+  repeating-linear-gradient(0deg,transparent 0 5px,rgba(224,218,201,.028) 6px),
+  linear-gradient(90deg,rgba(0,0,0,.18),transparent 22%,transparent 78%,rgba(0,0,0,.18));
+}
+#boot .explorer-window{
+ border:1px solid #a4aaa3;
+ box-shadow:0 32px 90px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.18),inset 0 1px rgba(255,255,255,.45);
+}
+#boot .explorer-titlebar{
+ background:linear-gradient(180deg,#667d83 0%,#405961 54%,#344a52 100%);
+ border-bottom-color:#293f45;
+}
+#boot .explorer-title-icon{box-shadow:inset 0 1px rgba(255,255,255,.8),0 1px 3px rgba(0,0,0,.18)}
+#boot .window-controls span{cursor:default;box-shadow:inset 0 1px rgba(255,255,255,.16)}
+#boot .explorer-menubar{background:linear-gradient(180deg,#f2f2ed,#e3e6e0)}
+#boot .explorer-toolbar{background:linear-gradient(180deg,#e8eae5,#d8ddd8)}
+#boot .explorer-sidebar{background:linear-gradient(90deg,#edf0eb,#e4e8e2)}
+#boot .explorer-file-area{background:linear-gradient(180deg,#fffefa,#f5f5ef)}
+#boot .archive-file{transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
+#boot .archive-file:hover{
+ background:#e9eeea;border-color:#d2dbd5;transform:translateX(2px);
+}
+#boot .archive-file.selected{
+ background:linear-gradient(90deg,#dce9e4,#e9efea);
+ border-color:#91aaa2;box-shadow:inset 3px 0 #8e514d,0 1px 3px rgba(42,63,59,.08);
+}
+#boot .archive-file.selected .file-name b{color:#1d3539}
+#boot .tree-item{border:1px solid transparent;border-radius:2px;transition:background .16s,color .16s}
+#boot .tree-item.current{background:#d8e3de;border-color:#bdcbc4;box-shadow:inset 2px 0 #8b4b4d}
+#boot .explorer-path{box-shadow:inset 0 1px 2px rgba(30,44,40,.08)}
+#boot .explorer-preview{
+ background:linear-gradient(145deg,#f2f3ed,#e7ebe5);
+}
+#boot .preview-file-icon{
+ box-shadow:0 5px 12px rgba(50,65,62,.16),inset 0 1px rgba(255,255,255,.9);
+}
+#boot .explorer-statusbar{
+ background:linear-gradient(180deg,#eef0eb,#dfe4dd);
+}
+#boot .desktop-taskbar{
+ background:linear-gradient(180deg,#35434a,#1c292f 65%,#111a20);
+ box-shadow:0 -4px 16px rgba(0,0,0,.2);
+}
+#boot .desktop-notice{
+ background:linear-gradient(145deg,rgba(15,20,21,.91),rgba(7,11,12,.86));
+ border-color:rgba(197,169,123,.42);
+ box-shadow:0 12px 32px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.045);
+}
+#boot .boot-skip{
+ border-radius:2px;transition:background .16s,color .16s,border-color .16s;
+}
+#boot .boot-skip:hover{background:rgba(184,151,103,.16);border-color:rgba(210,183,135,.7);color:#f0e4ce}
+#boot .explorer-preview .boot-btn{
+ background:linear-gradient(180deg,#647f82,#3e5c60);
+ border-color:#405d5e;box-shadow:0 2px 0 #263f43,0 4px 10px rgba(35,56,54,.12);
+}
+#boot .explorer-preview .boot-btn:hover{background:linear-gradient(180deg,#78908e,#4b6b69)}
+#boot .explorer-preview .boot-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #263f43}
+#boot .file-loading{
+ border-color:#b59a6d;
+ background:linear-gradient(145deg,rgba(22,25,25,.98),rgba(8,11,12,.98));
+ box-shadow:0 28px 90px rgba(0,0,0,.72),inset 0 0 0 1px rgba(255,255,255,.035);
+}
+#boot .loading-track{height:6px;border:1px solid #4c4940;background:#20282a}
+#boot .loading-track i{background:linear-gradient(90deg,#8e343d,#b99a65,#e1d0a9);box-shadow:0 0 12px rgba(193,161,108,.25)}
+#boot .desktop-icon{transition:transform .18s,filter .18s}
+#boot .desktop-icon:hover{transform:translateY(-2px);filter:brightness(1.12)}
+#boot .desktop-icon-art{box-shadow:0 7px 16px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.22)}
+#boot :focus-visible{outline:2px solid #a77a50!important;outline-offset:3px!important}
+@media(max-width:620px){
+ #boot .explorer-window{box-shadow:0 18px 44px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.12)}
+ #boot .desktop-icons{filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+ #boot .desktop-icon{font-size:9px;line-height:1.35}
+ #boot .explorer-file-area{border-top:1px solid #d6ddd6}
+}
+@media(prefers-reduced-motion:reduce){
+ #boot .archive-file,#boot .tree-item,#boot .desktop-icon{transition:none!important}
+ #boot .archive-file:hover,#boot .desktop-icon:hover{transform:none!important}
+}
