@@ -836,6 +836,28 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 .archive-volume-control output{color:#d8c69f;text-align:right;font:10px var(--pixel-font);font-variant-numeric:tabular-nums}
 @media(max-width:620px){.archive-volume-control{grid-template-columns:1fr 42px;gap:5px 10px}.archive-volume-control label{grid-column:1/-1}.archive-volume-control input{grid-column:1}.archive-volume-control output{grid-column:2;grid-row:2}}
 </style>
+
+<style id="omsks-related-records-style">
+.document-stamp{display:inline-block;margin-top:18px;padding:4px 10px;border:2px solid #9a343b;color:#9a343b;font:700 10px var(--pixel-font);letter-spacing:.14em;transform:rotate(-3deg)}
+.document-stamp[data-document-type="doc1"]{border-color:#687a62;color:#687a62}
+.document-stamp[data-document-type="doc2"],.document-stamp[data-document-type="doc5"]{border-color:#96363c;color:#96363c}
+.document-stamp[data-document-type="doc3"],.document-stamp[data-document-type="doc6"],.document-stamp[data-document-type="doc9"]{border-color:#657b85;color:#657b85}
+.document-stamp[data-document-type="doc4"],.document-stamp[data-document-type="doc7"]{border-color:#8d7653;color:#8d7653}
+.document-stamp[data-document-type="doc8"]{border-color:#66717e;color:#66717e}
+.document-related{margin-top:22px;padding-top:15px;border-top:1px dashed rgba(171,144,100,.4)}
+.document-related[hidden]{display:none!important}
+.document-related h3{margin:0 0 10px;color:#a78f68;font:10px var(--pixel-font);letter-spacing:.15em}
+.document-related-link{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;margin:5px 0;border:1px solid rgba(102,80,63,.48);background:rgba(0,0,0,.16);color:#d6c8a8;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.document-related-link:hover{background:rgba(110,48,52,.2);border-color:#98605b;transform:translateX(3px)}
+.document-related-link small{flex:0 0 75px;color:#bf9e67;font:10px var(--pixel-font)}
+.document-related-link span{font:12px/1.5 var(--font-ui)}
+.document-sheet[data-document-type="doc1"]{background-image:repeating-linear-gradient(0deg,rgba(68,69,43,.025) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(91,86,51,.055),transparent 6%,transparent 94%,rgba(91,86,51,.05))}
+.document-sheet[data-document-type="doc2"],.document-sheet[data-document-type="doc5"]{border-top:5px solid #883c3e}
+.document-sheet[data-document-type="doc3"],.document-sheet[data-document-type="doc6"],.document-sheet[data-document-type="doc9"]{background-image:repeating-linear-gradient(0deg,rgba(78,103,115,.025) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(78,103,115,.045),transparent 6%,transparent 94%,rgba(78,103,115,.04))}
+.document-sheet[data-document-type="doc4"],.document-sheet[data-document-type="doc7"]{background-image:repeating-linear-gradient(0deg,rgba(112,86,49,.035) 0 1px,transparent 1px 5px),linear-gradient(90deg,rgba(112,86,49,.065),transparent 7%,transparent 93%,rgba(112,86,49,.05))}
+.document-sheet[data-document-type="doc8"]{border-left:4px solid #6b7481}
+@media(max-width:620px){.document-related-link{align-items:flex-start}.document-related-link small{flex-basis:68px}.document-related-link span{font-size:11px}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -1083,6 +1105,8 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
     <div class="document-extra" id="documentExtra"></div>
     <div class="document-body" id="documentBody"></div>
     <div class="document-signature" id="documentSignature"></div>
+    <div class="document-stamp" id="documentStamp">PUBLIC COPY</div>
+    <div class="document-related" id="documentRelated"></div>
     <div class="document-controls">
      <button type="button" id="documentPrevious">← PREVIOUS FILE</button>
      <span id="documentPosition">RECORD 01 / 04</span>
@@ -1558,7 +1582,7 @@ window.archiveDocuments=archiveDocuments;
   doc10:{kind:{ko:"정기 공보",en:"Regular bulletin",ja:"定期公報"},issuer:{ko:"중앙 공보국",en:"Central Information Office",ja:"中央公報局"}}
  };
  const $=id=>document.getElementById(id);
- const number=$("documentNumber"),title=$("documentTitle"),date=$("documentDate"),extra=$("documentExtra"),body=$("documentBody"),signature=$("documentSignature"),position=$("documentPosition");
+ const number=$("documentNumber"),title=$("documentTitle"),date=$("documentDate"),extra=$("documentExtra"),body=$("documentBody"),signature=$("documentSignature"),position=$("documentPosition"),stamp=$("documentStamp"),related=$("documentRelated");
  const prev=$("documentPrevious"),next=$("documentNext"),closeButton=$("documentClose"),printButton=$("documentPrint"),favoriteButton=$("documentFavorite");
  const favoritesRoot=$("archiveFavoritesList"),recentRoot=$("archiveRecentList");
  const favoriteTitle=$("archiveFavoritesTitle"),recentTitle=$("archiveRecentTitle"),personalNote=$("archivePersonalNote");
@@ -1601,25 +1625,56 @@ window.archiveDocuments=archiveDocuments;
  renderPersonalIndex();
  function currentLang(){return ["ko","en","ja"].includes(document.documentElement.lang)?document.documentElement.lang:"ko";}
  function label(key){const l=currentLang();const words={
-  ko:{public:"공개 열람본",copy:"열람용 사본",sections:"기록 단락",prev:"← 이전 문서",next:"다음 문서 →",end:"중앙 기록보관소 · 공개 열람본 끝",type:"문서 종류",issuer:"발행 부서",pages:"본문 단락",position:"문서"},
-  en:{public:"PUBLIC ACCESS",copy:"READING COPY",sections:"record sections",prev:"← PREVIOUS FILE",next:"NEXT FILE →",end:"CENTRAL ARCHIVE · END OF PUBLIC COPY",type:"DOCUMENT TYPE",issuer:"ISSUING OFFICE",pages:"BODY SECTIONS",position:"FILE"},
-  ja:{public:"公開閲覧版",copy:"閲覧用複製",sections:"記録項目",prev:"← 前の文書",next:"次の文書 →",end:"中央記録保管所 · 公開閲覧版終",type:"文書種別",issuer:"発行部門",pages:"本文項目",position:"文書"}
+  ko:{public:"공개 열람본",copy:"열람용 사본",sections:"기록 단락",prev:"← 이전 문서",next:"다음 문서 →",end:"중앙 기록보관소 · 공개 열람본 끝",type:"문서 종류",issuer:"발행 부서",pages:"본문 단락",position:"문서",related:"관련 기록",stamp:"공개"},
+  en:{public:"PUBLIC ACCESS",copy:"READING COPY",sections:"record sections",prev:"← PREVIOUS FILE",next:"NEXT FILE →",end:"CENTRAL ARCHIVE · END OF PUBLIC COPY",type:"DOCUMENT TYPE",issuer:"ISSUING OFFICE",pages:"BODY SECTIONS",position:"FILE",related:"RELATED RECORDS",stamp:"PUBLIC COPY"},
+  ja:{public:"公開閲覧版",copy:"閲覧用複製",sections:"記録項目",prev:"← 前の文書",next:"次の文書 →",end:"中央記録保管所 · 公開閲覧版終",type:"文書種別",issuer:"発行部門",pages:"本文項目",position:"文書",related:"関連記録",stamp:"公開閲覧"}
  };return words[l][key];}
+
+ const relatedRecords={
+  doc1:["doc5","doc8","doc10"],
+  doc2:["doc6","doc9","doc10"],
+  doc3:["doc6","doc9","doc4"],
+  doc4:["doc7","doc3","doc5"],
+  doc5:["doc2","doc9","doc1"],
+  doc6:["doc3","doc9","doc2"],
+  doc7:["doc4","doc6"],
+  doc8:["doc1","doc10"],
+  doc9:["doc3","doc6","doc5"],
+  doc10:["doc2","doc8","doc1"]
+ };
+ function renderRelated(id,lang){
+  related.replaceChildren();
+  const heading=document.createElement("h3");heading.textContent=label("related");related.appendChild(heading);
+  (relatedRecords[id]||[]).forEach(target=>{
+   const d=(window.archiveDocuments[lang]&&window.archiveDocuments[lang][target])||window.archiveDocuments.ko[target];
+   if(!d)return;
+   const button=document.createElement("button");button.type="button";button.className="document-related-link";
+   const code=document.createElement("small");code.textContent=d[0];
+   const name=document.createElement("span");name.textContent=d[1];
+   button.append(code,name);
+   button.addEventListener("click",()=>open(target,document.querySelector('#archive .archive-open[data-doc="'+target+'"]')));
+   related.appendChild(button);
+  });
+  related.hidden=!(related.children.length>1);
+ }
  function render(id){
   const lang=currentLang(),d=(window.archiveDocuments[lang]||window.archiveDocuments.ko)[id];
   if(!d)return;
   activeId=id;activeKind="record";activePublication=null;
-  documentSheet.dataset.kind="record";modal.dataset.kind="record";favoriteButton.disabled=false;
+  documentSheet.dataset.kind="record";documentSheet.dataset.documentType=id;modal.dataset.kind="record";favoriteButton.disabled=false;
+  related.hidden=false;
   const idx=order.indexOf(id),m=meta[id];
   number.textContent=d[0];
   title.textContent=d[1];
   date.textContent=d[2];
   $("documentClass").textContent="CENTRAL ARCHIVE / "+label("public");
-  extra.textContent=label("type")+": "+m.kind[lang]+"  ·  "+d[3].length+" "+label("sections");
+  extra.textContent=label("type")+": "+m.kind[lang]+"  ·  "+label("issuer")+": "+m.issuer[lang]+"  ·  "+d[3].length+" "+label("sections");
+  stamp.textContent=label("stamp");stamp.dataset.documentType=id;
   const heads=lang==="en"?["Record Summary","Main Findings","Status and Measures"]:lang==="ja"?["記録概要","主な内容","現状と措置"]:["기록 개요","주요 내용","현황 및 조치"];
   body.innerHTML=d[3].map((p,i)=>"<h3>"+heads[i]+"</h3><p></p>").join("");
   body.querySelectorAll("p").forEach((p,i)=>{p.textContent=d[3][i];});
   signature.textContent=label("end");
+  renderRelated(id,lang);
   position.textContent=String(idx+1).padStart(2,"0")+" / "+String(order.length).padStart(2,"0")+"  ·  "+label("position");
   prev.textContent=label("prev");next.textContent=label("next");
   prev.disabled=idx<=0;next.disabled=idx>=order.length-1;
@@ -1627,7 +1682,8 @@ window.archiveDocuments=archiveDocuments;
  }
  function open(id,trigger){
   if(!order.includes(id))return;
-  returnFocus=trigger||document.activeElement;
+  const fallback=document.querySelector('#archive .archive-open[data-doc="'+id+'"]');
+  returnFocus=(trigger&&trigger.closest(".archive-personal-entry"))?fallback:(trigger||fallback||document.activeElement);
   recent=[id,...recent.filter(item=>item!==id)].slice(0,8);writeList(recentKey,recent);renderPersonalIndex();
   render(id);modal.hidden=false;document.body.style.overflow="hidden";syncFavoriteButton();
   closeButton.focus();
@@ -1637,7 +1693,7 @@ window.archiveDocuments=archiveDocuments;
   activeKind="newspaper";activeId=null;activePublication=article;
   publicationList=Array.from(document.querySelectorAll("#news .news"));
   const idx=publicationList.indexOf(article),lang=currentLang();
-  documentSheet.dataset.kind="newspaper";modal.dataset.kind="newspaper";favoriteButton.disabled=true;
+  documentSheet.dataset.kind="newspaper";documentSheet.dataset.documentType="newspaper";modal.dataset.kind="newspaper";favoriteButton.disabled=true;related.hidden=true;
   favoriteButton.textContent=lang==="en"?"NEWSPAPER ITEM":lang==="ja"?"新聞記事":"신문 기사";
   favoriteButton.classList.remove("is-favorite");favoriteButton.setAttribute("aria-pressed","false");
   const articleTitle=article.querySelector("b"),articleTime=article.querySelector("time"),articleBody=article.querySelector("p");
@@ -1672,7 +1728,7 @@ window.archiveDocuments=archiveDocuments;
    return;
   }
   const idx=order.indexOf(activeId),target=order[idx+delta];
-  if(target){render(target);syncFavoriteButton();closeButton.focus();}
+  if(target){recent=[target,...recent.filter(item=>item!==target)].slice(0,8);writeList(recentKey,recent);renderPersonalIndex();render(target);syncFavoriteButton();closeButton.focus();}
  }
  document.querySelectorAll("#archive .archive-open").forEach(button=>{
   button.addEventListener("click",()=>open(button.dataset.doc,button));
