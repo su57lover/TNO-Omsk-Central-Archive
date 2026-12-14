@@ -62,13 +62,14 @@
   setText(".desktop-icon:nth-child(3) > span:last-child",w.desktop[2]);
   setText(".desktop-icon:nth-child(4) > span:last-child",w.desktop[3]);
   const win=document.getElementById("explorerWindow");if(win)win.setAttribute("aria-label",w.window);
+  const shell=document.getElementById("desktopShell");if(shell)shell.setAttribute("aria-label",w.top);
+  const icons=document.querySelector(".desktop-icons");if(icons)icons.setAttribute("aria-label",root.lang==="ko"?"바탕화면 바로가기":root.lang==="ja"?"デスクトップのショートカット":"Desktop shortcuts");
   setText(".explorer-title > span:last-child",w.window);
   document.querySelectorAll(".explorer-menubar > span:not(.explorer-menubar-right)").forEach((el,i)=>{if(w.menus[i])el.textContent=w.menus[i];});
   setText(".explorer-menubar-right",w.build);setText(".path-label",w.address);setText(".toolbar-go",w.go);
   setText(".sidebar-heading",w.folders);
   const sideHeads=document.querySelectorAll(".explorer-sidebar .sidebar-heading");if(sideHeads[1])sideHeads[1].textContent=w.system;
   const tree=document.querySelectorAll(".explorer-sidebar .tree-item");
-  if(tree[0])setTail(".explorer-sidebar .tree-item:nth-of-type(1)", ""); // preserve folder glyphs
   if(tree[0])tree[0].lastChild.nodeValue=" "+(root.lang==="en"?"Workstation":root.lang==="ja"?"ワークステーション":"워크스테이션");
   if(tree[1])tree[1].lastChild.nodeValue=" "+(root.lang==="en"?"Local Disk (C:)":root.lang==="ja"?"ローカルディスク (C:)":"로컬 디스크 (C:)");
   if(tree[7])tree[7].lastChild.nodeValue=" "+w.recent;
@@ -107,7 +108,7 @@
   const entries=fs[key()]||[];
   entries.forEach(raw=>{
    const item=localize(raw);
-   const row=document.createElement("button");row.type="button";row.className="archive-file";row.setAttribute("aria-pressed","false");row.dataset.kind=item.kind;
+   const row=document.createElement("button");row.type="button";row.className="archive-file";row.setAttribute("aria-pressed","false");row.dataset.kind=item.kind;row.dataset.filename=item.name;
    const name=document.createElement("span");name.className="file-name";
    const icon=document.createElement("span");icon.className="file-document-icon";icon.textContent=item.icon;
    const title=document.createElement("span");const bold=document.createElement("b");bold.textContent=item.name;const small=document.createElement("small");small.textContent=item.note;title.append(bold,small);name.append(icon,title);
@@ -115,8 +116,8 @@
    row.append(name,type,size,date);row.addEventListener("click",()=>select(raw,row));row.addEventListener("dblclick",()=>{select(raw,row);openSelected();});row.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();select(raw,row);openSelected();}});
    list.appendChild(row);
   });
-  if(footer)footer.textContent=entries.length+" "+t().objects+" · "+t().noSelected+" · "+location();
-  preview(null);
+  if(selected){const selectedRow=list.querySelector('[data-filename="'+CSS.escape(selected.name)+'"]');if(selectedRow){selectedRow.classList.add("selected");selectedRow.setAttribute("aria-pressed","true");}preview(localize(selected));if(footer)footer.textContent=entries.length+" "+t().objects+" · 1 "+t().selected+" · "+location();}
+  else{if(footer)footer.textContent=entries.length+" "+t().objects+" · "+t().noSelected+" · "+location();preview(null);}
  }
  function openSelected(){if(!selected||busy||done)return;if(selected.kind==="folder"){navigate(selected.name);return;}launch();}
  function finish(){if(done)return;done=true;cancelAnimationFrame(raf);boot.classList.remove("opening");boot.classList.add("done");document.body.classList.add("archive-entered");window.scrollTo({top:0,behavior:"instant"});}
