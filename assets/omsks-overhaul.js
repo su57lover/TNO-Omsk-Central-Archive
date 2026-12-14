@@ -107,7 +107,7 @@
    const target=event.target,typing=target&&(target.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(target.tagName));
    if(event.key==="Escape"&&!overlay.hidden){hide();return;}
    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();open();return;}
-   if(event.key==="/"&&!typing&&!overlay.hidden===false){event.preventDefault();open();}
+   if(event.key==="/"&&!typing&&overlay.hidden){event.preventDefault();open();}
   });
   const langObserver=new MutationObserver(()=>{
    const w2=words();trigger.textContent=w2.search;trigger.setAttribute("aria-label",w2.searchLabel);
