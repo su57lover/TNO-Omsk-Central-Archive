@@ -589,8 +589,8 @@ main>.section:not(#home):after{
 }
 @keyframes oaSealPress{
  0%{opacity:0;transform:rotate(-24deg) scale(1.45)}
- 65%{opacity:.85;transform:rotate(-10deg) scale(.94)}
- 100%{opacity:1;transform:rotate(-13deg) scale(1)}
+ 65%{opacity:.85;transform:rotate(-1deg) scale(.94)}
+ 100%{opacity:1;transform:rotate(-3deg) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){
  .omsks-view-reveal{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
