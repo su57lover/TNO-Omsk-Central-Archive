@@ -199,3 +199,8 @@ body:after{opacity:.045!important;background:repeating-linear-gradient(to bottom
  #boot .archive-file,#boot .tree-item,#boot .desktop-icon{transition:none!important}
  #boot .archive-file:hover,#boot .desktop-icon:hover{transform:none!important}
 }
+
+#boot .taskbar-start{font-family:Arial,"Noto Sans KR",sans-serif;font-size:10px;letter-spacing:0}
+#boot .taskbar-running{font-family:"Courier New","Noto Sans KR",monospace;font-size:9px}
+#boot .explorer-menubar,#boot .file-area-heading,#boot .explorer-preview dt,#boot .explorer-preview dd,#boot .file-area-footer,#boot .explorer-statusbar{font-family:"Courier New","Noto Sans KR",monospace}
+#boot .explorer-menubar,#boot .file-area-heading,#boot .explorer-preview dt,#boot .explorer-preview dd{letter-spacing:.025em}
