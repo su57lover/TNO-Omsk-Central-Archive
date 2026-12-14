@@ -559,6 +559,53 @@ button{touch-action:manipulation}
 @media(max-width:620px){.archive-boot-status{margin-top:16px;padding:10px 11px}.archive-boot-status-head{font-size:9px}.archive-boot-lines{font-size:8px}.archive-item{padding:14px 12px!important}.document-sheet:after{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.boot:before,.boot:after,.statusbar:after,.omsk-seal img,.hero,.section.active,.motion-item,.document-modal:not([hidden]),.document-sheet,.document-body p,.live-indicator i{animation:none!important}.motion-item{opacity:1!important;transform:none!important}.archive-item,.news,#documentClose{transition:none!important}}
 </style>
+<style id="omsks-vertical-cinematic">
+/* OMSK VERTICAL CINEMATIC SYSTEM — NUMBERED-inspired, translated to the archive */
+:root{--omsks-rail:#b9444b;--omsks-brass:#c2a16b;--omsks-ice:rgba(202,220,218,.2)}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{isolation:isolate}
+#omsks-atmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,9,.08),rgba(5,7,9,.3)),radial-gradient(ellipse at 50% 42%,transparent 30%,rgba(0,0,0,.42) 100%);mix-blend-mode:screen;opacity:.42}
+main{position:relative;z-index:1}
+header{position:sticky;z-index:35}
+#omsks-vertical-rail{position:fixed;z-index:28;right:13px;top:50%;transform:translateY(-50%);width:34px;height:min(54vh,440px);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.82}
+#omsks-vertical-rail .rail-track{position:absolute;top:12px;bottom:12px;left:16px;width:1px;background:linear-gradient(180deg,transparent,rgba(194,161,107,.48) 12%,rgba(194,161,107,.22) 88%,transparent)}
+#omsks-vertical-rail .rail-fill{position:absolute;top:12px;left:15px;width:3px;height:0;background:linear-gradient(180deg,#d8bd83,#9d3039);box-shadow:0 0 9px rgba(201,73,77,.55);transition:height .35s}
+#omsks-vertical-rail .rail-node{position:absolute;left:11px;width:11px;height:11px;border:1px solid #b69a63;background:#101214;transform:rotate(45deg);transition:background .25s,box-shadow .25s}
+#omsks-vertical-rail .rail-node.active{background:#c4474e;box-shadow:0 0 0 4px rgba(196,71,78,.14),0 0 13px rgba(196,71,78,.7)}
+#omsks-vertical-rail .rail-read{position:absolute;right:27px;top:0;min-width:112px;text-align:right;padding:6px 8px;background:rgba(7,9,10,.84);border-right:2px solid #9e343b;color:#c9b78e;font:10px/1.5 var(--pixel-font,monospace);letter-spacing:.08em;opacity:0;transform:translateX(5px);transition:opacity .3s,transform .3s}
+#omsks-vertical-rail.active .rail-read{opacity:1;transform:none}
+#omsks-vertical-rail .rail-read b{display:block;color:#e8dfce;font-size:11px;font-weight:700}
+#omsks-scene-flash{position:fixed;inset:0;z-index:26;pointer-events:none;background:radial-gradient(ellipse at center,rgba(190,55,62,.18),rgba(0,0,0,0) 68%);opacity:0}
+#omsks-scene-flash.fire{animation:omsksSignalFlash .62s ease-out}
+@keyframes omsksSignalFlash{0%{opacity:0}18%{opacity:.9}100%{opacity:0}}
+.section.active{animation:omsksSectionArrival .72s cubic-bezier(.18,.72,.2,1) both}
+@keyframes omsksSectionArrival{0%{opacity:0;transform:translateY(26px) scale(.992);filter:blur(5px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+.hero{min-height:clamp(360px,58vh,620px);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -20%;pointer-events:none;background:linear-gradient(112deg,transparent 36%,rgba(197,164,111,.035) 47%,rgba(211,184,137,.16) 50%,rgba(197,164,111,.035) 53%,transparent 64%);transform:translateX(-80%) skewX(-12deg);animation:omsksSearchlight 12s ease-in-out infinite}
+@keyframes omsksSearchlight{0%,18%{transform:translateX(-80%) skewX(-12deg);opacity:0}35%{opacity:1}65%,100%{transform:translateX(80%) skewX(-12deg);opacity:0}}
+.hero h1{text-shadow:0 0 24px rgba(184,50,59,.16),2px 2px 0 rgba(0,0,0,.35)}
+.hero .hero-meta span{position:relative;overflow:hidden}
+.hero .hero-meta span:after{content:"";position:absolute;left:-120%;top:0;width:70%;height:100%;background:linear-gradient(90deg,transparent,rgba(214,184,130,.2),transparent);animation:omsksMetalSweep 6s ease-in-out infinite}
+@keyframes omsksMetalSweep{0%,65%{left:-120%}90%,100%{left:150%}}
+.panel,.command-panel,.card,.city-record,.person,.archive-item,.news,.stat,.portrait-card{transform-origin:50% 80%;will-change:transform,opacity}
+.motion-item{opacity:0;transform:translate3d(0,28px,0) rotateX(2deg);filter:blur(3px);transition:opacity .8s ease,transform .85s cubic-bezier(.18,.72,.2,1),filter .8s ease}
+.motion-item.is-visible{opacity:1;transform:none;filter:none}
+.archive-item{position:relative;overflow:hidden}
+.archive-item:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,transparent,#b7464c,transparent);transform:scaleY(0);transform-origin:top;transition:transform .45s}
+.archive-item:hover:before,.archive-item:focus-visible:before{transform:scaleY(1)}
+.document-sheet{transform:perspective(1000px) rotateX(4deg) translateY(18px);transform-origin:top center;transition:transform .5s cubic-bezier(.2,.75,.2,1),opacity .35s}
+#documentModal:not([hidden]) .document-sheet{animation:omsksPaperDrop .65s cubic-bezier(.16,.78,.22,1) both}
+@keyframes omsksPaperDrop{0%{opacity:0;transform:perspective(1000px) rotateX(13deg) translateY(-35px) scale(.97)}65%{opacity:1;transform:perspective(1000px) rotateX(-1deg) translateY(3px) scale(1.005)}100%{opacity:1;transform:perspective(1000px) rotateX(0) translateY(0) scale(1)}}
+.document-sheet:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 49%,transparent 62%);transform:translateX(-130%);animation:omsksPaperLight 1.4s .25s ease-out both}
+@keyframes omsksPaperLight{to{transform:translateX(130%)}}
+.boot-inner{overflow:hidden}
+.boot-inner:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(215,190,145,.035) 4px),linear-gradient(90deg,transparent,rgba(183,55,64,.07),transparent);animation:omsksBootInterference 5s steps(8,end) infinite}
+@keyframes omsksBootInterference{0%,92%,100%{opacity:.18;transform:translateY(0)}94%{opacity:.7;transform:translateY(-2px)}96%{opacity:.28;transform:translateY(1px)}}
+#readingProgress{z-index:151}
+@media(max-width:620px){#omsks-vertical-rail{right:2px;width:25px;height:38vh;opacity:.66}#omsks-vertical-rail .rail-track{left:12px}#omsks-vertical-rail .rail-fill{left:11px}#omsks-vertical-rail .rail-node{left:7px}#omsks-vertical-rail .rail-read{right:21px;min-width:90px;font-size:9px}.hero{min-height:330px}.motion-item{transform:translate3d(0,18px,0)}}
+@media(prefers-reduced-motion:reduce){#omsks-atmosphere,#omsks-scene-flash{display:none!important}.motion-item{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.section.active{animation:none!important}.hero:before{display:none!important}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -1238,6 +1285,44 @@ if(modal){
  if(close)close.addEventListener("click",function(){requestAnimationFrame(requestProgress);});
 }
 document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(function(button){button.addEventListener("click",function(){requestAnimationFrame(requestProgress);});});
+})();
+</script>
+<script id="omsks-vertical-cinematic-script">
+/* OMSK VERTICAL CINEMATIC SYSTEM */
+(function(){
+ "use strict";
+ const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const canvas=document.createElement("canvas");canvas.id="omsks-atmosphere";canvas.setAttribute("aria-hidden","true");document.body.prepend(canvas);
+ const flash=document.createElement("div");flash.id="omsks-scene-flash";flash.setAttribute("aria-hidden","true");document.body.appendChild(flash);
+ const nav=document.getElementById("nav");
+ const rail=document.createElement("aside");rail.id="omsks-vertical-rail";rail.setAttribute("aria-hidden","true");
+ rail.innerHTML='<i class="rail-track"></i><i class="rail-fill"></i><div class="rail-read"><b>ARCHIVE LEVEL 01</b><span>Омск · CENTRAL RECORDS</span></div>';
+ document.body.appendChild(rail);
+ const fill=rail.querySelector(".rail-fill"),read=rail.querySelector(".rail-read");
+ const ctx=canvas.getContext("2d",{alpha:true});
+ let w=0,h=0,dpr=1,raf=0,particles=[],last=0,scrollQueued=false;
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(1.5,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.min(72,Math.max(28,Math.round(w*h/17000)))},()=>({x:rand(0,w),y:rand(0,h),r:rand(.35,1.65),v:rand(5,19),drift:rand(-5,5),a:rand(.08,.32),warm:Math.random()<.18}));}
+ function draw(ts){if(reduce||document.hidden)return;const dt=Math.min(.04,(ts-last)/1000||.016);last=ts;ctx.clearRect(0,0,w,h);
+  const glowX=w*(.18+.64*(.5+.5*Math.sin(ts*.00011))),g=ctx.createRadialGradient(glowX,h*.12,0,glowX,h*.12,Math.max(w,h)*.58);g.addColorStop(0,"rgba(194,161,107,.075)");g.addColorStop(1,"rgba(194,161,107,0)");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  for(const p of particles){p.y+=p.v*dt;p.x+=p.drift*dt+Math.sin(ts*.00025+p.y*.009)*.12;if(p.y>h+8){p.y=-8;p.x=rand(0,w)}if(p.x<-8)p.x=w+8;if(p.x>w+8)p.x=-8;ctx.beginPath();ctx.fillStyle=p.warm?"rgba(198,151,105,"+p.a+")":"rgba(195,211,211,"+p.a+")";ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
+  raf=requestAnimationFrame(draw);
+ }
+ if(!reduce){resize();raf=requestAnimationFrame(draw)}
+ function sectionNames(){return [...document.querySelectorAll(".section")].filter(x=>x.id);}
+ const labels={home:"ЦЕНТРАЛЬНЫЙ АРХИВ",state:"ГОСУДАРСТВО",history:"ИСТОРИЧЕСКИЙ ФОН",government:"АДМИНИСТРАЦИЯ",economy:"ЭКОНОМИКА",society:"ГРАЖДАНСКАЯ ЖИЗНЬ",foreign:"ВНЕШНИЕ СВЯЗИ",cities:"ГОРОДСКИЕ ОКРУГА",military:"ОБОРОНА",people:"КАДРОВЫЙ РЕЕСТР",news:"ОФИЦИАЛЬНЫЕ СВОДКИ",archive:"АРХИВ ДОКУМЕНТОВ"};
+ function updateRail(){const sections=sectionNames(),active=document.querySelector(".section.active"),idx=Math.max(0,sections.indexOf(active)),pct=sections.length>1?idx/(sections.length-1):0;fill.style.height=(pct*100)+"%";rail.querySelectorAll(".rail-node").forEach((n,i)=>n.classList.toggle("active",i===idx));const id=active?active.id:"home";read.innerHTML="<b>LEVEL "+String(idx+1).padStart(2,"0")+" / "+String(sections.length).padStart(2,"0")+"</b><span>"+(labels[id]||id.toUpperCase())+"</span>";rail.classList.add("active");}
+ function rebuildRail(){rail.querySelectorAll(".rail-node").forEach(n=>n.remove());const sections=sectionNames();sections.forEach((s,i)=>{const n=document.createElement("i");n.className="rail-node";n.style.top=(12+(sections.length>1?i/(sections.length-1):0)*Math.max(0,rail.clientHeight-24))+"px";rail.appendChild(n)});updateRail();}
+ function signal(){flash.classList.remove("fire");void flash.offsetWidth;flash.classList.add("fire");}
+ let previous="";
+ const mo=new MutationObserver(()=>{const active=document.querySelector(".section.active");if(!active)return;if(active.id!==previous){previous=active.id;signal();updateRail();}});
+ document.querySelectorAll(".section").forEach(s=>mo.observe(s,{attributes:true,attributeFilter:["class"]}));
+ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("click",()=>{setTimeout(updateRail,80);}));
+ const boot=document.querySelector(".boot");if(boot){boot.addEventListener("transitionend",()=>{if(boot.classList.contains("done")){signal();updateRail();}},{once:false});}
+ function scrollSignal(){if(scrollQueued)return;scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;const y=scrollY;document.documentElement.style.setProperty("--omsks-scroll",String(y));});}
+ addEventListener("scroll",scrollSignal,{passive:true});addEventListener("resize",()=>{if(!reduce)resize();rebuildRail();});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!reduce){last=0;raf=requestAnimationFrame(draw)}});
+ rebuildRail();setTimeout(updateRail,500);
 })();
 </script>
 </body>
