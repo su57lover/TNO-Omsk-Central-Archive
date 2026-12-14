@@ -606,6 +606,100 @@ header{position:sticky;z-index:35}
 @media(max-width:620px){#omsks-vertical-rail{right:2px;width:25px;height:38vh;opacity:.66}#omsks-vertical-rail .rail-track{left:12px}#omsks-vertical-rail .rail-fill{left:11px}#omsks-vertical-rail .rail-node{left:7px}#omsks-vertical-rail .rail-read{right:21px;min-width:90px;font-size:9px}.hero{min-height:330px}.motion-item{transform:translate3d(0,18px,0)}}
 @media(prefers-reduced-motion:reduce){#omsks-atmosphere,#omsks-scene-flash{display:none!important}.motion-item{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.section.active{animation:none!important}.hero:before{display:none!important}}
 </style>
+<style id="omsks-archive-worldbuilding">
+/* OMSK ARCHIVE — CONTINUOUS DOSSIER EXPERIENCE */
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+main{position:relative;z-index:1;max-width:1160px;padding-top:22px;padding-bottom:18vh}
+.section{display:block!important;position:relative;min-height:0;padding-bottom:clamp(54px,8vh,100px);margin-bottom:clamp(32px,5vh,64px);scroll-margin-top:108px;animation:none!important}
+.section:not(#home){padding-top:clamp(20px,4vh,48px);border-top:1px solid rgba(182,154,99,.2);background:linear-gradient(180deg,rgba(182,154,99,.025),transparent 220px)}
+.section:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(182,154,99,.22),rgba(174,55,63,.2),transparent);pointer-events:none}
+.section.active{display:block!important;animation:none!important}
+.section .page-title{position:relative;overflow:hidden;margin-bottom:clamp(18px,3vh,30px);padding:clamp(20px,3vw,32px);border-left:3px solid #96363d;background:linear-gradient(105deg,rgba(22,23,23,.98),rgba(11,15,17,.92)),repeating-linear-gradient(0deg,transparent 0 4px,rgba(194,161,107,.022) 5px)}
+.section .page-title:after{content:"";position:absolute;right:-35px;top:-52px;width:190px;height:190px;border:1px solid rgba(182,154,99,.12);border-radius:50%;box-shadow:0 0 0 14px rgba(182,154,99,.018),0 0 0 29px rgba(182,154,99,.012);pointer-events:none}
+.omsks-chapter-mark{display:flex;align-items:center;gap:11px;margin:0 0 12px;color:#bba477;font:10px/1.4 "Courier New",monospace;letter-spacing:.16em;text-transform:uppercase}
+.omsks-chapter-mark:before{content:"";display:block;width:26px;height:2px;background:linear-gradient(90deg,#a73740,#c4a66d)}
+.omsks-chapter-mark .chapter-number{color:#e16d72;font-weight:bold}
+#home .hero{min-height:clamp(510px,76svh,790px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(28px,5vw,58px);padding-bottom:clamp(34px,7vh,76px);isolation:isolate;border-color:#704047;background:linear-gradient(180deg,rgba(5,9,12,.13),rgba(5,8,11,.25) 42%,rgba(5,8,11,.94) 100%);box-shadow:inset 0 0 100px rgba(0,0,0,.55),0 20px 54px rgba(0,0,0,.3)}
+#home .hero:before{z-index:1;opacity:.5}
+#home .hero:after{z-index:1;bottom:-38px;right:1%;color:rgba(192,157,109,.075);text-shadow:0 4px 35px rgba(0,0,0,.4)}
+#home .hero>*:not(canvas){position:relative;z-index:2}
+#home .hero .omsks-chapter-mark{margin-bottom:18px;color:#d0b77d}
+#home .hero .kicker{font-size:11px;letter-spacing:.2em;text-shadow:0 2px 8px #000}
+#home .hero h1{max-width:800px;font-size:clamp(34px,5.5vw,66px);line-height:1.13;letter-spacing:.025em;text-wrap:balance;text-shadow:0 4px 24px rgba(0,0,0,.8),0 0 30px rgba(179,48,57,.13)}
+#home .hero p{max-width:700px;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+#home .hero-meta{gap:10px 18px;margin-top:30px}
+#home .hero-meta span{padding:6px 0 6px 10px;background:linear-gradient(90deg,rgba(0,0,0,.42),transparent);font-size:10px}
+.omsks-city-canvas{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important;opacity:.92;pointer-events:none;transform:translate3d(0,var(--omsks-parallax,0px),0) scale(1.055);transform-origin:center bottom;filter:saturate(.76) contrast(1.06)}
+body[data-archive-time="day"] #home .hero{background:linear-gradient(180deg,rgba(5,9,12,.04),rgba(5,8,11,.23) 46%,rgba(5,8,11,.9) 100%)}
+body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness(1.18) contrast(.98)}
+#omsks-atmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.52}
+#omsks-scene-flash{position:fixed;inset:0;z-index:26;pointer-events:none;background:radial-gradient(ellipse at center,rgba(190,55,62,.17),rgba(0,0,0,0) 68%);opacity:0}
+#omsks-scene-flash.fire{animation:omsksSignalFlash .7s ease-out}
+@keyframes omsksSignalFlash{0%{opacity:0}16%{opacity:.85}100%{opacity:0}}
+#omsks-vertical-rail{position:fixed;z-index:29;right:calc(8px + env(safe-area-inset-right,0px));top:17%;height:62%;width:42px;pointer-events:auto;opacity:.48;transition:opacity .3s}
+#omsks-vertical-rail.active{opacity:.96}
+#omsks-vertical-rail .rail-track{position:absolute;top:12px;bottom:12px;left:18px;width:1px;background:linear-gradient(180deg,transparent,rgba(194,161,107,.55) 10%,rgba(194,161,107,.24) 90%,transparent)}
+#omsks-vertical-rail .rail-fill{position:absolute;top:12px;left:17px;width:3px;height:0;background:linear-gradient(180deg,#d8bd83,#9d3039);box-shadow:0 0 9px rgba(201,73,77,.55);transition:height .2s linear}
+#omsks-vertical-rail .rail-node{position:absolute;left:12px;width:13px;height:13px;padding:0;border:1px solid rgba(194,161,107,.7);background:#111416;transform:rotate(45deg);border-radius:0;cursor:pointer;pointer-events:auto;transition:background .2s,box-shadow .2s,scale .2s}
+#omsks-vertical-rail .rail-node:hover{scale:1.2;background:#7b2931}
+#omsks-vertical-rail .rail-node.active{background:#c4474e;border-color:#edbd83;box-shadow:0 0 0 4px rgba(196,71,78,.13),0 0 13px rgba(196,71,78,.7)}
+#omsks-vertical-rail .rail-read{position:absolute;right:35px;top:0;min-width:124px;text-align:right;padding:7px 9px;background:rgba(7,9,10,.9);border-right:2px solid #9e343b;color:#c9b78e;font:10px/1.5 "Courier New",monospace;opacity:0;transform:translateX(5px);transition:opacity .3s,transform .3s;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+#omsks-vertical-rail.active .rail-read{opacity:1;transform:none}
+#omsks-vertical-rail .rail-read b{display:block;color:#e8dfce;font-size:10px;letter-spacing:.1em}
+#omsks-vertical-rail .rail-read span{display:block;color:#c3a36d;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.omsks-shift-toggle{flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid #604047;background:rgba(17,18,18,.9);color:#d2b87b;cursor:pointer;font-size:17px;line-height:1;transition:background .2s,border-color .2s,transform .2s}
+.omsks-shift-toggle:hover{background:#34191e;border-color:#b4545a;transform:translateY(-1px)}
+.panel,.command-panel,.card,.city-record,.person,.archive-item,.news,.stat,.portrait-card{position:relative}
+.panel,.command-panel,.card,.city-record,.person,.stat,.portrait-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.panel:hover,.command-panel:hover,.card:hover,.city-record:hover,.person:hover,.portrait-card:hover{transform:translateY(-3px);border-color:rgba(183,119,103,.72);box-shadow:0 14px 32px rgba(0,0,0,.28),inset 0 1px rgba(218,190,146,.05)}
+.panel:before,.command-panel:before,.card:before{content:"";position:absolute;left:0;top:0;width:34px;height:2px;background:linear-gradient(90deg,#a43a42,transparent);opacity:.85}
+.page-title h1{font-size:clamp(27px,4vw,38px);letter-spacing:.015em}
+.page-title p{max-width:760px}
+.archive-item{overflow:hidden;background:linear-gradient(100deg,#101517,#0a1114);border-left:2px solid transparent;transition:background .25s,border-color .25s,padding .25s}
+.archive-item:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,transparent,#ba414a,transparent);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+.archive-item:hover,.archive-item:focus-visible{background:linear-gradient(100deg,#1b1717,#0d1417);border-left-color:#a84349;padding-left:18px}
+.archive-item:hover:before,.archive-item:focus-visible:before{transform:scaleY(1)}
+#documentModal:not([hidden]) .document-sheet{animation:omsksPaperDrop .68s cubic-bezier(.16,.78,.22,1) both}
+@keyframes omsksPaperDrop{0%{opacity:0;transform:perspective(1000px) rotateX(13deg) translateY(-35px) scale(.97)}65%{opacity:1;transform:perspective(1000px) rotateX(-1deg) translateY(3px) scale(1.005)}100%{opacity:1;transform:perspective(1000px) rotateX(0) translateY(0) scale(1)}}
+.document-sheet{position:relative;background-color:#ded5bd;background-image:repeating-linear-gradient(0deg,rgba(65,52,31,.018) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(95,68,38,.045),transparent 5%,transparent 95%,rgba(95,68,38,.045));box-shadow:0 26px 85px rgba(0,0,0,.72),0 0 0 7px rgba(181,154,100,.035)}
+.document-sheet:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 49%,transparent 62%);transform:translateX(-130%);animation:omsksPaperLight 1.35s .25s ease-out both}
+@keyframes omsksPaperLight{to{transform:translateX(130%)}}
+#home .grid,#home .command-grid{margin-top:clamp(18px,3vh,28px)}
+#home .ticker{margin-top:26px}
+@media(max-width:900px){
+ #omsks-vertical-rail{right:3px;width:34px}
+ #omsks-vertical-rail .rail-track{left:14px}
+ #omsks-vertical-rail .rail-fill{left:13px}
+ #omsks-vertical-rail .rail-node{left:8px}
+ #omsks-vertical-rail .rail-read{right:29px;min-width:112px}
+}
+@media(max-width:620px){
+ main{padding:12px 12px 14vh}
+ .section{scroll-margin-top:88px;padding-bottom:58px;margin-bottom:30px}
+ .section:not(#home){padding-top:22px}
+ #home .hero{min-height:clamp(520px,78svh,700px);padding:22px 18px 30px}
+ #home .hero h1{font-size:clamp(30px,8vw,43px)}
+ #home .hero-meta{gap:7px 12px;margin-top:20px}
+ #home .hero-meta span{font-size:8px}
+ .omsks-chapter-mark{font-size:9px;letter-spacing:.11em}
+ #omsks-vertical-rail{right:0;top:22%;height:48%;width:26px;opacity:.5}
+ #omsks-vertical-rail .rail-track{left:11px}
+ #omsks-vertical-rail .rail-fill{left:10px}
+ #omsks-vertical-rail .rail-node{left:5px;width:11px;height:11px}
+ #omsks-vertical-rail .rail-read{right:23px;min-width:92px;padding:5px 6px;font-size:9px}
+ .omsks-shift-toggle{width:31px;height:31px;flex-basis:31px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ #omsks-atmosphere,#omsks-scene-flash{display:none!important}
+ #home .hero:before{animation:none!important}
+ .omsks-city-canvas{transform:none!important}
+ .section,.section.active{animation:none!important}
+ .panel,.command-panel,.card,.city-record,.person,.stat,.portrait-card{transition:none!important}
+ .panel:hover,.command-panel:hover,.card:hover,.city-record:hover,.person:hover,.portrait-card:hover{transform:none!important}
+ .document-sheet:after{display:none!important}
+}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -1288,41 +1382,227 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
 })();
 </script>
 <script id="omsks-vertical-cinematic-script">
-/* OMSK VERTICAL CINEMATIC SYSTEM */
+/* OMSK ARCHIVE: vertical narrative, winter city scene, section navigator */
 (function(){
  "use strict";
  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const canvas=document.createElement("canvas");canvas.id="omsks-atmosphere";canvas.setAttribute("aria-hidden","true");document.body.prepend(canvas);
- const flash=document.createElement("div");flash.id="omsks-scene-flash";flash.setAttribute("aria-hidden","true");document.body.appendChild(flash);
+ const sections=Array.from(document.querySelectorAll("main > .section"));
+ if(!sections.length)return;
+ const header=document.querySelector("header");
  const nav=document.getElementById("nav");
- const rail=document.createElement("aside");rail.id="omsks-vertical-rail";rail.setAttribute("aria-hidden","true");
- rail.innerHTML='<i class="rail-track"></i><i class="rail-fill"></i><div class="rail-read"><b>ARCHIVE LEVEL 01</b><span>Омск · CENTRAL RECORDS</span></div>';
+ const hero=document.querySelector("#home .hero");
+ const codes=["HQ-00","REG-01","HIS-02","GOV-03","ECO-04","CIV-05","DIP-06","URB-07","DEF-08","PER-09","INF-10","ARC-11"];
+ const chapterNames=["CENTRAL ARCHIVE","STATE REGISTER","HISTORICAL RECORDS","GOVERNMENT OFFICE","INDUSTRIAL REGISTER","CIVIL RECORDS","FOREIGN AFFAIRS","CITY DOSSIERS","DEFENCE REGISTER","PERSONNEL FILES","PUBLIC BULLETINS","DOCUMENT INDEX"];
+ function navName(id){const b=nav&&nav.querySelector('[data-page="'+id+'"]');return b?(b.textContent||"").trim():id.toUpperCase();}
+ sections.forEach((section,index)=>{
+  section.dataset.archiveChapter=codes[index]||("FILE-"+String(index+1).padStart(2,"0"));
+  const target=section.querySelector(".page-title")||section.querySelector(".hero");
+  if(target&&!target.querySelector(".omsks-chapter-mark")){
+   const mark=document.createElement("div");mark.className="omsks-chapter-mark";
+   const num=document.createElement("span");num.className="chapter-number";num.textContent=String(index+1).padStart(2,"0")+" / "+String(sections.length).padStart(2,"0");
+   const name=document.createElement("span");name.className="chapter-name";name.textContent=chapterNames[index]||"CENTRAL RECORD";
+   mark.append(num,name);target.insertBefore(mark,target.firstChild);
+  }
+ });
+ /* A vertical file-index rail, mapped to real document positions. */
+ const rail=document.createElement("aside");rail.id="omsks-vertical-rail";rail.setAttribute("role","navigation");rail.setAttribute("aria-label","기록 구역 빠른 이동");
+ rail.innerHTML='<i class="rail-track" aria-hidden="true"></i><i class="rail-fill" aria-hidden="true"></i>';
+ const read=document.createElement("div");read.className="rail-read";
+ const readTop=document.createElement("b"),readBottom=document.createElement("span");read.append(readTop,readBottom);rail.appendChild(read);
+ const fill=rail.querySelector(".rail-fill");const nodes=[];
+ sections.forEach((section,index)=>{
+  const button=document.createElement("button");button.type="button";button.className="rail-node";button.title=navName(section.id);button.setAttribute("aria-label",navName(section.id)+" 구역으로 이동");button.dataset.target=section.id;
+  button.addEventListener("click",()=>window.showPage(section.id));rail.appendChild(button);nodes.push(button);
+ });
  document.body.appendChild(rail);
- const fill=rail.querySelector(".rail-fill"),read=rail.querySelector(".rail-read");
- const ctx=canvas.getContext("2d",{alpha:true});
- let w=0,h=0,dpr=1,raf=0,particles=[],last=0,scrollQueued=false;
- const rand=(a,b)=>a+Math.random()*(b-a);
- function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(1.5,devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+"px";canvas.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.min(72,Math.max(28,Math.round(w*h/17000)))},()=>({x:rand(0,w),y:rand(0,h),r:rand(.35,1.65),v:rand(5,19),drift:rand(-5,5),a:rand(.08,.32),warm:Math.random()<.18}));}
- function draw(ts){if(reduce||document.hidden)return;const dt=Math.min(.04,(ts-last)/1000||.016);last=ts;ctx.clearRect(0,0,w,h);
-  const glowX=w*(.18+.64*(.5+.5*Math.sin(ts*.00011))),g=ctx.createRadialGradient(glowX,h*.12,0,glowX,h*.12,Math.max(w,h)*.58);g.addColorStop(0,"rgba(194,161,107,.075)");g.addColorStop(1,"rgba(194,161,107,0)");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-  for(const p of particles){p.y+=p.v*dt;p.x+=p.drift*dt+Math.sin(ts*.00025+p.y*.009)*.12;if(p.y>h+8){p.y=-8;p.x=rand(0,w)}if(p.x<-8)p.x=w+8;if(p.x>w+8)p.x=-8;ctx.beginPath();ctx.fillStyle=p.warm?"rgba(198,151,105,"+p.a+")":"rgba(195,211,211,"+p.a+")";ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}
-  raf=requestAnimationFrame(draw);
+ /* One continuous vertical reading surface. Existing tab actions now become chapter jumps. */
+ window.showPage=function(page){
+  const target=document.getElementById(page);
+  if(!target||!target.classList.contains("section"))return;
+  if(nav)nav.classList.remove("open");
+  const offset=(header?header.getBoundingClientRect().height:0)+14;
+  const top=target.getBoundingClientRect().top+window.scrollY-offset;
+  target.classList.add("active");
+  document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  window.scrollTo({top:Math.max(0,top),behavior:reduce?"auto":"smooth"});
+  requestAnimationFrame(updateProgress);
+ };
+ let currentId="";
+ let queued=false;
+ function updateProgress(){
+  queued=false;
+  const doc=document.documentElement;
+  const max=Math.max(1,doc.scrollHeight-window.innerHeight);
+  const progress=Math.max(0,Math.min(1,window.scrollY/max));
+  fill.style.height=(progress*100).toFixed(2)+"%";
+  const probe=window.scrollY+(header?header.getBoundingClientRect().height:0)+Math.max(130,window.innerHeight*.3);
+  let current=sections[0];
+  for(const section of sections){const top=section.getBoundingClientRect().top+window.scrollY;if(top<=probe)current=section;else break;}
+  if(window.scrollY+window.innerHeight>=doc.scrollHeight-4)current=sections[sections.length-1];
+  if(current&&current.id!==currentId){
+   currentId=current.id;
+   sections.forEach(s=>s.classList.toggle("active",s===current));
+   document.querySelectorAll("nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===currentId));
+   nodes.forEach((n,i)=>n.classList.toggle("active",sections[i]===current));
+   readTop.textContent="RECORD "+String(sections.indexOf(current)+1).padStart(2,"0")+" / "+String(sections.length).padStart(2,"0")+" · "+Math.round(progress*100)+"%";
+   readBottom.textContent=navName(current.id);
+   rail.classList.toggle("active",window.scrollY>30);
+  }else{
+   nodes.forEach((n,i)=>n.classList.toggle("active",sections[i]===current));
+   if(current){readTop.textContent="RECORD "+String(sections.indexOf(current)+1).padStart(2,"0")+" / "+String(sections.length).padStart(2,"0")+" · "+Math.round(progress*100)+"%";readBottom.textContent=navName(current.id);}
+  }
  }
- if(!reduce){resize();raf=requestAnimationFrame(draw)}
- function sectionNames(){return [...document.querySelectorAll(".section")].filter(x=>x.id);}
- const labels={home:"ЦЕНТРАЛЬНЫЙ АРХИВ",state:"ГОСУДАРСТВО",history:"ИСТОРИЧЕСКИЙ ФОН",government:"АДМИНИСТРАЦИЯ",economy:"ЭКОНОМИКА",society:"ГРАЖДАНСКАЯ ЖИЗНЬ",foreign:"ВНЕШНИЕ СВЯЗИ",cities:"ГОРОДСКИЕ ОКРУГА",military:"ОБОРОНА",people:"КАДРОВЫЙ РЕЕСТР",news:"ОФИЦИАЛЬНЫЕ СВОДКИ",archive:"АРХИВ ДОКУМЕНТОВ"};
- function updateRail(){const sections=sectionNames(),active=document.querySelector(".section.active"),idx=Math.max(0,sections.indexOf(active)),pct=sections.length>1?idx/(sections.length-1):0;fill.style.height=(pct*100)+"%";rail.querySelectorAll(".rail-node").forEach((n,i)=>n.classList.toggle("active",i===idx));const id=active?active.id:"home";read.innerHTML="<b>LEVEL "+String(idx+1).padStart(2,"0")+" / "+String(sections.length).padStart(2,"0")+"</b><span>"+(labels[id]||id.toUpperCase())+"</span>";rail.classList.add("active");}
- function rebuildRail(){rail.querySelectorAll(".rail-node").forEach(n=>n.remove());const sections=sectionNames();sections.forEach((s,i)=>{const n=document.createElement("i");n.className="rail-node";n.style.top=(12+(sections.length>1?i/(sections.length-1):0)*Math.max(0,rail.clientHeight-24))+"px";rail.appendChild(n)});updateRail();}
- function signal(){flash.classList.remove("fire");void flash.offsetWidth;flash.classList.add("fire");}
- let previous="";
- const mo=new MutationObserver(()=>{const active=document.querySelector(".section.active");if(!active)return;if(active.id!==previous){previous=active.id;signal();updateRail();}});
- document.querySelectorAll(".section").forEach(s=>mo.observe(s,{attributes:true,attributeFilter:["class"]}));
- document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("click",()=>{setTimeout(updateRail,80);}));
- const boot=document.querySelector(".boot");if(boot){boot.addEventListener("transitionend",()=>{if(boot.classList.contains("done")){signal();updateRail();}},{once:false});}
- function scrollSignal(){if(scrollQueued)return;scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;const y=scrollY;document.documentElement.style.setProperty("--omsks-scroll",String(y));});}
- addEventListener("scroll",scrollSignal,{passive:true});addEventListener("resize",()=>{if(!reduce)resize();rebuildRail();});
- document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!reduce){last=0;raf=requestAnimationFrame(draw)}});
- rebuildRail();setTimeout(updateRail,500);
+ function requestProgress(){if(queued)return;queued=true;requestAnimationFrame(updateProgress);}
+ function rebuildRail(){
+  const height=rail.clientHeight,docHeight=Math.max(1,document.documentElement.scrollHeight);
+  sections.forEach((section,index)=>{
+   const absoluteTop=section.getBoundingClientRect().top+window.scrollY;
+   const ratio=Math.max(0,Math.min(1,absoluteTop/docHeight));
+   nodes[index].style.top=(12+ratio*Math.max(0,height-24))+"px";
+  });
+  requestProgress();
+ }
+ window.addEventListener("scroll",requestProgress,{passive:true});
+ window.addEventListener("resize",rebuildRail);
+ window.addEventListener("load",rebuildRail,{once:true});
+ document.querySelectorAll("nav [data-page]").forEach(button=>button.addEventListener("click",()=>window.setTimeout(rebuildRail,120)));
+ document.querySelectorAll(".quick-links [data-page]").forEach(button=>button.addEventListener("click",()=>window.setTimeout(rebuildRail,120)));
+ if("ResizeObserver" in window){const ro=new ResizeObserver(rebuildRail);ro.observe(document.querySelector("main"));}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rebuildRail);
+ /* Archive shift control: the city scene changes from cold night to a muted winter day. */
+ const shift=document.createElement("button");shift.type="button";shift.className="omsks-shift-toggle";shift.title="주야간 기록보관소 화면 전환";shift.setAttribute("aria-label","주야간 화면 전환");shift.setAttribute("aria-pressed","true");shift.textContent="☾";
+ const head=document.querySelector(".head"),language=head&&head.querySelector(".lang");
+ if(head)head.insertBefore(shift,language||null);
+ let theme="night";try{const saved=localStorage.getItem("omsks_archive_shift");if(saved==="day"||saved==="night")theme=saved;}catch(e){}
+ function applyTheme(){
+  document.body.dataset.archiveTime=theme;shift.textContent=theme==="night"?"☾":"☼";shift.setAttribute("aria-pressed",String(theme==="night"));
+  const lang=document.documentElement.lang||"ko";
+  shift.setAttribute("aria-label",lang==="en"?"Toggle day and night ambience":lang==="ja"?"昼夜の表示を切り替え":"주야간 화면 전환");
+  shift.title=shift.getAttribute("aria-label");
+ }
+ shift.addEventListener("click",()=>{theme=theme==="night"?"day":"night";try{localStorage.setItem("omsks_archive_shift",theme);}catch(e){}applyTheme();signalFlash();});
+ applyTheme();
+ const langObserver=new MutationObserver(applyTheme);langObserver.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ /* Hand-painted winter Omsk skyline: industrial roofs, smokestacks, amber windows and searchlight. */
+ let scene=null,sceneBase=null,sceneCtx=null,baseCtx=null,sceneW=0,sceneH=0,sceneDpr=1,sceneSnow=[],smoke=[];
+ if(hero){
+  scene=document.createElement("canvas");scene.className="omsks-city-canvas";scene.setAttribute("aria-hidden","true");hero.insertBefore(scene,hero.firstChild);
+  sceneBase=document.createElement("canvas");sceneCtx=scene.getContext("2d",{alpha:true});baseCtx=sceneBase.getContext("2d",{alpha:true});
+ }
+ const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453123;return x-Math.floor(x);};
+ function drawCityBase(){
+  if(!hero||!scene)return;
+  const r=hero.getBoundingClientRect();sceneW=Math.max(320,r.width);sceneH=Math.max(420,r.height);sceneDpr=Math.min(1.45,window.devicePixelRatio||1);
+  scene.width=sceneBase.width=Math.round(sceneW*sceneDpr);scene.height=sceneBase.height=Math.round(sceneH*sceneDpr);
+  scene.style.width="100%";scene.style.height="100%";
+  baseCtx.setTransform(sceneDpr,0,0,sceneDpr,0,0);baseCtx.clearRect(0,0,sceneW,sceneH);
+  const day=theme==="day",sky=baseCtx.createLinearGradient(0,0,0,sceneH);
+  if(day){sky.addColorStop(0,"#64717a");sky.addColorStop(.48,"#85817a");sky.addColorStop(.78,"#79615a");sky.addColorStop(1,"#302a2a");}
+  else{sky.addColorStop(0,"#080e15");sky.addColorStop(.42,"#17232a");sky.addColorStop(.76,"#3b2928");sky.addColorStop(1,"#17191b");}
+  baseCtx.fillStyle=sky;baseCtx.fillRect(0,0,sceneW,sceneH);
+  const hx=sceneW*.7,hy=sceneH*.64,glow=baseCtx.createRadialGradient(hx,hy,0,hx,hy,sceneW*.6);
+  glow.addColorStop(0,day?"rgba(220,194,160,.32)":"rgba(169,76,59,.3)");glow.addColorStop(1,"rgba(130,55,45,0)");
+  baseCtx.fillStyle=glow;baseCtx.fillRect(0,0,sceneW,sceneH);
+  for(let layer=0;layer<3;layer++){
+   const ground=sceneH*(.7+layer*.075),step=layer===0?38:layer===1?54:68;
+   for(let x=-20,i=0;x<sceneW+30;x+=step,i++){
+    const bw=step*(.55+hash(i+layer*41)*.48),bh=sceneH*(.07+hash(i+layer*71+5)*(.14+layer*.025));
+    const col=layer===0?(day?"#424b50":"#10191f"):layer===1?(day?"#333c42":"#0b1319"):(day?"#242c32":"#080e13");
+    baseCtx.fillStyle=col;baseCtx.fillRect(x,ground-bh,bw,bh);
+    baseCtx.fillStyle=day?"rgba(210,214,204,.3)":"rgba(177,184,181,.18)";baseCtx.fillRect(x,ground-bh,bw,2);
+    if(layer>0&&bw>24){
+     for(let wx=x+7;wx<x+bw-4;wx+=9)for(let wy=ground-bh+10;wy<ground-8;wy+=12){
+      if(hash(wx*3+wy*7)>0.58) {baseCtx.fillStyle=day?"rgba(213,174,120,.25)":"rgba(235,166,103,.35)";baseCtx.fillRect(wx,wy,2,3);}
+     }
+    }
+   }
+  }
+  /* Long industrial halls form the foreground silhouette. */
+  const ground=sceneH*.86;
+  baseCtx.fillStyle=day?"#252d31":"#080d11";baseCtx.fillRect(0,ground,sceneW,sceneH-ground);
+  for(let i=0;i<5;i++){
+   const x=sceneW*(.05+i*.205),bw=sceneW*(.17+hash(i+80)*.055),top=sceneH*(.68+hash(i+90)*.08);
+   baseCtx.fillStyle=day?"#343d41":"#0c1318";baseCtx.fillRect(x,top,bw,ground-top);
+   baseCtx.beginPath();baseCtx.moveTo(x-5,top);baseCtx.lineTo(x+bw*.12,top-8);baseCtx.lineTo(x+bw*.82,top-8);baseCtx.lineTo(x+bw+4,top);baseCtx.closePath();baseCtx.fillStyle=day?"#92928c":"#657077";baseCtx.fill();
+   for(let j=0;j<Math.floor(bw/18);j++){baseCtx.fillStyle=day?"rgba(239,202,151,.24)":"rgba(231,157,93,.43)";baseCtx.fillRect(x+9+j*18,top+16,4,7);}
+  }
+  /* Three stacks and the archive district's radio mast. */
+  const stacks=[sceneW*.19,sceneW*.58,sceneW*.83];
+  stacks.forEach((x,i)=>{
+   const y=sceneH*(.69+(i%2)*.035),ht=sceneH*(.13+i*.018),sw=sceneW*.022;
+   baseCtx.fillStyle=day?"#3e484c":"#11191e";baseCtx.fillRect(x,y-ht,sw,ht);
+   baseCtx.fillStyle=day?"#a2a39e":"#7b8587";baseCtx.fillRect(x-2,y-ht,sw+4,4);
+   baseCtx.fillStyle="#8d343c";baseCtx.fillRect(x-1,y-ht+ht*.34,sw+2,3);
+  });
+  const mx=sceneW*.72,my=sceneH*.47;
+  baseCtx.strokeStyle=day?"rgba(49,58,62,.72)":"rgba(141,157,159,.5)";baseCtx.lineWidth=1.1;
+  baseCtx.beginPath();baseCtx.moveTo(mx,my);baseCtx.lineTo(mx-9,sceneH*.84);baseCtx.moveTo(mx,my);baseCtx.lineTo(mx+9,sceneH*.84);baseCtx.moveTo(mx-5,sceneH*.65);baseCtx.lineTo(mx+5,sceneH*.65);baseCtx.stroke();
+  baseCtx.fillStyle="#a73a42";baseCtx.beginPath();baseCtx.arc(mx,my,2.2,0,Math.PI*2);baseCtx.fill();
+  const snowline=baseCtx.createLinearGradient(0,ground,0,sceneH);
+  snowline.addColorStop(0,day?"rgba(214,216,210,.18)":"rgba(172,185,185,.11)");snowline.addColorStop(1,"rgba(3,5,7,0)");
+  baseCtx.fillStyle=snowline;baseCtx.fillRect(0,ground,sceneW,sceneH-ground);
+  baseCtx.fillStyle=day?"rgba(218,220,212,.7)":"rgba(169,180,177,.32)";
+  baseCtx.fillRect(0,ground,sceneW,1);
+  /* Atmospheric vignette leaves the title readable. */
+  const vignette=baseCtx.createLinearGradient(0,0,0,sceneH);
+  vignette.addColorStop(0,"rgba(0,0,0,.16)");vignette.addColorStop(.48,"rgba(0,0,0,.02)");vignette.addColorStop(1,"rgba(0,0,0,.65)");
+  baseCtx.fillStyle=vignette;baseCtx.fillRect(0,0,sceneW,sceneH);
+  sceneSnow=Array.from({length:26},(_,i)=>({x:hash(i+300)*sceneW,y:hash(i+600)*sceneH,r:.45+hash(i+900)*1.4,v:7+hash(i+1200)*20,d:hash(i+1500)*.8-.4}));
+  smoke=stacks.map((x,i)=>({x:x+sceneW*.01,y:sceneH*(.69+(i%2)*.035)-sceneH*(.13+i*.018),phase:hash(i+44)*Math.PI*2,size:sceneW*(.035+i*.006)}));
+ }
+ function drawScene(ts,dt){
+  if(!scene||!sceneCtx)return;
+  const rect=hero.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return;
+  sceneCtx.setTransform(sceneDpr,0,0,sceneDpr,0,0);sceneCtx.clearRect(0,0,sceneW,sceneH);sceneCtx.drawImage(sceneBase,0,0,sceneW,sceneH);
+  const time=ts*.0001,day=theme==="day";
+  /* Searchlight sweeps over the skyline like a winter patrol. */
+  const sx=sceneW*(.18+.62*(.5+.5*Math.sin(time*1.4))),beam=sceneCtx.createLinearGradient(sx,sceneH*.44,sx+sceneW*.13,sceneH*.86);
+  beam.addColorStop(0,day?"rgba(218,208,184,0)":"rgba(211,187,145,.0)");beam.addColorStop(.45,day?"rgba(220,209,184,.08)":"rgba(208,185,147,.12)");beam.addColorStop(1,"rgba(208,185,147,0)");
+  sceneCtx.fillStyle=beam;sceneCtx.beginPath();sceneCtx.moveTo(sx-8,sceneH*.44);sceneCtx.lineTo(sx+sceneW*.17,sceneH*.86);sceneCtx.lineTo(sx+sceneW*.29,sceneH*.86);sceneCtx.lineTo(sx+8,sceneH*.44);sceneCtx.closePath();sceneCtx.fill();
+  /* Chimney plumes drift slowly, rather than looping as a sticker animation. */
+  smoke.forEach((p,i)=>{
+   for(let k=0;k<5;k++){
+    const phase=(time*.55+p.phase+k*.21)%1,y=p.y-k*sceneH*.018-phase*sceneH*.10,x=p.x+Math.sin(time*2+p.phase+k)*p.size*.25-phase*sceneW*.035,r=p.size*(.11+phase*.23);
+    sceneCtx.beginPath();sceneCtx.fillStyle=day?"rgba(198,198,188,"+(0.035+phase*.025)+")":"rgba(160,170,172,"+(0.035+phase*.03)+")";sceneCtx.ellipse(x,y,r*1.5,r,0,0,Math.PI*2);sceneCtx.fill();
+   }
+  });
+  const bx=sceneW*.72,by=sceneH*.47,pulse=.45+.45*(.5+.5*Math.sin(ts*.003));
+  const halo=sceneCtx.createRadialGradient(bx,by,0,bx,by,sceneW*.035);halo.addColorStop(0,"rgba(224,65,70,"+(pulse*.4)+")");halo.addColorStop(1,"rgba(224,65,70,0)");sceneCtx.fillStyle=halo;sceneCtx.fillRect(bx-sceneW*.035,by-sceneW*.035,sceneW*.07,sceneW*.07);
+  sceneSnow.forEach(p=>{p.y+=p.v*dt;p.x+=p.d*dt+Math.sin(ts*.0004+p.y*.01)*.12;if(p.y>sceneH){p.y=-4;p.x=Math.random()*sceneW;}if(p.x<0)p.x=sceneW;if(p.x>sceneW)p.x=0;sceneCtx.beginPath();sceneCtx.fillStyle=day?"rgba(235,239,236,.42)":"rgba(225,231,231,.44)";sceneCtx.arc(p.x,p.y,p.r,0,Math.PI*2);sceneCtx.fill();});
+ }
+ /* A restrained veil of snow/ash across the whole record room. */
+ const ambient=document.createElement("canvas");ambient.id="omsks-atmosphere";ambient.setAttribute("aria-hidden","true");document.body.prepend(ambient);
+ const flash=document.createElement("div");flash.id="omsks-scene-flash";flash.setAttribute("aria-hidden","true");document.body.appendChild(flash);
+ const actx=ambient.getContext("2d",{alpha:true});let aw=0,ah=0,adpr=1,flakes=[];
+ function resizeAmbient(){aw=innerWidth;ah=innerHeight;adpr=Math.min(1.25,devicePixelRatio||1);ambient.width=Math.round(aw*adpr);ambient.height=Math.round(ah*adpr);ambient.style.width=aw+"px";ambient.style.height=ah+"px";flakes=Array.from({length:Math.min(54,Math.max(20,Math.round(aw*ah/22000)))},(_,i)=>({x:Math.random()*aw,y:Math.random()*ah,r:.35+Math.random()*1.1,v:4+Math.random()*13,drift:Math.random()*7-3.5,alpha:.06+Math.random()*.17,ember:i%13===0}));}
+ function signalFlash(){flash.classList.remove("fire");void flash.offsetWidth;flash.classList.add("fire");}
+ function drawAmbient(ts,dt){
+  actx.setTransform(adpr,0,0,adpr,0,0);actx.clearRect(0,0,aw,ah);
+  flakes.forEach(p=>{if(!reduce){p.y+=p.v*dt;p.x+=p.drift*dt+Math.sin(ts*.0002+p.y*.01)*.08;}if(p.y>ah+4){p.y=-4;p.x=Math.random()*aw;}actx.beginPath();actx.fillStyle=p.ember?"rgba(185,76,59,"+(p.alpha*.7)+")":"rgba(195,210,209,"+p.alpha+")";actx.arc(p.x,p.y,p.r,0,Math.PI*2);actx.fill();});
+ }
+ let raf=0,lastFrame=0,queued=false;
+ function frame(ts){
+  raf=0;if(document.hidden)return;
+  const dt=Math.min(.04,(ts-lastFrame)/1000||.016);if(!reduce&&ts-lastFrame<38){raf=requestAnimationFrame(frame);return;}lastFrame=ts;
+  drawAmbient(ts,dt);drawScene(ts,dt);
+  if(!reduce)raf=requestAnimationFrame(frame);
+ }
+ function startMotion(){if(raf||reduce)return;lastFrame=0;raf=requestAnimationFrame(frame);}
+ function stopMotion(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+ resizeAmbient();if(hero)drawCityBase();startMotion();
+ if(reduce){drawAmbient(0,0);drawScene(0,0);}
+ window.addEventListener("resize",()=>{resizeAmbient();if(hero)drawCityBase();if(reduce){drawAmbient(0,0);drawScene(0,0);}rebuildRail();});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMotion();else startMotion();});
+ let parallaxQueued=false;
+ window.addEventListener("scroll",()=>{
+  if(!hero||parallaxQueued)return;parallaxQueued=true;
+  requestAnimationFrame(()=>{parallaxQueued=false;const top=hero.getBoundingClientRect().top;hero.style.setProperty("--omsks-parallax",Math.max(-24,Math.min(24,-top*.035))+"px");});
+ },{passive:true});
+ function signalOnChapterChange(){signalFlash();}
+ const originalShow=window.showPage;
+ if(typeof originalShow==="function"){window.showPage=function(page){originalShow(page);signalOnChapterChange();};}
+ rebuildRail();requestProgress();
+ if(boot){/* retain the existing boot/skip behavior; fade into the continuous archive once */}
 })();
 </script>
 </body>
