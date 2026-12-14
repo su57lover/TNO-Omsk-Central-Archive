@@ -746,7 +746,7 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 #archiveSearchCount{white-space:nowrap}
 .archive-empty.visible{display:block}
 .document-extra{margin:6px 0 20px;padding:10px 12px;border:1px solid rgba(157,126,84,.38);background:rgba(0,0,0,.14);color:#a99570;font:10px/1.8 var(--pixel-font);letter-spacing:.035em}
-.document-controls{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:8px;margin-top:26px;padding-top:16px;border-top:1px solid rgba(171,144,100,.42)}
+.document-controls{display:grid;grid-template-columns:1fr auto 1fr auto auto;align-items:center;gap:8px;margin-top:26px;padding-top:16px;border-top:1px solid rgba(171,144,100,.42)}
 .document-controls button{min-height:38px;padding:7px 10px;border:1px solid #806052;background:#171416;color:#d9c7a0;font:10px var(--pixel-font);cursor:pointer}
 .document-controls button:hover:not(:disabled){background:#3a1d22;border-color:#bd6465}
 .document-controls button:disabled{opacity:.32;cursor:not-allowed}
@@ -776,6 +776,32 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 .typing-settings select{min-width:0;padding:8px;border:1px solid #594047;background:#15191a;color:#e9ddc6;font:10px var(--pixel-font)}
 #typingFinish{width:100%;margin-top:10px;padding:10px;border:1px solid #8d5c54;background:#29171a;color:#e8d8b9;font:10px var(--pixel-font);cursor:pointer}
 @media(max-width:620px){.typing-settings{right:8px}.typing-settings-toggle{width:31px;height:31px;flex-basis:31px}}
+</style>
+
+<style id="omsks-personal-index-style">
+.archive-personal-index{margin:0 0 20px;padding:15px;border:1px solid #574247;background:linear-gradient(145deg,rgba(20,21,20,.94),rgba(9,13,14,.96));box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.archive-personal-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #49383a;color:#c6a76a;font:10px var(--pixel-font);letter-spacing:.12em}
+.archive-personal-heading small{color:#7f9290;font-size:9px;letter-spacing:0}
+.archive-personal-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.archive-personal-columns section{min-width:0}
+.archive-personal-columns h3{margin:12px 0 7px;color:#d4c3a2;font:11px var(--pixel-font)}
+.archive-personal-list{display:grid;gap:5px}
+.archive-personal-entry{display:flex;align-items:center;justify-content:space-between;gap:9px;width:100%;padding:8px 9px;border:1px solid #342b2c;background:#0b1113;color:#b7c1b8;text-align:left;cursor:pointer;font:10px/1.5 var(--pixel-font)}
+.archive-personal-entry:hover{border-color:#9a5d58;background:#211719;color:#e5d6ba}
+.archive-personal-entry b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.archive-personal-entry small{flex:none;color:#b59a68;font:9px var(--pixel-font)}
+.archive-personal-empty{padding:8px 2px;color:#6f8280;font:10px var(--pixel-font)}
+#documentFavorite{border-color:#8b7049;color:#e0c18b}
+#documentFavorite.is-favorite{background:#3d2520;border-color:#c16a56;color:#f0c88b}
+@media(max-width:620px){
+ .archive-personal-columns{grid-template-columns:1fr;gap:7px}
+ .archive-personal-heading{align-items:flex-start;flex-direction:column}
+ .archive-personal-heading small{font-size:9px}
+ .document-controls{grid-template-columns:1fr 1fr}
+ .document-controls button{min-height:42px}
+ #documentPosition{grid-column:1/-1;grid-row:2;text-align:center}
+ .document-controls #documentFavorite,.document-controls #documentPrint{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -989,6 +1015,13 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
   <div class="page-title"><div class="kicker">11 / CENTRAL ARCHIVE</div><h1 data-i18n="archiveTitle">중앙 기록보관소</h1><p data-i18n="archiveIntro">보존·분류·검열 절차를 거쳐 열람 등급이 부여된 문서의 목록.</p></div>
   <article class="panel">
 
+   <div class="archive-personal-index" id="archivePersonalIndex">
+    <div class="archive-personal-heading"><span>PERSONAL READING ROOM</span><small id="archivePersonalNote">이 기기의 브라우저에만 저장됩니다</small></div>
+    <div class="archive-personal-columns">
+     <section><h3 id="archiveFavoritesTitle">즐겨찾기</h3><div id="archiveFavoritesList" class="archive-personal-list"></div></section>
+     <section><h3 id="archiveRecentTitle">최근 열람</h3><div id="archiveRecentList" class="archive-personal-list"></div></section>
+    </div>
+   </div>
    <div class="archive-tools">
     <label class="archive-search-wrap" for="archiveSearch"><span data-i18n="archiveSearchLabel">문서 검색</span><input id="archiveSearch" type="search" placeholder="제목 또는 문서 번호 검색" autocomplete="off"><kbd>⌕</kbd></label>
     <select id="archiveCategory" class="archive-category" aria-label="문서 분류">
@@ -1015,6 +1048,7 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
      <button type="button" id="documentPrevious">← PREVIOUS FILE</button>
      <span id="documentPosition">RECORD 01 / 04</span>
      <button type="button" id="documentNext">NEXT FILE →</button>
+     <button type="button" id="documentFavorite">☆ ADD TO FAVORITES</button>
      <button type="button" id="documentPrint">PRINT COPY</button>
     </div>
    </div>
@@ -1416,8 +1450,45 @@ window.archiveDocuments=archiveDocuments;
  };
  const $=id=>document.getElementById(id);
  const number=$("documentNumber"),title=$("documentTitle"),date=$("documentDate"),extra=$("documentExtra"),body=$("documentBody"),signature=$("documentSignature"),position=$("documentPosition");
- const prev=$("documentPrevious"),next=$("documentNext"),closeButton=$("documentClose"),printButton=$("documentPrint");
+ const prev=$("documentPrevious"),next=$("documentNext"),closeButton=$("documentClose"),printButton=$("documentPrint"),favoriteButton=$("documentFavorite");
+ const favoritesRoot=$("archiveFavoritesList"),recentRoot=$("archiveRecentList");
+ const favoriteTitle=$("archiveFavoritesTitle"),recentTitle=$("archiveRecentTitle"),personalNote=$("archivePersonalNote");
  let activeId=null,returnFocus=null;
+ const favoriteKey="omsks_archive_favorites",recentKey="omsks_archive_recent";
+ function readList(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.filter(id=>order.includes(id)):[];}catch(e){return [];}}
+ let favorites=readList(favoriteKey),recent=readList(recentKey);
+ function writeList(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}}
+ function renderPersonalIndex(){
+  const lang=currentLang(),words={
+   ko:{fav:"즐겨찾기",recent:"최근 열람",note:"이 기기의 브라우저에만 저장됩니다",emptyFav:"즐겨찾기한 문서가 없습니다.",emptyRecent:"아직 열람한 문서가 없습니다.",open:"열기"},
+   en:{fav:"FAVORITES",recent:"RECENTLY OPENED",note:"Saved only in this browser on this device",emptyFav:"No favorite records yet.",emptyRecent:"No recently opened records.",open:"OPEN"},
+   ja:{fav:"お気に入り",recent:"最近閲覧",note:"この端末のブラウザー内にのみ保存されます",emptyFav:"お気に入り文書はありません。",emptyRecent:"最近閲覧した文書はありません。",open:"開く"}
+  }[lang];
+  favoriteTitle.textContent=words.fav;recentTitle.textContent=words.recent;personalNote.textContent=words.note;
+  function fill(root,ids,emptyLabel){
+   root.replaceChildren();
+   if(!ids.length){const empty=document.createElement("div");empty.className="archive-personal-empty";empty.textContent=emptyLabel;root.appendChild(empty);return;}
+   ids.forEach(id=>{
+    const entry=document.createElement("button");entry.type="button";entry.className="archive-personal-entry";
+    const localized=(window.archiveDocuments[lang]&&window.archiveDocuments[lang][id])||window.archiveDocuments.ko[id];
+    const name=document.createElement("b"),code=document.createElement("small");
+    name.textContent=localized[1];code.textContent=localized[0];entry.append(name,code);
+    entry.addEventListener("click",()=>open(id,entry));root.appendChild(entry);
+   });
+  }
+  fill(favoritesRoot,favorites,words.emptyFav);fill(recentRoot,recent,words.emptyRecent);
+ }
+ function syncFavoriteButton(){
+  const lang=currentLang(),saved=favorites.includes(activeId);
+  const labels={ko:saved?"★ 즐겨찾기 해제":"☆ 즐겨찾기 추가",en:saved?"★ REMOVE FAVORITE":"☆ ADD TO FAVORITES",ja:saved?"★ お気に入り解除":"☆ お気に入りに追加"};
+  favoriteButton.textContent=labels[lang];favoriteButton.classList.toggle("is-favorite",saved);favoriteButton.setAttribute("aria-pressed",String(saved));
+ }
+ favoriteButton.addEventListener("click",()=>{
+  if(!activeId)return;
+  favorites=favorites.includes(activeId)?favorites.filter(id=>id!==activeId):[activeId,...favorites];
+  writeList(favoriteKey,favorites);syncFavoriteButton();renderPersonalIndex();
+ });
+ renderPersonalIndex();
  function currentLang(){return ["ko","en","ja"].includes(document.documentElement.lang)?document.documentElement.lang:"ko";}
  function label(key){const l=currentLang();const words={
   ko:{public:"공개 열람본",copy:"열람용 사본",sections:"기록 단락",prev:"← 이전 문서",next:"다음 문서 →",end:"중앙 기록보관소 · 공개 열람본 끝",type:"문서 종류",issuer:"발행 부서",pages:"본문 단락",position:"문서"},
@@ -1446,7 +1517,8 @@ window.archiveDocuments=archiveDocuments;
  function open(id,trigger){
   if(!order.includes(id))return;
   returnFocus=trigger||document.activeElement;
-  render(id);modal.hidden=false;document.body.style.overflow="hidden";
+  recent=[id,...recent.filter(item=>item!==id)].slice(0,8);writeList(recentKey,recent);renderPersonalIndex();
+  render(id);modal.hidden=false;document.body.style.overflow="hidden";syncFavoriteButton();
   closeButton.focus();
  }
  function close(){
@@ -1476,7 +1548,7 @@ window.archiveDocuments=archiveDocuments;
    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
   }
  });
- window.refreshArchiveDocumentLanguage=()=>{if(!modal.hidden&&activeId)render(activeId);};
+ window.refreshArchiveDocumentLanguage=()=>{renderPersonalIndex();if(!modal.hidden&&activeId){render(activeId);syncFavoriteButton();}};
  window.openArchiveDocument=(id)=>open(id,null);
 })();
 </script>
