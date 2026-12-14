@@ -828,6 +828,14 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 @media(max-width:620px){.document-sheet[data-kind="newspaper"] .document-body{column-count:1;column-rule:0}.document-sheet[data-kind="newspaper"] h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.document-sheet.paper-flip{animation:none!important}#news .news:hover{transform:none!important}}
 
+
+<style id="omsks-bgm-volume-style">
+.archive-volume-control{display:grid;grid-template-columns:auto minmax(90px,1fr) 46px;align-items:center;gap:12px;margin:12px 2px 2px;padding:10px 12px;border:1px solid #493b35;background:rgba(8,12,13,.72)}
+.archive-volume-control label{color:#a9946c;font:10px var(--pixel-font);letter-spacing:.12em}
+.archive-volume-control input{width:100%;accent-color:#c6a76a;cursor:pointer}
+.archive-volume-control output{color:#d8c69f;text-align:right;font:10px var(--pixel-font);font-variant-numeric:tabular-nums}
+@media(max-width:620px){.archive-volume-control{grid-template-columns:1fr 42px;gap:5px 10px}.archive-volume-control label{grid-column:1/-1}.archive-volume-control input{grid-column:1}.archive-volume-control output{grid-column:2;grid-row:2}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -1094,7 +1102,12 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
   <button class="archive-play" id="bgmPlay" type="button" aria-label="배경음악 재생" aria-pressed="false">▶</button>
   <div class="archive-progress" aria-hidden="true"><span id="bgmProgress"></span></div>
  </div>
- <p class="bgm-note">재생 버튼으로 시작하거나 일시정지할 수 있습니다. 트랙은 자동으로 반복됩니다.</p>
+ <div class="archive-volume-control">
+  <label for="bgmVolume" id="bgmVolumeLabel">VOLUME</label>
+  <input id="bgmVolume" type="range" min="0" max="100" step="1" value="65">
+  <output id="bgmVolumeValue" for="bgmVolume">65%</output>
+ </div>
+ <p class="bgm-note" id="bgmNote">재생 버튼으로 시작하거나 일시정지할 수 있습니다. 트랙은 자동으로 반복됩니다.</p>
  <iframe id="soundcloudPlayer" class="sc-hidden-player" title="SoundCloud audio engine" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fza-ki-15226225%2Fayden-george-our-final-war&color=%23c6a76a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
 </section>
 <footer>WEST SIBERIAN PROVISIONAL AUTHORITY · CENTRAL ARCHIVE<br>FAN-MADE FICTIONAL PROJECT BASED ON TNO · NOT AN OFFICIAL WEBSITE</footer>
@@ -1256,43 +1269,81 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 
 
 
-<script>
+<script id="omsks-bgm-controller">
 (function(){
- const introButton=document.getElementById('bgmToggle');
- const playButton=document.getElementById('bgmPlay');
- const frame=document.getElementById('soundcloudPlayer');
- const status=document.getElementById('bgmStatus');
- const progress=document.getElementById('bgmProgress');
- if(!frame||!window.SC||!SC.Widget)return;
- const widget=SC.Widget(frame);
- let enabled=false,ready=false,duration=0;
+ "use strict";
+ const introButton=document.getElementById("bgmToggle");
+ const playButton=document.getElementById("bgmPlay");
+ const frame=document.getElementById("soundcloudPlayer");
+ const status=document.getElementById("bgmStatus");
+ const progress=document.getElementById("bgmProgress");
+ const volume=document.getElementById("bgmVolume");
+ const volumeValue=document.getElementById("bgmVolumeValue");
+ const volumeLabel=document.getElementById("bgmVolumeLabel");
+ const note=document.getElementById("bgmNote");
+ if(!frame)return;
+ const storageKey="omsks_archive_bgm";
+ let settings={volume:65,enabled:false};
+ try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(Number.isFinite(saved.volume))settings.volume=Math.max(0,Math.min(100,saved.volume));}catch(e){}
+ let enabled=false,ready=false,duration=0,widget=null,failed=false;
+ function lang(){return ["ko","en","ja"].includes(document.documentElement.lang)?document.documentElement.lang:"ko";}
+ function words(){
+  return {
+   ko:{on:"♫ 배경음악: ON",off:"♫ 배경음악: OFF",playing:"재생 중 · 반복 재생 활성",paused:"일시정지 · 반복 재생 활성",waiting:"음악 플레이어 연결 중…",error:"음악 플레이어에 연결할 수 없습니다.",play:"배경음악 재생",pause:"배경음악 일시정지",volume:"음량",note:"재생 버튼으로 시작하거나 일시정지할 수 있습니다. 트랙은 자동으로 반복됩니다."},
+   en:{on:"♫ MUSIC: ON",off:"♫ MUSIC: OFF",playing:"PLAYING · LOOP ENABLED",paused:"PAUSED · LOOP ENABLED",waiting:"CONNECTING TO AUDIO PLAYER…",error:"The audio player could not be reached.",play:"Play background music",pause:"Pause background music",volume:"VOLUME",note:"Use the play button to start or pause. The track repeats automatically."},
+   ja:{on:"♫ BGM: ON",off:"♫ BGM: OFF",playing:"再生中 · ループ有効",paused:"一時停止 · ループ有効",waiting:"オーディオプレーヤーに接続中…",error:"オーディオプレーヤーに接続できません。",play:"BGMを再生",pause:"BGMを一時停止",volume:"音量",note:"再生ボタンで開始・一時停止できます。トラックは自動でループします。"}
+  }[lang()];
+ }
+ function save(){try{localStorage.setItem(storageKey,JSON.stringify({volume:settings.volume}));}catch(e){}}
  function paint(){
-  [introButton,playButton].filter(Boolean).forEach(button=>{
-   button.setAttribute('aria-pressed',String(enabled));
-  });
-  if(introButton)introButton.textContent=enabled?'♫ 배경음악: ON':'♫ 배경음악: OFF';
-  if(playButton){playButton.textContent=enabled?'Ⅱ':'▶';playButton.setAttribute('aria-label',enabled?'배경음악 일시정지':'배경음악 재생');}
-  if(status)status.textContent=enabled?'재생 중 · 반복 재생 활성':'재생 대기 · 반복 재생 활성';
+  const w=words();
+  [introButton,playButton].filter(Boolean).forEach(button=>button.setAttribute("aria-pressed",String(enabled)));
+  if(introButton)introButton.textContent=enabled?w.on:w.off;
+  if(playButton){playButton.textContent=enabled?"Ⅱ":"▶";playButton.setAttribute("aria-label",enabled?w.pause:w.play);}
+  if(volumeLabel)volumeLabel.textContent=w.volume;
+  if(volumeValue)volumeValue.textContent=settings.volume+"%";
+  if(volume&&Number(volume.value)!==settings.volume)volume.value=String(settings.volume);
+  if(note)note.textContent=w.note;
+  if(status)status.textContent=failed?w.error:!ready?w.waiting:enabled?w.playing:w.paused;
+ }
+ function applyVolume(){
+  if(ready&&widget){try{widget.setVolume(settings.volume);}catch(e){}}
+  paint();save();
  }
  function setEnabled(value){
-  enabled=!!value;paint();
-  if(ready){if(enabled)widget.play();else widget.pause();}
+  enabled=!!value;
+  if(ready&&widget){
+   try{if(enabled)widget.play();else widget.pause();}
+   catch(e){failed=true;enabled=false;}
+  }
+  paint();
  }
- widget.bind(SC.Widget.Events.READY,function(){
-  ready=true;
-  widget.setVolume(65);
-  widget.getDuration(function(value){duration=value||0;});
-  widget.bind(SC.Widget.Events.FINISH,function(){
-   if(enabled){widget.seekTo(0);widget.play();}
+ function onReady(){
+  if(ready)return;
+  ready=true;failed=false;
+  try{widget.setVolume(settings.volume);}
+  catch(e){failed=true;}
+  widget.getDuration(value=>{duration=value||0;});
+  widget.bind(SC.Widget.Events.FINISH,()=>{if(enabled){widget.seekTo(0);widget.play();}});
+  widget.bind(SC.Widget.Events.PLAY_PROGRESS,event=>{
+   if(progress&&duration>0)progress.style.width=Math.min(100,(event.currentPosition/duration)*100)+"%";
   });
-  widget.bind(SC.Widget.Events.PLAY_PROGRESS,function(event){
-   if(progress&&duration>0)progress.style.width=Math.min(100,(event.currentPosition/duration)*100)+'%';
-  });
+  if(SC.Widget.Events.PLAY)widget.bind(SC.Widget.Events.PLAY,paint);
+  if(SC.Widget.Events.PAUSE)widget.bind(SC.Widget.Events.PAUSE,paint);
   if(enabled)widget.play();else widget.pause();
+  paint();
+ }
+ volume&&volume.addEventListener("input",()=>{
+  const value=Number(volume.value);settings.volume=Number.isFinite(value)?Math.max(0,Math.min(100,value)):65;applyVolume();
  });
- if(introButton)introButton.addEventListener('click',function(){setEnabled(!enabled);});
- if(playButton)playButton.addEventListener('click',function(){setEnabled(!enabled);});
+ [introButton,playButton].filter(Boolean).forEach(button=>button.addEventListener("click",()=>setEnabled(!enabled)));
+ const langObserver=new MutationObserver(paint);langObserver.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
  paint();
+ if(!window.SC||!SC.Widget){failed=true;paint();return;}
+ try{
+  widget=SC.Widget(frame);
+  widget.bind(SC.Widget.Events.READY,onReady);
+ }catch(error){failed=true;paint();}
 })();
 </script>
 
