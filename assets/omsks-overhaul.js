@@ -116,4 +116,106 @@
   langObserver.observe(lang,{attributes:true,attributeFilter:["lang"]});
  }
  createCommandDeck();
+
+
+
+/* Field edition: chapter folios, archive metadata and resilient reading controls. */
+(function(){
+ "use strict";
+ const doc=document,root=doc.documentElement;
+ const sections=Array.from(doc.querySelectorAll("main>.section"));
+ if(!sections.length)return;
+ const lang=()=>["ko","en","ja"].includes(root.lang)?root.lang:"ko";
+ const chapterLabels={
+  ko:["첫 화면","국가 정보","역사 기록","정부와 행정","산업과 경제","사회와 시민 생활","대외 관계","도시 및 지역","국방과 비상 대비","인물 기록","정부 공보","중앙 기록보관소"],
+  en:["Front page","State profile","Historical record","Government","Industry & economy","Civilian life","Foreign affairs","Cities & districts","Civil defence","Personnel files","Public bulletins","Central archive"],
+  ja:["表紙","国家情報","歴史記録","政府と行政","産業と経済","市民生活","対外関係","都市と地域","民間防衛","人物記録","政府公報","中央記録保管所"]
+ };
+ const folio=(n)=>String(n+1).padStart(2,"0");
+ function applyFolios(){
+  const labels=chapterLabels[lang()];
+  sections.forEach((section,index)=>{
+   section.dataset.archiveFolio=folio(index);
+   section.setAttribute("aria-label",labels[index]||section.id);
+   const title=section.querySelector(".page-title");
+   if(title){
+    title.dataset.archiveFolio=folio(index);
+    title.dataset.archiveChapter=labels[index]||section.id;
+    const kicker=title.querySelector(".kicker");
+    if(kicker&&!kicker.dataset.folioDecorated){
+     kicker.dataset.folioDecorated="true";
+     const marker=doc.createElement("span");
+     marker.className="chapter-folio";
+     marker.textContent="RECORD "+folio(index)+" / "+folio(sections.length-1);
+     kicker.appendChild(marker);
+    }
+   }
+  });
+ }
+ applyFolios();
+ const languageObserver=new MutationObserver(applyFolios);
+ languageObserver.observe(root,{attributes:true,attributeFilter:["lang"]});
+
+ /* Give every archive entry a stable catalogue number without changing its text. */
+ const files=Array.from(doc.querySelectorAll("#archive .archive-open"));
+ files.forEach((item,index)=>{
+  item.dataset.catalogueNumber="OMS-"+String(index+1).padStart(3,"0");
+  item.setAttribute("aria-label",(item.querySelector("b")?.textContent||"Archive file")+" — "+item.dataset.catalogueNumber);
+ });
+
+ /* A compact chapter status in the top bar complements the vertical rail. */
+ const header=doc.querySelector("header .head");
+ if(header&&!header.querySelector(".oa-live-chapter")){
+  const chip=doc.createElement("div");chip.className="oa-live-chapter";
+  chip.setAttribute("aria-live","polite");chip.setAttribute("aria-atomic","true");
+  chip.innerHTML='<span class="oa-live-dot"></span><span class="oa-live-copy"></span>';
+  const language=header.querySelector(".lang");
+  header.insertBefore(chip,language||null);
+  const copy=chip.querySelector(".oa-live-copy");
+  let last="";
+  function syncChapter(){
+   const probe=window.scrollY+(doc.querySelector("header")?.getBoundingClientRect().height||0)+Math.max(120,innerHeight*.28);
+   let current=sections[0];
+   for(const section of sections){if(section.getBoundingClientRect().top+window.scrollY<=probe)current=section;else break;}
+   if(window.scrollY+innerHeight>=doc.documentElement.scrollHeight-4)current=sections[sections.length-1];
+   if(!current||current.id===last)return;
+   last=current.id;
+   const index=sections.indexOf(current),labels=chapterLabels[lang()];
+   copy.textContent="RECORD "+folio(index)+"  /  "+(labels[index]||current.id).toUpperCase();
+  }
+  let queued=false;
+  const request=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;syncChapter();});};
+  window.addEventListener("scroll",request,{passive:true});
+  window.addEventListener("resize",request);
+  languageObserver.observe(root,{attributes:true,attributeFilter:["lang"]});
+  syncChapter();
+ }
+
+ /* Keyboard chapter jumps: Alt+1…9; typing fields are never intercepted. */
+ doc.addEventListener("keydown",event=>{
+  const target=event.target;
+  if(target&&(target.isContentEditable||/INPUT|TEXTAREA|SELECT/.test(target.tagName)))return;
+  if(!event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(/^[1-9]$/.test(event.key)){
+   const section=sections[Number(event.key)-1];
+   if(section&&window.showPage){event.preventDefault();window.showPage(section.id);}
+  }
+ });
+
+ /* Make the document viewer dismissible by Escape and restore focus. */
+ const modal=doc.getElementById("documentModal");
+ if(modal){
+  let opener=null;
+  doc.addEventListener("click",event=>{
+   const trigger=event.target.closest("[data-open-doc],.archive-open");
+   if(trigger)opener=trigger;
+  },true);
+  doc.addEventListener("keydown",event=>{
+   if(event.key!=="Escape"||modal.hidden)return;
+   const close=modal.querySelector("#documentClose,button[aria-label='Close'],button[aria-label='閉じる']");
+   if(close)close.click();
+   else{modal.hidden=true;doc.body.style.overflow="";if(opener)opener.focus();}
+  });
+ }
 })();
+
