@@ -553,3 +553,48 @@ main>.section:not(#home):after{
  right:auto!important;width:54px!important;height:5px!important;margin:0!important;
  padding:0!important;border:0!important;background:linear-gradient(90deg,#a43d45,#c2a16d,transparent)!important;
 }
+
+
+/* NUMBERED-inspired motion pass 01: scroll-linked chapter reveals.
+   Modern browsers use view timelines; older browsers keep the observer fallback. */
+.omsks-view-reveal{
+ position:relative;
+ transform-origin:50% 85%;
+ will-change:opacity,transform,filter;
+}
+@supports (animation-timeline:view()) and (animation-range:entry 0% cover 30%){
+ .omsks-view-reveal{
+  animation:oaViewReveal linear both;
+  animation-timeline:view();
+  animation-range:entry 0% cover 30%;
+ }
+}
+@keyframes oaViewReveal{
+ from{opacity:.08;transform:translate3d(0,30px,0) scale(.992);filter:blur(3px)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+/* Give the archive terminal a quiet live-system pulse, not a flashy neon effect. */
+.oa-terminal-meter i{
+ background-size:200% 100%;
+ animation:oaMeterFlow 5.5s linear infinite;
+}
+.oa-terminal-head b{animation:oaOnlinePulse 2.8s ease-in-out infinite}
+@keyframes oaMeterFlow{to{background-position:200% 0}}
+@keyframes oaOnlinePulse{0%,100%{opacity:.72}50%{opacity:1;text-shadow:0 0 8px rgba(211,108,109,.42)}}
+/* The city layer responds to the same restrained scroll parallax calculated by the scene script. */
+.omsks-city-canvas{transform:translate3d(0,var(--omsks-parallax,0px),0)}
+#documentModal:not([hidden]) .document-sheet:after{
+ animation:oaSealPress .72s .22s cubic-bezier(.16,.78,.22,1) both;
+ transform-origin:70% 30%;
+}
+@keyframes oaSealPress{
+ 0%{opacity:0;transform:rotate(-24deg) scale(1.45)}
+ 65%{opacity:.85;transform:rotate(-10deg) scale(.94)}
+ 100%{opacity:1;transform:rotate(-13deg) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .omsks-view-reveal{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+ .oa-terminal-meter i,.oa-terminal-head b{animation:none!important}
+ #documentModal:not([hidden]) .document-sheet:after{animation:none!important}
+ .omsks-city-canvas{transform:none!important}
+}
