@@ -1581,7 +1581,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
   actx.setTransform(adpr,0,0,adpr,0,0);actx.clearRect(0,0,aw,ah);
   flakes.forEach(p=>{if(!reduce){p.y+=p.v*dt;p.x+=p.drift*dt+Math.sin(ts*.0002+p.y*.01)*.08;}if(p.y>ah+4){p.y=-4;p.x=Math.random()*aw;}actx.beginPath();actx.fillStyle=p.ember?"rgba(185,76,59,"+(p.alpha*.7)+")":"rgba(195,210,209,"+p.alpha+")";actx.arc(p.x,p.y,p.r,0,Math.PI*2);actx.fill();});
  }
- let raf=0,lastFrame=0,queued=false;
+ let raf=0,lastFrame=0;
  function frame(ts){
   raf=0;if(document.hidden)return;
   const dt=Math.min(.04,(ts-lastFrame)/1000||.016);if(!reduce&&ts-lastFrame<38){raf=requestAnimationFrame(frame);return;}lastFrame=ts;
