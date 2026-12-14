@@ -61,7 +61,6 @@
   setText(".desktop-icon:nth-child(2) > span:last-child",w.desktop[1]);
   setText(".desktop-icon:nth-child(3) > span:last-child",w.desktop[2]);
   setText(".desktop-icon:nth-child(4) > span:last-child",w.desktop[3]);
-  setText(".explorer-window", ""); // aria label is set separately below
   const win=document.getElementById("explorerWindow");if(win)win.setAttribute("aria-label",w.window);
   setText(".explorer-title > span:last-child",w.window);
   document.querySelectorAll(".explorer-menubar > span:not(.explorer-menubar-right)").forEach((el,i)=>{if(w.menus[i])el.textContent=w.menus[i];});
@@ -72,14 +71,14 @@
   if(tree[0])setTail(".explorer-sidebar .tree-item:nth-of-type(1)", ""); // preserve folder glyphs
   if(tree[0])tree[0].lastChild.nodeValue=" "+(root.lang==="en"?"Workstation":root.lang==="ja"?"ワークステーション":"워크스테이션");
   if(tree[1])tree[1].lastChild.nodeValue=" "+(root.lang==="en"?"Local Disk (C:)":root.lang==="ja"?"ローカルディスク (C:)":"로컬 디스크 (C:)");
-  if(tree[6])tree[6].lastChild.nodeValue=" "+w.recent;
-  if(tree[7])tree[7].lastChild.nodeValue=" "+w.starred;
+  if(tree[7])tree[7].lastChild.nodeValue=" "+w.recent;
+  if(tree[8])tree[8].lastChild.nodeValue=" "+w.starred;
   document.querySelectorAll(".file-area-heading span").forEach((el,i)=>{if(w.columns[i])el.textContent=w.columns[i];});
   setText(".explorer-preview .preview-heading",w.details);
   const dts=document.querySelectorAll(".explorer-preview dt");[w.location,w.itemType,w.access,w.statusLabel].forEach((v,i)=>{if(dts[i])dts[i].textContent=v;});
   const status=document.querySelector(".explorer-statusbar span:first-child");if(status)setTail(".explorer-statusbar span:first-child",w.ready);
   const statusParts=document.querySelectorAll(".explorer-statusbar span");if(statusParts[1])statusParts[1].textContent=w.read;
-  const notice=document.querySelector(".notice-heading");if(notice)setTail(".notice-heading",w.security);
+  const notice=document.querySelector(".notice-heading span:first-child");if(notice)notice.textContent=w.security;
   if(skip)skip.textContent=w.skip;
   setText(".loading-title",w.loading);setText(".loading-subtitle",w.verifyLine);
   if(!busy&&!done)preview(selected?localize(selected):null);
