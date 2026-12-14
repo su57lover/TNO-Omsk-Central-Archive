@@ -1463,8 +1463,8 @@ window.archiveDocuments=archiveDocuments;
     let found=source.paragraphs.find(p=>paraTokens.every(term=>normalize(p).includes(term)));
     let langPrefix="";
     if(!found){
-     const fallback=source.versions.map((version,i)=>({version,code:["ko","en","ja"].filter(code=>code)[i]})).find(entry=>entry.version.slice(3).some(p=>paraTokens.every(term=>normalize(p).includes(term))));
-     if(fallback){found=fallback.version.slice(3).find(p=>paraTokens.every(term=>normalize(p).includes(term)));langPrefix=fallback.code.toUpperCase()+" · ";}
+     const fallback=source.versions.map((version,i)=>({version,code:["ko","en","ja"][i]})).find(entry=>entry.version[3].some(p=>paraTokens.every(term=>normalize(p).includes(term))));
+     if(fallback){found=fallback.version[3].find(p=>paraTokens.every(term=>normalize(p).includes(term)));langPrefix=fallback.code.toUpperCase()+" · ";}
     }
     found=found||source.text;
     const compact=found.replace(/\s+/g," ").trim();
