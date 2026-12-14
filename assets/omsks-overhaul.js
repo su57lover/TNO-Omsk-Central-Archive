@@ -43,11 +43,11 @@
   syncAudio();
  }
  doc.querySelectorAll(".master-audio-toggle").forEach(button=>button.addEventListener("click",()=>{
-  const s=audioState();setAllAudio(!(s.typing&&s.music));
+  const s=audioState();setAllAudio(!s.any);
  }));
  if(head&&!head.querySelector(".master-audio-toggle")){
   const button=doc.createElement("button");button.type="button";button.className="master-audio-toggle";button.setAttribute("aria-pressed","false");
-  button.addEventListener("click",()=>{const s=audioState();setAllAudio(!(s.typing&&s.music));});
+  button.addEventListener("click",()=>{const s=audioState();setAllAudio(!s.any);});
   const language=head.querySelector(".lang");head.insertBefore(button,language||null);
  }
  window.addEventListener("omsks-audio-state",syncAudio);
