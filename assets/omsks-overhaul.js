@@ -217,3 +217,61 @@
   });
  }
 })();
+
+/* Korean-first localization for interface elements created after initial page load. */
+(function(){
+ "use strict";
+ const root=document.documentElement;
+ const words={
+  ko:{
+   node:"기록보관소 노드 / OMS-01",online:"정상 가동",record:"기록 시스템",operational:"운영 중",index:"공개 색인",available:"열람 가능",trial:"대시련 등록",access:"문서 접근",copy:"공개 열람",
+   chapters:["중앙 기록보관소","국가 현황 대장","역사 기록","정부 행정기관","산업 등록부","시민 생활 기록","대외 관계 기록","도시별 기록철","국방 기록부","주요 인물 명부","정부 공보","문서 색인"],
+   bulletin:"중앙정부 공식 공보",issue:"옴스크 · 중앙 공보",publicCopy:"시민 열람용 / 제04호",
+   end:"공개 색인의 끝",series:"중앙 기록보관소 · 기록 분류 HIST-001 / GOV-030 / CIV-014 / URB-021",return:"첫 화면으로 돌아가기 ↑",
+   command:"옴스크 중앙 기록보관소 / 빠른 색인",commandAria:"기록보관소 빠른 검색"
+  },
+  en:{
+   node:"ARCHIVE NODE / OMS-01",online:"● ONLINE",record:"RECORD SYSTEM",operational:"OPERATIONAL",index:"PUBLIC INDEX",available:"AVAILABLE",trial:"TRIAL REGISTER",access:"DOCUMENT ACCESS",copy:"OPEN COPY",
+   chapters:["CENTRAL ARCHIVE","STATE REGISTER","HISTORICAL RECORDS","GOVERNMENT OFFICE","INDUSTRIAL REGISTER","CIVIL RECORDS","FOREIGN AFFAIRS","CITY DOSSIERS","DEFENCE REGISTER","PERSONNEL FILES","PUBLIC BULLETINS","DOCUMENT INDEX"],
+   bulletin:"OFFICIAL NOTICE / CENTRAL GOVERNMENT",issue:"OMSK · CENTRAL BULLETIN",publicCopy:"PUBLIC COPY / ISSUE 04",
+   end:"END OF PUBLIC INDEX",series:"CENTRAL ARCHIVE · FILE SERIES HIST-001 / GOV-030 / CIV-014 / URB-021",return:"RETURN TO FRONT PAGE ↑",
+   command:"OMSK CENTRAL ARCHIVE / QUICK INDEX",commandAria:"Archive command search"
+  },
+  ja:{
+   node:"記録保管ノード / OMS-01",online:"正常稼働",record:"記録システム",operational:"稼働中",index:"公開索引",available:"閲覧可能",trial:"大試練登録",access:"文書アクセス",copy:"公開閲覧",
+   chapters:["中央記録保管所","国家現況台帳","歴史記録","政府行政機関","産業登録簿","市民生活記録","対外関係記録","都市別記録","国防記録","人物名簿","政府公報","文書索引"],
+   bulletin:"中央政府公式公報",issue:"オムスク · 中央公報",publicCopy:"市民閲覧用 / 第04号",
+   end:"公開索引の終端",series:"中央記録保管所 · 記録分類 HIST-001 / GOV-030 / CIV-014 / URB-021",return:"表紙に戻る ↑",
+   command:"オムスク中央記録保管所 / クイック索引",commandAria:"記録保管所クイック検索"
+  }
+ };
+ function apply(){
+  const w=words[root.lang]||words.ko;
+  const hero=document.querySelector(".omsks-hero-terminal");
+  if(hero){
+   const head=hero.querySelector(".oa-terminal-head");
+   if(head){head.querySelector("span").textContent=w.node;head.querySelector("b").textContent=w.online;}
+   const rows=hero.querySelectorAll(".oa-terminal-row");
+   const pairs=[[w.record,w.operational],[w.index,w.available],[w.trial,"D − 30"],[w.access,w.copy]];
+   rows.forEach((row,i)=>{if(!pairs[i])return;row.querySelector("span").textContent=pairs[i][0];row.querySelector("strong").textContent=pairs[i][1];});
+   const foot=hero.querySelector(".oa-terminal-foot");if(foot)foot.textContent=root.lang==="ko"?"서시베리아 · 중앙 기록망":root.lang==="ja"?"西シベリア · 中央記録網":"WEST SIBERIA · CENTRAL RECORDS";
+  }
+  document.querySelectorAll("main>.section").forEach((section,i)=>{
+   const mark=section.querySelector(".omsks-chapter-mark .chapter-name");
+   if(mark)mark.textContent=w.chapters[i]||w.chapters[0];
+  });
+  const mast=document.querySelector(".omsks-bulletin-masthead");
+  if(mast){const title=mast.querySelector("div");if(title){const spans=title.querySelectorAll("span,strong");if(spans[0])spans[0].textContent=w.bulletin;if(spans[1])spans[1].textContent=w.issue;}const meta=mast.querySelector("small");if(meta)meta.textContent=w.publicCopy;}
+  const terminal=document.querySelector(".omsks-terminal");
+  if(terminal){const stamp=terminal.querySelector(".omsks-terminal-stamp");if(stamp)stamp.textContent=root.lang==="ko"?"시민 공개용":root.lang==="ja"?"市民公開用":"PUBLIC / COPY";const heading=terminal.querySelector(".omsks-terminal-copy strong");if(heading)heading.textContent=w.end;const sub=terminal.querySelector(".omsks-terminal-copy span");if(sub)sub.textContent=w.series;const button=terminal.querySelector("button");if(button)button.textContent=w.return;}
+  const command=document.querySelector(".archive-command-overlay .archive-command-head span");
+  if(command)command.textContent=w.command;
+  const dialog=document.querySelector(".archive-command-overlay [role=dialog]");
+  if(dialog)dialog.setAttribute("aria-label",w.commandAria);
+  const rail=document.getElementById("omsks-vertical-rail");
+  if(rail){rail.setAttribute("aria-label",root.lang==="ko"?"기록 구역 빠른 이동":root.lang==="ja"?"記録区画へのクイック移動":"Archive chapter navigation");rail.querySelectorAll(".rail-node").forEach((button,i)=>{const name=w.chapters[i]||"Archive";button.title=name;button.setAttribute("aria-label",name+(root.lang==="ko"?" 구역으로 이동":root.lang==="ja"?"へ移動":" — open"));});}
+ }
+ const observer=new MutationObserver(apply);
+ observer.observe(root,{attributes:true,attributeFilter:["lang"]});
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
+})();
