@@ -1481,9 +1481,10 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
   shift.setAttribute("aria-label",lang==="en"?"Toggle day and night ambience":lang==="ja"?"昼夜の表示を切り替え":"주야간 화면 전환");
   shift.title=shift.getAttribute("aria-label");
  }
- shift.addEventListener("click",()=>{theme=theme==="night"?"day":"night";try{localStorage.setItem("omsks_archive_shift",theme);}catch(e){}applyTheme();signalFlash();});
+ shift.addEventListener("click",()=>{theme=theme==="night"?"day":"night";try{localStorage.setItem("omsks_archive_shift",theme);}catch(e){}applyTheme();if(hero){drawCityBase();if(reduce)drawScene(0,0);}signalFlash();});
  applyTheme();
- const langObserver=new MutationObserver(applyTheme);langObserver.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+ function syncLanguage(){applyTheme();const lang=document.documentElement.lang||"ko";rail.setAttribute("aria-label",lang==="en"?"Archive section navigation":lang==="ja"?"記録区画の移動":"기록 구역 빠른 이동");nodes.forEach((button,i)=>{const label=navName(sections[i].id);button.title=label;button.setAttribute("aria-label",label+(lang==="en"?" section":lang==="ja"?" 区画へ移動":" 구역으로 이동"));});requestProgress();}
+ const langObserver=new MutationObserver(syncLanguage);langObserver.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});syncLanguage();
  /* Hand-painted winter Omsk skyline: industrial roofs, smokestacks, amber windows and searchlight. */
  let scene=null,sceneBase=null,sceneCtx=null,baseCtx=null,sceneW=0,sceneH=0,sceneDpr=1,sceneSnow=[],smoke=[];
  if(hero){
