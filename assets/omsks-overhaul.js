@@ -116,8 +116,7 @@
   langObserver.observe(lang,{attributes:true,attributeFilter:["lang"]});
  }
  createCommandDeck();
-
-
+})();
 
 /* Field edition: chapter folios, archive metadata and resilient reading controls. */
 (function(){
@@ -218,4 +217,3 @@
   });
  }
 })();
-
