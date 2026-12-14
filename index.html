@@ -1454,7 +1454,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
    oscillator.start(now);oscillator.stop(now+.2);
   }catch(error){}
  };
- window.setTypeSoundsEnabled=value=>{enabled=!!value;update();if(!enabled)stopAll();window.dispatchEvent(new Event("omsks-audio-state"));};
+ window.setTypeSoundsEnabled=value=>{enabled=!!value;if(enabled&&dingContext&&dingContext.state==="suspended")dingContext.resume().catch(()=>{});update();if(!enabled)stopAll();window.dispatchEvent(new Event("omsks-audio-state"));};
  window.getTypeSoundsEnabled=()=>enabled;
  function update(){if(!button)return;button.setAttribute('aria-pressed',String(enabled));button.textContent=enabled?'♪ 타자기 소리: ON':'♪ 타자기 소리: OFF';}
  if(button){update();button.addEventListener('click',()=>{enabled=!enabled;update();if(!enabled)stopAll();});}
