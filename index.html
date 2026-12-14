@@ -1468,7 +1468,8 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
  function save(){try{localStorage.setItem(storageKey,JSON.stringify({volume:settings.volume}));}catch(e){}}
  function paint(){
   const w=words();
-  [introButton,playButton].filter(Boolean).forEach(button=>button.setAttribute("aria-pressed",String(enabled)));
+  [introButton,playButton].filter(Boolean).forEach(button=>{button.setAttribute("aria-pressed",String(enabled));button.disabled=failed;});
+  if(volume)volume.disabled=failed;
   if(introButton)introButton.textContent=enabled?w.on:w.off;
   if(playButton){playButton.textContent=enabled?"Ⅱ":"▶";playButton.setAttribute("aria-label",enabled?w.pause:w.play);}
   if(volumeLabel)volumeLabel.textContent=w.volume;
