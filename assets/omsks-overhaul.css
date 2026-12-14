@@ -524,3 +524,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .motion-item,.motion-item:not(.is-visible),.motion-item.is-visible{opacity:1!important;transform:none!important;transition:none!important}
  .card:hover,.archive-item:hover,.quick-links button:hover{transform:none!important}
 }
+
+/* Portrait images were hidden by an old placeholder-only rule; restore them. */
+#people .portrait-img{display:block!important;width:100%!important;height:auto!important;max-height:420px!important;object-fit:contain!important;cursor:zoom-in}
+#people .portrait-img[hidden]{display:none!important}
+#people .portrait-placeholder{
+ min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+ border-bottom:1px solid rgba(190,157,108,.35);
+ background:
+  radial-gradient(ellipse at 50% 42%,rgba(155,62,65,.17),transparent 45%),
+  repeating-linear-gradient(0deg,transparent 0 4px,rgba(190,157,108,.025) 5px),
+  linear-gradient(145deg,#171a19,#080d0f);
+ color:#d3bd91;
+}
+#people .portrait-placeholder span{font:9px var(--oa-mono);letter-spacing:.18em}
+#people .portrait-placeholder b{font:700 68px var(--oa-serif);color:#c1a16c}
+#people .portrait-placeholder small{font:8px var(--oa-mono);color:#938875;letter-spacing:.1em}
+.page-title:after{
+ top:auto!important;bottom:10px!important;right:20px!important;
+ width:auto!important;height:auto!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;background:none!important;transform:none!important;
+ pointer-events:none;
+}
