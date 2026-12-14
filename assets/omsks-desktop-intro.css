@@ -83,3 +83,9 @@ body:after{opacity:.045!important;background:repeating-linear-gradient(to bottom
 .explorer-path button:hover{color:#1d3c43;text-decoration:underline}
 .explorer-path button:focus-visible{outline:1px solid #6f9290;outline-offset:1px}
 .explorer-path>span{padding:0 3px;color:#9a7d4e}
+
+/* The workstation is a real desktop UI, not pixel-art text; keep its glyphs crisp. */
+#boot,#boot *{font-family:Arial,"Noto Sans KR",Tahoma,sans-serif!important;letter-spacing:normal}
+#boot .desktop-topbar,#boot .explorer-path,#boot .explorer-statusbar,#boot .desktop-notice .boot-copy,#boot .notice-heading,#boot .taskbar-clock,#boot .taskbar-running,#boot .loading-title,#boot .loading-subtitle,#boot .loading-percent{font-family:"Courier New",monospace!important;letter-spacing:.08em!important}
+#boot .file-area-heading,#boot .explorer-preview dt,#boot .explorer-preview dd,#boot .sidebar-heading,#boot .preview-heading,#boot .file-area-footer{font-family:"Courier New",monospace!important}
+#boot .boot-copy p{font-family:"Courier New",monospace!important}
