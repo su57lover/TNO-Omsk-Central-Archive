@@ -506,6 +506,40 @@ button{touch-action:manipulation}
 @media(max-width:620px){main{padding:15px 12px 48px}.hero{min-height:0;padding:25px 19px}.hero h1{font-size:clamp(29px,8vw,38px);line-height:1.3}.hero p{font-size:13px}.panel{padding:17px}.page-title h1{font-size:27px}.archive-item{gap:10px;padding:14px 10px}.archive-item:after{font-size:8px}.document-sheet p{font-size:14px;line-height:1.9}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+
+<style id="archive-command-center">
+.command-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);gap:18px;margin:18px 0 22px}
+.command-panel,.network-panel{position:relative;overflow:hidden}
+.command-panel:before{content:"";position:absolute;right:-48px;top:-75px;width:210px;height:210px;border:1px solid rgba(185,77,75,.17);border-radius:50%;box-shadow:0 0 0 18px rgba(185,77,75,.035),0 0 0 38px rgba(185,77,75,.025);pointer-events:none}
+.command-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.live-indicator{display:inline-flex;align-items:center;gap:7px;color:#9db89b;font:10px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.live-indicator i{width:7px;height:7px;border-radius:50%;background:#83b68a;box-shadow:0 0 10px #83b68a;display:inline-block}
+.command-panel h2,.network-panel h2{margin-top:12px}
+.quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}
+.quick-links button{display:grid;grid-template-columns:32px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;gap:2px 9px;padding:12px;background:#0a1113;border:1px solid #3d3734;color:#e4e0d7;cursor:pointer;transition:.18s}
+.quick-links button:hover{border-color:#a15a50;background:#211719;transform:translateY(-2px)}
+.quick-links button>span{grid-row:1/3;color:#c9a66c;font:12px "IBM Plex Mono",monospace}
+.quick-links button b{font:600 13px "Noto Serif KR",Georgia,serif}
+.quick-links button small{font:9px "IBM Plex Mono",monospace;color:#9da39d;letter-spacing:.06em}
+.registry-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #393332;color:#bfc3bb;font-size:12px}
+.registry-row>b{font:600 13px "IBM Plex Mono",monospace;color:#d7c59e;text-align:right}
+.registry-row>b small{font-size:9px;color:#929b95}
+.registry-open{color:#9dc49d!important;font-size:10px!important}
+.registry-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:14px;color:#8f9992;font:9px "IBM Plex Mono",monospace;letter-spacing:.05em}
+.registry-foot b{color:#a7c39d}
+.archive-tools{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 0 16px;padding:0 0 13px;border-bottom:1px solid #403638}
+.archive-search-wrap{display:grid;grid-template-columns:1fr auto;gap:5px 10px;max-width:520px;width:100%;color:#c7b88e;font:10px "IBM Plex Mono",monospace;letter-spacing:.08em}
+.archive-search-wrap span{grid-column:1/3}
+.archive-search-wrap input{min-width:0;width:100%;background:#080e10;border:1px solid #51423b;color:#e8e3d8;padding:11px 12px;border-radius:2px;font:13px "Noto Sans KR",sans-serif}
+.archive-search-wrap input:focus{outline:2px solid #b98c67;outline-offset:2px}
+.archive-search-wrap kbd{align-self:center;margin-left:-38px;color:#c9a66c;font-size:18px;pointer-events:none}
+.archive-search-count{white-space:nowrap;color:#9fa79e;font:10px "IBM Plex Mono",monospace;padding-bottom:10px}
+.archive-item[hidden]{display:none!important}
+.archive-empty{display:none;padding:22px 10px;text-align:center;color:#a9a69c;font-size:13px}
+.archive-empty.visible{display:block}
+@media(max-width:720px){.command-grid{grid-template-columns:1fr}.quick-links button{padding:11px}.archive-tools{align-items:stretch;flex-direction:column;gap:8px}.archive-search-count{padding-bottom:0;text-align:right}}
+@media(max-width:420px){.quick-links{grid-template-columns:1fr}.quick-links button{grid-template-columns:28px 1fr}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -566,6 +600,27 @@ button{touch-action:manipulation}
      <div class="news"><time>−31 DAYS</time><b data-i18n="news2">지하 대피 시설 점검 공고</b><p data-i18n="news2d">시민 대피 구역과 비상 물자 현황을 재점검합니다.</p></div>
      <div class="news"><time>−33 DAYS</time><b data-i18n="news3">공공기관 운영시간 변경</b><p data-i18n="news3d">비상 행정 체계에 따라 일부 민원 업무가 조정됩니다.</p></div>
     </div>
+   </article>
+  </div>
+
+  <div class="command-grid">
+   <article class="panel command-panel">
+    <div class="command-heading"><span class="kicker">ARCHIVE NETWORK / ACCESS POINTS</span><span class="live-indicator"><i></i><span data-i18n="networkOnline">기록망 정상</span></span></div>
+    <h2 data-i18n="quickTitle">기록망 빠른 접근</h2>
+    <p data-i18n="quickDesc">자주 열람하는 행정 기록과 시민 자료로 이동합니다.</p>
+    <div class="quick-links">
+     <button type="button" data-page="state"><span>01</span><b data-i18n="quickState">국가 현황</b><small>STATE REGISTER ↗</small></button>
+     <button type="button" data-page="people"><span>02</span><b data-i18n="quickPeople">인물 명부</b><small>PERSONNEL FILES ↗</small></button>
+     <button type="button" data-page="news"><span>03</span><b data-i18n="quickNews">정부 공보</b><small>PUBLIC BULLETINS ↗</small></button>
+     <button type="button" data-page="archive"><span>04</span><b data-i18n="quickArchive">문서 열람실</b><small>DOCUMENT INDEX ↗</small></button>
+    </div>
+   </article>
+   <article class="panel network-panel">
+    <div class="kicker">CENTRAL REGISTRY / SYSTEM STATUS</div><h2 data-i18n="registryTitle">중앙 등록 현황</h2>
+    <div class="registry-row"><span data-i18n="registryRecords">공개 문서 색인</span><b>04 <small>FILES</small></b></div>
+    <div class="registry-row"><span data-i18n="registryLanguages">지원 언어</span><b>03 <small>KO / EN / JA</small></b></div>
+    <div class="registry-row"><span data-i18n="registryAccess">열람 권한</span><b class="registry-open" data-i18n="registryPublic">PUBLIC ACCESS</b></div>
+    <div class="registry-foot"><span>NETWORK NODE: OMSK-01</span><span>STATUS: <b data-i18n="networkOnline">정상</b></span></div>
    </article>
   </div>
   <div class="ticker"><span data-i18n="ticker">국가 공보 방송 — 시민 여러분은 공식 발표를 확인하고 침착하게 일상 업무를 계속해 주십시오. · 중앙 기록보관소 · 대시련 D−30 · </span></div>
@@ -696,6 +751,11 @@ button{touch-action:manipulation}
  <section class="section" id="archive">
   <div class="page-title"><div class="kicker">11 / CENTRAL ARCHIVE</div><h1 data-i18n="archiveTitle">중앙 기록보관소</h1><p data-i18n="archiveIntro">보존·분류·검열 절차를 거쳐 열람 등급이 부여된 문서의 목록.</p></div>
   <article class="panel">
+
+   <div class="archive-tools">
+    <label class="archive-search-wrap" for="archiveSearch"><span data-i18n="archiveSearchLabel">문서 검색</span><input id="archiveSearch" type="search" placeholder="제목 또는 문서 번호 검색" autocomplete="off"><kbd>⌕</kbd></label>
+    <span id="archiveSearchCount" class="archive-search-count" aria-live="polite">4 / 4 FILES</span>
+   </div>
    <button class="archive-item archive-open" type="button" data-doc="doc1"><span><b data-i18n="doc1">국가 형성사 개요</b><br><span class="muted" data-i18n="doc1d">소련 붕괴 이후 옴스크의 형성과 통일 과정</span></span><small>HIST-001 / PUBLIC　↗</small></button>
    <button class="archive-item archive-open" type="button" data-doc="doc2"><span><b data-i18n="doc2">대시련 준비에 관한 공보</b><br><span data-i18n="doc2d">국가 비상 체제와 시민 공지</span></span><small>GOV-030 / PUBLIC　↗</small></button>
    <button class="archive-item archive-open" type="button" data-doc="doc3"><span><b data-i18n="doc3">옴스크 중앙구 생활 기록</b><br><span data-i18n="doc3d">민간인의 일상과 도시 환경에 관한 기록</span></span><small>CIV-014 / PUBLIC　↗</small></button>
@@ -735,7 +795,7 @@ economyTitle:"Industry and Economy",economyIntro:"Continuity matters as much as 
 peopleTitle:"Personnel Records",peopleIntro:"Profiles of figures and civilians appearing in the records of the state and city.",leadersTitle:"Central Leadership",leadersIntro:"Personnel files on the leadership and senior commanders of the Black League.",karbyshevDesc:"Founder of the Black League and head of state. In TNO, he is the central figure at the origin of the Omsk regime.",karbyshevImageNote:"Reference image: oil portrait of the historical figure",historicalPhoto:"Reference image: photograph of the historical figure",drozdovDesc:"Listed among the generals of the Black League. The photograph is a public historical portrait from 1998.",commandRosterTitle:"Command Staff Register",commandRosterIntro:"Names of senior generals appearing in TNO lore. Figures without a verified portrait are listed by name only.",civilianFilesTitle:"Civilian Files",imageDisclaimer:"Note: Portraits are game-image references presented by the TNO fan wiki. This is an unofficial fan-made project.",annaDesc:"Age 23. An ordinary clerical worker living in Omsk Central District. She values her daily life and close relationships more than war or state ideology.",userFile:"Visitor File",userDesc:"Anna's longtime friend. Name and personal details are variable and determined by the user's roleplay settings.",yazovDesc:"The military leader who succeeds Karbyshev. He leads the Black League's course from the center of the officer clique.",
 newsTitle:"Public Bulletins",newsIntro:"Administrative orders, public notices, and district circulars issued by the Central Information Office. Amended and withdrawn notices are marked separately.",bulletin1:"Central District nighttime travel notice",bulletin1d:"Residents are advised to avoid unnecessary travel at night and cooperate with identity checks.",bulletin2:"Changes to public ration office hours",bulletin2d:"Operating hours at selected ration offices have changed. Details are available from district administrative offices.",bulletin3:"Civilian alert broadcast test",bulletin3d:"Emergency broadcast equipment will be tested across the city.",bulletin4:"Central Archive access notice",bulletin4d:"Selected historical and administrative records are now available for digital viewing.",
 archiveTitle:"Central Archive",archiveIntro:"An index of records retained, classified, and cleared for public access after archival review.",doc1:"Overview of state formation",doc1d:"The formation of Omsk and reunification after the Soviet collapse",doc2:"Bulletin on preparations for the Great Trial",doc2d:"National emergency administration and public notices",doc3:"Life in Omsk Central District",doc3d:"Records on civilian life and the urban environment",doc4:"Omsk urban reconstruction report",doc4d:"Overview of major infrastructure and reconstruction plans",archiveNote:"* Some documents are fictional roleplay materials and are not real government records.",
-dateline:"1960s · GREAT TRIAL D−30",alert:"NATIONAL ALERT STATUS"
+networkOnline:"NETWORK ONLINE",quickTitle:"Quick Access to the Registry",quickDesc:"Jump to frequently consulted state records and public files.",quickState:"State Overview",quickPeople:"Personnel Register",quickNews:"Public Bulletins",quickArchive:"Document Reading Room",registryTitle:"Central Registry Status",registryRecords:"Public document index",registryLanguages:"Available languages",registryAccess:"Access permission",registryPublic:"PUBLIC ACCESS",archiveSearchLabel:"SEARCH RECORDS",dateline:"1960s · GREAT TRIAL D−30",alert:"NATIONAL ALERT STATUS"
 },
 ja:{
 navHome:"ホーム",navState:"国家情報",navHistory:"歴史",navGov:"政府",navEconomy:"産業・経済",navSociety:"社会・生活",navForeign:"対外関係",navCities:"都市・地域",navMilitary:"国防",navPeople:"人物",navNews:"公報",navArchive:"記録保管所",
@@ -751,7 +811,7 @@ economyTitle:"産業と経済",economyIntro:"生産量と同じく重要なの�
 peopleTitle:"人物記録",peopleIntro:"国家と都市の記録に登場する人物および民間人。",leadersTitle:"中央指導部",leadersIntro:"黒連盟の国家指導部と主要軍指揮官の人物記録。",karbyshevDesc:"黒連盟の創設者であり国家元首。TNO設定においてオムスク体制の出発点となる人物です。",karbyshevImageNote:"参考画像：実在人物を描いた油彩肖像画",historicalPhoto:"参考画像：実在人物の写真",drozdovDesc:"黒連盟の将軍名簿に含まれる人物。写真は1998年に撮影された実在人物の公開肖像です。",commandRosterTitle:"軍指揮部記録",commandRosterIntro:"TNO設定に登場する主要将軍の名簿。肖像資料を確認できない人物は名前のみ掲載しています。",civilianFilesTitle:"民間人記録",imageDisclaimer:"注：人物肖像はTNOファンWikiで紹介されているゲーム画像資料を使用しています。本サイトは非公式のファンメイド企画です。",annaDesc:"23歳。オムスク中央区に住む一般事務職の民間人。戦争や国家理念よりも、自分の日常と身近な人々を大切にしています。",userFile:"訪問者記録",userDesc:"アンナの幼なじみ。名前と詳細な個人情報は利用者の設定によって変わります。",yazovDesc:"カルビシェフの後を継ぐ軍人指導者。将校団の中心から黒連盟の路線を率います.",
 newsTitle:"政府公報",newsIntro:"中央広報局が発行した行政命令、市民向け案内、地区通達。修正・撤回された公告は別途表示します。",bulletin1:"中央区の夜間外出案内",bulletin1d:"市民は不要不急の夜間外出を控え、身分確認に協力してください。",bulletin2:"公共配給所の営業時間変更",bulletin2d:"一部配給所の営業時間が変更されました。詳細は地区行政事務所で確認できます。",bulletin3:"市民向け警報放送の試験",bulletin3d:"市内全域で緊急放送設備の点検が行われる予定です。",bulletin4:"中央記録保管所の閲覧案内",bulletin4d:"一部の歴史資料と行政記録がデジタル閲覧可能になりました。",
 archiveTitle:"中央記録保管所",archiveIntro:"保存・分類・審査を経て閲覧等級が付与された文書の目録。",doc1:"国家形成史の概要",doc1d:"ソ連崩壊後のオムスク形成と統一過程",doc2:"大試練準備に関する公報",doc2d:"国家非常体制と市民向け告知",doc3:"オムスク中央区の生活記録",doc3d:"民間人の日常と都市環境に関する記録",doc4:"オムスク都市再建報告書",doc4d:"主要インフラと復旧計画の概要",archiveNote:"* 一部の文書はロールプレイ用の架空資料であり、実際の政府文書ではありません。",
-dateline:"1960年代 · 大試練 D−30",alert:"国家非常警戒態勢"
+networkOnline:"記録網 正常",quickTitle:"記録網クイックアクセス",quickDesc:"よく閲覧される行政記録と市民資料へ移動します。",quickState:"国家情報",quickPeople:"人物名簿",quickNews:"政府公報",quickArchive:"文書閲覧室",registryTitle:"中央登録状況",registryRecords:"公開文書索引",registryLanguages:"対応言語",registryAccess:"閲覧権限",registryPublic:"公開閲覧",archiveSearchLabel:"文書検索",dateline:"1960年代 · 大試練 D−30",alert:"国家非常警戒態勢"
 }
 };
 let lang="ko";
@@ -1066,6 +1126,30 @@ document.getElementById('documentClose').addEventListener('click',close);modal.a
  try{const saved=localStorage.getItem(key);if(saved&&supported.includes(saved)&&typeof setLang==="function")setLang(saved);}catch(error){}
  document.querySelectorAll(".lang button").forEach(button=>button.addEventListener("click",function(){const code=button.dataset.lang;if(supported.includes(code)){try{localStorage.setItem(key,code);}catch(error){}}syncButtons();}));
  syncButtons();
+})();
+</script>
+
+<script id="archive-search-and-navigation">
+(function(){
+ const search=document.getElementById("archiveSearch");
+ if(!search)return;
+ const items=[...document.querySelectorAll("#archive .archive-open")];
+ const count=document.getElementById("archiveSearchCount");
+ const empty=document.createElement("div");
+ empty.className="archive-empty";
+ empty.textContent="일치하는 문서를 찾을 수 없습니다. 검색어를 바꾸어 주세요.";
+ empty.setAttribute("role","status");
+ const tools=document.querySelector("#archive .archive-tools");
+ if(tools)tools.insertAdjacentElement("afterend",empty);
+ function update(){
+  const q=search.value.trim().toLocaleLowerCase();let shown=0;
+  items.forEach(item=>{const hay=(item.innerText+" "+(item.dataset.doc||"")).toLocaleLowerCase();const match=!q||hay.includes(q);item.hidden=!match;if(match)shown++;});
+  if(count)count.textContent=shown+" / "+items.length+" FILES";
+  empty.classList.toggle("visible",shown===0);
+ }
+ search.addEventListener("input",update);
+ document.querySelectorAll(".quick-links [data-page]").forEach(button=>button.addEventListener("click",()=>{if(typeof showPage==="function")showPage(button.dataset.page);}));
+ update();
 })();
 </script>
 </body>
