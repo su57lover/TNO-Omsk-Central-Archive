@@ -48,7 +48,7 @@
  const location=()=>"C:\\\\"+folders.join("\\\\");
  function localize(item){
   const entry=t().items[item.name]||null;
-  const defaults=item.kind==="folder"?["File folder",item.name.replaceAll("_"," ")] : [item.name.endsWith(".html")?"HTML Document":"Text Document",item.name];
+  const defaults=item.kind==="folder"?[t().folder,item.name.replaceAll("_"," ")] : [item.name.endsWith(".html")?(root.lang==="ko"?"HTML 문서":root.lang==="ja"?"HTML文書":"HTML Document"):(root.lang==="ko"?"텍스트 문서":root.lang==="ja"?"テキスト文書":"Text Document"),item.name];
   return {...item,type:entry?entry[0]:defaults[0],note:entry?entry[1]:defaults[1]};
  }
  function setText(selector,value){const el=document.querySelector(selector);if(el)el.textContent=value;}
