@@ -292,6 +292,19 @@ h1,h2,h3,.hero h1,.page-title h1,.panel h2,.card h3{font-family:'IBM Plex Mono',
 .soundcloud-bgm iframe{display:block;width:100%;height:166px;border:0;background:#111}
 .soundcloud-bgm .bgm-note{margin:8px 0 0;color:#819093;font-size:10px}
 @media(max-width:620px){.soundcloud-bgm{margin:18px 10px 0;padding:11px}.soundcloud-bgm iframe{height:166px}}
+
+.soundcloud-bgm .archive-player{display:grid;grid-template-columns:58px minmax(0,1fr) 48px;gap:14px;align-items:center;position:relative;padding:17px 16px 25px;border:1px solid #594638;background:linear-gradient(110deg,#111719,#17130f 58%,#0b1114);min-height:96px}
+.archive-player-mark{display:grid;place-items:center;width:58px;height:58px;border:1px solid #96784b;color:#c6a76a;font:12px var(--pixel-font);letter-spacing:.08em;background:repeating-linear-gradient(135deg,rgba(198,167,106,.08) 0 2px,transparent 2px 5px)}
+.archive-player-info{display:flex;flex-direction:column;min-width:0;line-height:1.5}
+.archive-player-info strong{color:#e1d1b2;font:11px var(--pixel-font);letter-spacing:.1em}
+.archive-player-info span{color:#d5e0df;font-size:14px;font-weight:700;letter-spacing:.04em}
+.archive-player-info small{color:#87999a;font:9px var(--pixel-font);margin-top:4px;letter-spacing:.04em}
+.archive-play{width:44px;height:44px;border:1px solid #a58a59;background:#211b13;color:#e4c88f;font-size:17px;cursor:pointer}
+.archive-play:hover{background:#49351d;color:#fff}
+.archive-progress{position:absolute;left:16px;right:16px;bottom:10px;height:2px;background:#394144;overflow:hidden}
+.archive-progress span{display:block;width:0;height:100%;background:#c6a76a;transition:width .2s linear}
+.sc-hidden-player{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;left:-9999px;top:auto}
+@media(max-width:620px){.soundcloud-bgm .archive-player{grid-template-columns:46px minmax(0,1fr) 42px;gap:10px;padding:13px 12px 24px}.archive-player-mark{width:46px;height:46px;font-size:10px}.archive-player-info span{font-size:12px}.archive-player-info small{font-size:8px}.archive-play{width:40px;height:40px}.archive-progress{left:12px;right:12px}}
 </style>
 
 <style id="mobile-text-clipping-fix">
@@ -637,8 +650,14 @@ html[lang="ja"] body, html[lang="ja"] body * { font-family:"DotGothic16",sans-se
 </main>
 <section class="soundcloud-bgm" aria-label="Archive background music">
  <h2 class="bgm-heading">ARCHIVE BACKGROUND MUSIC</h2>
- <iframe id="soundcloudPlayer" title="Ayden George - Our Final War on SoundCloud" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fza-ki-15226225%2Fayden-george-our-final-war&color=%23c6a76a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
- <p class="bgm-note">재생 버튼을 눌러 음악을 시작하세요. 외부 SoundCloud 플레이어를 사용합니다.</p>
+ <div class="archive-player">
+  <div class="archive-player-mark">ОМСК</div>
+  <div class="archive-player-info"><strong>AYDEN GEORGE</strong><span>OUR FINAL WAR</span><small id="bgmStatus" aria-live="polite">재생 대기 · SOUNDCloud ARCHIVE</small></div>
+  <button class="archive-play" id="bgmPlay" type="button" aria-label="배경음악 재생" aria-pressed="false">▶</button>
+  <div class="archive-progress" aria-hidden="true"><span id="bgmProgress"></span></div>
+ </div>
+ <p class="bgm-note">재생 버튼으로 시작하거나 일시정지할 수 있습니다. 트랙은 자동으로 반복됩니다.</p>
+ <iframe id="soundcloudPlayer" class="sc-hidden-player" title="SoundCloud audio engine" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fza-ki-15226225%2Fayden-george-our-final-war&color=%23c6a76a&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false"></iframe>
 </section>
 <footer>WEST SIBERIAN PROVISIONAL AUTHORITY · CENTRAL ARCHIVE<br>FAN-MADE FICTIONAL PROJECT BASED ON TNO · NOT AN OFFICIAL WEBSITE</footer>
 <script>
@@ -801,24 +820,41 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 
 <script>
 (function(){
- const button=document.getElementById('bgmToggle');
+ const introButton=document.getElementById('bgmToggle');
+ const playButton=document.getElementById('bgmPlay');
  const frame=document.getElementById('soundcloudPlayer');
- if(!button||!frame||!window.SC||!SC.Widget)return;
+ const status=document.getElementById('bgmStatus');
+ const progress=document.getElementById('bgmProgress');
+ if(!frame||!window.SC||!SC.Widget)return;
  const widget=SC.Widget(frame);
- let enabled=false,ready=false;
- function update(){
-  button.setAttribute('aria-pressed',String(enabled));
-  button.textContent=enabled?'♫ 배경음악: ON':'♫ 배경음악: OFF';
+ let enabled=false,ready=false,duration=0;
+ function paint(){
+  [introButton,playButton].filter(Boolean).forEach(button=>{
+   button.setAttribute('aria-pressed',String(enabled));
+  });
+  if(introButton)introButton.textContent=enabled?'♫ 배경음악: ON':'♫ 배경음악: OFF';
+  if(playButton){playButton.textContent=enabled?'Ⅱ':'▶';playButton.setAttribute('aria-label',enabled?'배경음악 일시정지':'배경음악 재생');}
+  if(status)status.textContent=enabled?'재생 중 · 반복 재생 활성':'재생 대기 · 반복 재생 활성';
+ }
+ function setEnabled(value){
+  enabled=!!value;paint();
+  if(ready){if(enabled)widget.play();else widget.pause();}
  }
  widget.bind(SC.Widget.Events.READY,function(){
   ready=true;
+  widget.setVolume(65);
+  widget.getDuration(function(value){duration=value||0;});
+  widget.bind(SC.Widget.Events.FINISH,function(){
+   if(enabled){widget.seekTo(0);widget.play();}
+  });
+  widget.bind(SC.Widget.Events.PLAY_PROGRESS,function(event){
+   if(progress&&duration>0)progress.style.width=Math.min(100,(event.currentPosition/duration)*100)+'%';
+  });
   if(enabled)widget.play();else widget.pause();
  });
- button.addEventListener('click',function(){
-  enabled=!enabled;update();
-  if(ready){if(enabled)widget.play();else widget.pause();}
- });
- update();
+ if(introButton)introButton.addEventListener('click',function(){setEnabled(!enabled);});
+ if(playButton)playButton.addEventListener('click',function(){setEnabled(!enabled);});
+ paint();
 })();
 </script>
 
