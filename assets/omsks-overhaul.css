@@ -546,3 +546,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  box-shadow:none!important;background:none!important;transform:none!important;
  pointer-events:none;
 }
+
+/* Keep the chapter divider a single clean archival rule. */
+main>.section:not(#home):after{
+ content:""!important;position:absolute!important;top:-3px!important;left:0!important;
+ right:auto!important;width:54px!important;height:5px!important;margin:0!important;
+ padding:0!important;border:0!important;background:linear-gradient(90deg,#a43d45,#c2a16d,transparent)!important;
+}
