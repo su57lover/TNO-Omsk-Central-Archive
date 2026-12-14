@@ -1,37 +1,90 @@
-/* Omsk desktop file-opening sequence — real folder navigation */
+/* Omsk desktop file-opening sequence — localized, accessible folder navigation */
 (function(){
  "use strict";
  const root=document.documentElement,boot=document.getElementById("boot"),list=document.getElementById("explorerFileList"),pathBar=document.getElementById("explorerPath"),footer=document.getElementById("fileAreaFooter"),open=document.getElementById("bootbtn"),skip=document.getElementById("bootskip"),percent=document.querySelector(".loading-percent");
  if(!boot||!list||!pathBar||!open)return;
- const copy={
-  ko:{openFolder:"폴더 열기 ↗",openFile:"파일 열기 ↗",choose:"항목 선택",busy:"파일 확인 중…",folder:"폴더",file:"파일",none:"선택된 항목 없음",status:"항목을 선택해 주세요",location:"위치",verified:"검증됨"},
-  en:{openFolder:"OPEN FOLDER ↗",openFile:"OPEN FILE ↗",choose:"SELECT AN ITEM",busy:"VERIFYING FILE…",folder:"Folder",file:"File",none:"No item selected",status:"Select an item to continue",location:"Location",verified:"Verified"},
-  ja:{openFolder:"フォルダーを開く ↗",openFile:"ファイルを開く ↗",choose:"項目を選択",busy:"ファイルを確認中…",folder:"フォルダー",file:"ファイル",none:"項目が選択されていません",status:"項目を選択してください",location:"場所",verified:"検証済み"}
+ const locales={
+  ko:{
+   openFolder:"폴더 열기 ↗",openFile:"파일 열기 ↗",choose:"항목을 선택하세요",busy:"기록 파일 확인 중…",folder:"폴더",file:"파일",none:"선택된 항목 없음",status:"열람할 항목을 선택하세요",location:"위치",verified:"검증 완료",
+   top:"서시베리아 행정 전산망",workstation:"로컬 워크스테이션 / OMS-01",desktop:["내 컴퓨터","기록 드라이브","시민 공고","휴지통"],window:"파일 탐색기 — 중앙 기록보관소",menus:["파일","편집","보기","도구","도움말"],build:"기록보관소 워크스테이션 / 빌드 1964.11",address:"주소",go:"이동",folders:"폴더",system:"시스템 위치",recent:"최근 항목",starred:"즐겨찾기",columns:["이름","유형","크기","수정한 날짜"],footer:"폴더를 선택하여 계속하십시오 · 로컬 디스크 C:",details:"파일 정보",itemType:"항목 유형",access:"접근 권한",statusLabel:"상태",ready:"시스템 준비 완료",read:"로컬 기록 색인 / 읽기 전용",security:"보안 안내 / 팬메이드 세계관",skip:"[ 오프닝 건너뛰기 ]",loading:"기록 파일 여는 중",verifyLine:"로컬 기록 검증 중 / OMS-01",noSelection:"선택된 항목 없음",awaiting:"선택 대기 중",local:"로컬",openCopy:"열람용 사본",directory:"폴더 확인됨",fileReady:"열람 가능",objects:"개 항목",selected:"개 선택됨",noSelected:"선택 항목 없음",
+   items:{
+    WEST_SIBERIA:["파일 폴더","서시베리아 행정 기록"],OMSK:["파일 폴더","중앙 행정 구역"],CENTRAL_ARCHIVE:["파일 폴더","공식 기록 및 공개 색인"],REGIONAL_TRANSPORT:["파일 폴더","철도 및 보급 수송망"],INDUSTRIAL_REGISTER:["파일 폴더","산업 시설 및 생산 기록"],CITY_ADMINISTRATION:["파일 폴더","시 행정기관"],DISTRICT_OFFICES:["파일 폴더","12개 행정 구역"],"OMS-01_CENTRAL_ARCHIVE.html":["HTML 문서","중앙 기록보관소 공식 공개 색인"],"00_READ_THIS_FIRST.txt":["텍스트 문서","워크스테이션 이용 안내"],"01_PUBLIC_REGISTER":["파일 폴더","공개 기록 등록부"],"02_DISTRICT_LEDGER":["파일 폴더","12개 구역 행정 대장"],"03_GOVERNMENT_BULLETINS":["파일 폴더","정부 공보 및 시민 안내"]
+   }
+  },
+  en:{
+   openFolder:"OPEN FOLDER ↗",openFile:"OPEN FILE ↗",choose:"SELECT AN ITEM",busy:"VERIFYING ARCHIVE FILE…",folder:"Folder",file:"File",none:"No item selected",status:"Select an item to continue",location:"Location",verified:"Verified",
+   top:"WEST SIBERIAN ADMINISTRATIVE NETWORK",workstation:"LOCAL WORKSTATION / OMS-01",desktop:["My Computer","Archive Drives","Public Notices","Recycle Bin"],window:"File Explorer — Central Records",menus:["File","Edit","View","Tools","Help"],build:"ARCHIVE WORKSTATION / BUILD 1964.11",address:"Address",go:"GO",folders:"FOLDERS",system:"SYSTEM LOCATIONS",recent:"Recent Files",starred:"Starred",columns:["NAME","TYPE","SIZE","DATE MODIFIED"],footer:"SELECT A FOLDER TO CONTINUE · LOCAL DISK C:",details:"FILE DETAILS",itemType:"ITEM TYPE",access:"ACCESS",statusLabel:"STATUS",ready:"SYSTEM READY",read:"LOCAL ARCHIVE INDEX / READ ACCESS",security:"SECURITY NOTICE / FAN-MADE SETTING",skip:"[ SKIP INTRODUCTION ]",loading:"OPENING ARCHIVE FILE",verifyLine:"VERIFYING LOCAL RECORD / OMS-01",noSelection:"No item selected",awaiting:"AWAITING SELECTION",local:"LOCAL",openCopy:"OPEN COPY",directory:"DIRECTORY FOUND",fileReady:"VERIFIED",objects:"OBJECTS",selected:"SELECTED",noSelected:"NO SELECTION",
+   items:{}
+  },
+  ja:{
+   openFolder:"フォルダーを開く ↗",openFile:"ファイルを開く ↗",choose:"項目を選択してください",busy:"記録ファイルを確認中…",folder:"フォルダー",file:"ファイル",none:"項目が選択されていません",status:"閲覧する項目を選択してください",location:"場所",verified:"確認済み",
+   top:"西シベリア行政ネットワーク",workstation:"ローカル端末 / OMS-01",desktop:["マイコンピューター","記録ドライブ","市民向け告知","ごみ箱"],window:"ファイルエクスプローラー — 中央記録保管所",menus:["ファイル","編集","表示","ツール","ヘルプ"],build:"記録保管端末 / ビルド 1964.11",address:"アドレス",go:"移動",folders:"フォルダー",system:"システムの場所",recent:"最近使った項目",starred:"お気に入り",columns:["名前","種類","サイズ","更新日時"],footer:"フォルダーを選択してください · ローカルディスク C:",details:"ファイル情報",itemType:"項目の種類",access:"アクセス",statusLabel:"状態",ready:"システム準備完了",read:"ローカル記録索引 / 読み取り専用",security:"セキュリティ案内 / ファンメイド設定",skip:"[ イントロをスキップ ]",loading:"記録ファイルを開いています",verifyLine:"ローカル記録を確認中 / OMS-01",noSelection:"項目が選択されていません",awaiting:"選択待ち",local:"ローカル",openCopy:"閲覧用コピー",directory:"フォルダーを確認",fileReady:"確認済み",objects:"項目",selected:"選択中",noSelected:"未選択",
+   items:{}
+  }
  };
- const t=()=>copy[root.lang]||copy.ko;
+ const t=()=>locales[root.lang]||locales.ko;
  const fs={
-  "":[{name:"WEST_SIBERIA",kind:"folder",type:"File folder",size:"—",date:"11/30/1964",note:"WEST SIBERIAN ADMINISTRATIVE RECORDS",icon:"▧"}],
+  "":[{name:"WEST_SIBERIA",kind:"folder",date:"11/30/1964",icon:"▧"}],
   "WEST_SIBERIA":[
-   {name:"OMSK",kind:"folder",type:"File folder",size:"—",date:"11/30/1964",note:"CENTRAL ADMINISTRATIVE DISTRICT",icon:"▧"},
-   {name:"REGIONAL_TRANSPORT",kind:"folder",type:"File folder",size:"—",date:"11/28/1964",note:"RAIL AND SUPPLY CORRIDORS",icon:"▧"},
-   {name:"INDUSTRIAL_REGISTER",kind:"folder",type:"File folder",size:"—",date:"11/25/1964",note:"PRODUCTION AND FACILITIES",icon:"▧"}
+   {name:"OMSK",kind:"folder",date:"11/30/1964",icon:"▧"},
+   {name:"REGIONAL_TRANSPORT",kind:"folder",date:"11/28/1964",icon:"▧"},
+   {name:"INDUSTRIAL_REGISTER",kind:"folder",date:"11/25/1964",icon:"▧"}
   ],
   "WEST_SIBERIA/OMSK":[
-   {name:"CENTRAL_ARCHIVE",kind:"folder",type:"File folder",size:"—",date:"11/30/1964",note:"OFFICIAL RECORDS AND PUBLIC INDEX",icon:"▧"},
-   {name:"CITY_ADMINISTRATION",kind:"folder",type:"File folder",size:"—",date:"11/27/1964",note:"MUNICIPAL OFFICES",icon:"▧"},
-   {name:"DISTRICT_OFFICES",kind:"folder",type:"File folder",size:"—",date:"11/26/1964",note:"TWELVE ADMINISTRATIVE DISTRICTS",icon:"▧"}
+   {name:"CENTRAL_ARCHIVE",kind:"folder",date:"11/30/1964",icon:"▧"},
+   {name:"CITY_ADMINISTRATION",kind:"folder",date:"11/27/1964",icon:"▧"},
+   {name:"DISTRICT_OFFICES",kind:"folder",date:"11/26/1964",icon:"▧"}
   ],
   "WEST_SIBERIA/OMSK/CENTRAL_ARCHIVE":[
-   {name:"OMS-01_CENTRAL_ARCHIVE.html",kind:"file",type:"HTML Document",size:"322 KB",date:"11/30/1964",note:"OFFICIAL PUBLIC INDEX",icon:"HTML",id:"OMS-01 / PUBLIC"},
-   {name:"00_READ_THIS_FIRST.txt",kind:"file",type:"Text Document",size:"4 KB",date:"11/29/1964",note:"WORKSTATION INSTRUCTIONS",icon:"TXT",id:"OMS-00 / NOTICE"},
-   {name:"01_PUBLIC_REGISTER",kind:"folder",type:"File folder",size:"—",date:"11/28/1964",note:"PUBLIC RECORD INDEX",icon:"▧"},
-   {name:"02_DISTRICT_LEDGER",kind:"folder",type:"File folder",size:"—",date:"11/26/1964",note:"TWELVE DISTRICT REGISTER",icon:"▧"},
-   {name:"03_GOVERNMENT_BULLETINS",kind:"folder",type:"File folder",size:"—",date:"11/24/1964",note:"PUBLICATIONS AND NOTICES",icon:"▧"}
+   {name:"OMS-01_CENTRAL_ARCHIVE.html",kind:"file",date:"11/30/1964",size:"322 KB",icon:"HTML"},
+   {name:"00_READ_THIS_FIRST.txt",kind:"file",date:"11/29/1964",size:"4 KB",icon:"TXT"},
+   {name:"01_PUBLIC_REGISTER",kind:"folder",date:"11/28/1964",icon:"▧"},
+   {name:"02_DISTRICT_LEDGER",kind:"folder",date:"11/26/1964",icon:"▧"},
+   {name:"03_GOVERNMENT_BULLETINS",kind:"folder",date:"11/24/1964",icon:"▧"}
   ]
  };
  let folders=[],selected=null,busy=false,done=false,started=0,raf=0;
  const key=()=>folders.join("/");
- const location=()=> "C:\\"+folders.join("\\");
+ const location=()=>"C:\\\\"+folders.join("\\\\");
+ function localize(item){
+  const entry=t().items[item.name]||null;
+  const defaults=item.kind==="folder"?["File folder",item.name.replaceAll("_"," ")] : [item.name.endsWith(".html")?"HTML Document":"Text Document",item.name];
+  return {...item,type:entry?entry[0]:defaults[0],note:entry?entry[1]:defaults[1]};
+ }
+ function setText(selector,value){const el=document.querySelector(selector);if(el)el.textContent=value;}
+ function setTail(selector,value){const el=document.querySelector(selector);if(!el)return;const node=Array.from(el.childNodes).find(n=>n.nodeType===Node.TEXT_NODE);if(node)node.nodeValue=" "+value;}
+ function applyLocale(){
+  const w=t();
+  setText(".desktop-topbar > span:nth-child(2)",w.top);
+  setTail(".desktop-top-status",w.workstation);
+  setText(".desktop-icon:nth-child(1) > span:last-child",w.desktop[0]);
+  setText(".desktop-icon:nth-child(2) > span:last-child",w.desktop[1]);
+  setText(".desktop-icon:nth-child(3) > span:last-child",w.desktop[2]);
+  setText(".desktop-icon:nth-child(4) > span:last-child",w.desktop[3]);
+  setText(".explorer-window", ""); // aria label is set separately below
+  const win=document.getElementById("explorerWindow");if(win)win.setAttribute("aria-label",w.window);
+  setText(".explorer-title > span:last-child",w.window);
+  document.querySelectorAll(".explorer-menubar > span:not(.explorer-menubar-right)").forEach((el,i)=>{if(w.menus[i])el.textContent=w.menus[i];});
+  setText(".explorer-menubar-right",w.build);setText(".path-label",w.address);setText(".toolbar-go",w.go);
+  setText(".sidebar-heading",w.folders);
+  const sideHeads=document.querySelectorAll(".explorer-sidebar .sidebar-heading");if(sideHeads[1])sideHeads[1].textContent=w.system;
+  const tree=document.querySelectorAll(".explorer-sidebar .tree-item");
+  if(tree[0])setTail(".explorer-sidebar .tree-item:nth-of-type(1)", ""); // preserve folder glyphs
+  if(tree[0])tree[0].lastChild.nodeValue=" "+(root.lang==="en"?"Workstation":root.lang==="ja"?"ワークステーション":"워크스테이션");
+  if(tree[1])tree[1].lastChild.nodeValue=" "+(root.lang==="en"?"Local Disk (C:)":root.lang==="ja"?"ローカルディスク (C:)":"로컬 디스크 (C:)");
+  if(tree[6])tree[6].lastChild.nodeValue=" "+w.recent;
+  if(tree[7])tree[7].lastChild.nodeValue=" "+w.starred;
+  document.querySelectorAll(".file-area-heading span").forEach((el,i)=>{if(w.columns[i])el.textContent=w.columns[i];});
+  setText(".explorer-preview .preview-heading",w.details);
+  const dts=document.querySelectorAll(".explorer-preview dt");[w.location,w.itemType,w.access,w.statusLabel].forEach((v,i)=>{if(dts[i])dts[i].textContent=v;});
+  const status=document.querySelector(".explorer-statusbar span:first-child");if(status)setTail(".explorer-statusbar span:first-child",w.ready);
+  const statusParts=document.querySelectorAll(".explorer-statusbar span");if(statusParts[1])statusParts[1].textContent=w.read;
+  const notice=document.querySelector(".notice-heading");if(notice)setTail(".notice-heading",w.security);
+  if(skip)skip.textContent=w.skip;
+  setText(".loading-title",w.loading);setText(".loading-subtitle",w.verifyLine);
+  if(!busy&&!done)preview(selected?localize(selected):null);
+  if(!busy&&!done)render();
+ }
  function renderPath(){
   pathBar.textContent="";
   const rootButton=document.createElement("button");rootButton.type="button";rootButton.textContent="▣ C:\\";rootButton.addEventListener("click",()=>{folders=[];selected=null;render();});pathBar.appendChild(rootButton);
@@ -42,24 +95,28 @@
  }
  function preview(item){
   const icon=document.getElementById("previewIcon"),name=document.getElementById("previewName"),type=document.getElementById("previewType"),loc=document.getElementById("previewLocation"),kind=document.getElementById("previewKind"),access=document.getElementById("previewAccess"),status=document.getElementById("previewStatus");
-  if(!item){icon.textContent="DIR";name.textContent=t().none;type.textContent=t().status;loc.textContent=location();kind.textContent="—";access.textContent="LOCAL";status.textContent="AWAITING SELECTION";open.disabled=true;open.textContent=t().choose;return;}
-  icon.textContent=item.icon;name.textContent=item.name;type.textContent=item.note;loc.textContent=location();kind.textContent=item.kind==="folder"?t().folder:t().file;access.textContent=item.kind==="folder"?"LOCAL":"OPEN COPY";status.textContent=item.kind==="folder"?"DIRECTORY FOUND":t().verified.toUpperCase();open.disabled=false;open.textContent=item.kind==="folder"?t().openFolder:t().openFile;
+  if(!item){icon.textContent="DIR";name.textContent=t().none;type.textContent=t().status;loc.textContent=location();kind.textContent="—";access.textContent=t().local;status.textContent=t().awaiting;open.disabled=true;open.textContent=t().choose;return;}
+  icon.textContent=item.icon;name.textContent=item.name;type.textContent=item.note;loc.textContent=location();kind.textContent=item.kind==="folder"?t().folder:t().file;access.textContent=item.kind==="folder"?t().local:t().openCopy;status.textContent=item.kind==="folder"?t().directory:t().fileReady;open.disabled=false;open.textContent=item.kind==="folder"?t().openFolder:t().openFile;
  }
- function select(item,row){selected=item;list.querySelectorAll(".archive-file").forEach(node=>{const active=node===row;node.classList.toggle("selected",active);node.setAttribute("aria-pressed",String(active));});preview(item);if(footer)footer.textContent=(fs[key()]||[]).length+" OBJECTS · 1 SELECTED · "+location();}
+ function select(item,row){
+  selected=item;list.querySelectorAll(".archive-file").forEach(node=>{const active=node===row;node.classList.toggle("selected",active);node.setAttribute("aria-pressed",String(active));});
+  preview(localize(item));if(footer)footer.textContent=(fs[key()]||[]).length+" "+t().objects+" · 1 "+t().selected+" · "+location();
+ }
  function navigate(name){folders.push(name);selected=null;render();}
  function render(){
   renderPath();renderTree();list.textContent="";
   const entries=fs[key()]||[];
-  entries.forEach(item=>{
+  entries.forEach(raw=>{
+   const item=localize(raw);
    const row=document.createElement("button");row.type="button";row.className="archive-file";row.setAttribute("aria-pressed","false");row.dataset.kind=item.kind;
    const name=document.createElement("span");name.className="file-name";
    const icon=document.createElement("span");icon.className="file-document-icon";icon.textContent=item.icon;
    const title=document.createElement("span");const bold=document.createElement("b");bold.textContent=item.name;const small=document.createElement("small");small.textContent=item.note;title.append(bold,small);name.append(icon,title);
-   const type=document.createElement("span");type.textContent=item.type;const size=document.createElement("span");size.textContent=item.size;const date=document.createElement("span");date.textContent=item.date;
-   row.append(name,type,size,date);row.addEventListener("click",()=>select(item,row));row.addEventListener("dblclick",()=>{select(item,row);openSelected();});row.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();select(item,row);openSelected();}});
+   const type=document.createElement("span");type.textContent=item.type;const size=document.createElement("span");size.textContent=item.size||"—";const date=document.createElement("span");date.textContent=item.date;
+   row.append(name,type,size,date);row.addEventListener("click",()=>select(raw,row));row.addEventListener("dblclick",()=>{select(raw,row);openSelected();});row.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();select(raw,row);openSelected();}});
    list.appendChild(row);
   });
-  if(footer)footer.textContent=entries.length+" OBJECTS · "+(selected?"1 SELECTED":"NO SELECTION")+" · "+location();
+  if(footer)footer.textContent=entries.length+" "+t().objects+" · "+t().noSelected+" · "+location();
   preview(null);
  }
  function openSelected(){if(!selected||busy||done)return;if(selected.kind==="folder"){navigate(selected.name);return;}launch();}
@@ -69,6 +126,7 @@
  open.addEventListener("click",openSelected);
  if(skip)skip.addEventListener("click",()=>{if(done)return;busy=true;boot.classList.add("skip-opening");window.setTimeout(finish,260);});
  document.addEventListener("keydown",e=>{if(done)return;if(e.key==="Escape"){e.preventDefault();if(skip)skip.click();}else if(e.key==="Enter"&&e.target===document.body){e.preventDefault();openSelected();}});
- const observer=new MutationObserver(()=>{if(!busy&&!done)preview(selected);});observer.observe(root,{attributes:true,attributeFilter:["lang"]});
- render();
+ const observer=new MutationObserver(()=>{applyLocale();});
+ observer.observe(root,{attributes:true,attributeFilter:["lang"]});
+ applyLocale();render();
 })();
