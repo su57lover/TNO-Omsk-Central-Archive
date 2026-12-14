@@ -1381,7 +1381,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script>
 (function(){
- const button=document.getElementById('soundToggle');
+ const button=null;
  const urls={
   key:'https://blog.kakaocdn.net/dna/bdGwtm/btqHEehG7m6/AAAAAAAAAAAAAAAAAAAAAJjMFehE18a57LKNTRgBr2x-gVHb2y2-DYoafNu1i02O/typewriter-1.mp3?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=MwZiC3wPkp7YQMVL44UD6AaNThQ%3D&attach=1&knm=tfile.mp3',
   forward:'https://blog.kakaocdn.net/dna/cTXxDF/btqHAWaXEHz/AAAAAAAAAAAAAAAAAAAAALuhDzTqmGwWNkOax5ZlWXVQwa3hku3CYhj2F2p8TQue/typewriter-forward-1.mp3?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=IEqS48TTRR7%2FBn%2BXwp8qV5BMOBc%3D&attach=1&knm=tfile.mp3',
@@ -1454,7 +1454,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
    oscillator.start(now);oscillator.stop(now+.2);
   }catch(error){}
  };
- window.setTypeSoundsEnabled=value=>{enabled=!!value;if(enabled&&dingContext&&dingContext.state==="suspended")dingContext.resume().catch(()=>{});update();if(!enabled)stopAll();window.dispatchEvent(new Event("omsks-audio-state"));};
+ window.setTypeSoundsEnabled=value=>{enabled=!!value;if(enabled){try{const AudioContextClass=window.AudioContext||window.webkitAudioContext;if(!dingContext&&AudioContextClass)dingContext=new AudioContextClass();if(dingContext&&dingContext.state==="suspended")dingContext.resume().catch(()=>{});}catch(error){}}update();if(!enabled)stopAll();window.dispatchEvent(new Event("omsks-audio-state"));};
  window.getTypeSoundsEnabled=()=>enabled;
  function update(){if(!button)return;button.setAttribute('aria-pressed',String(enabled));button.textContent=enabled?'♪ 타자기 소리: ON':'♪ 타자기 소리: OFF';}
  if(button){update();button.addEventListener('click',()=>{enabled=!enabled;update();if(!enabled)stopAll();});}
@@ -1466,7 +1466,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 <script id="omsks-bgm-controller">
 (function(){
  "use strict";
- const introButton=document.getElementById("bgmToggle");
+ const introButton=null;
  const playButton=document.getElementById("bgmPlay");
  const frame=document.getElementById("soundcloudPlayer");
  const status=document.getElementById("bgmStatus");
