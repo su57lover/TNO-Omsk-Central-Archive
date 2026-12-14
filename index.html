@@ -754,11 +754,10 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 @media(max-width:620px){.archive-category{width:100%}.document-controls{grid-template-columns:1fr 1fr}.document-controls button{min-height:42px}#documentPosition{grid-column:1/-1;grid-row:2;text-align:center}.document-controls #documentPrint{grid-column:1/-1}}
 @media print{
  body{background:#fff!important;color:#111!important}
- body>*:not(#archive){display:none!important}
- #archive{display:block!important;position:static!important}
- #archive>*:not(#documentModal){display:none!important}
- #documentModal{display:block!important;position:static!important;inset:auto!important;padding:0!important;background:#fff!important;backdrop-filter:none!important}
- #documentModal .document-sheet{width:100%!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important}
+ body *{visibility:hidden!important}
+ #documentModal,#documentModal *{visibility:visible!important}
+ #documentModal{display:block!important;position:absolute!important;inset:0!important;padding:0!important;background:#fff!important;backdrop-filter:none!important;overflow:visible!important}
+ #documentModal .document-sheet{position:static!important;width:100%!important;max-height:none!important;overflow:visible!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;color:#111!important}
  #documentModal .document-top button,#documentModal .document-controls{display:none!important}
  #documentModal .document-extra,#documentModal .document-date{color:#333!important;background:#fff!important}
  #documentModal .document-sheet h2,#documentModal .document-body,#documentModal .document-body h3,#documentModal .document-body p,#documentModal .document-signature{color:#111!important}
@@ -1349,7 +1348,7 @@ window.archiveDocuments=archiveDocuments;
   title.textContent=d[1];
   date.textContent=d[2];
   $("documentClass").textContent="CENTRAL ARCHIVE / "+label("public");
-  extra.textContent=label("type")+": "+m.kind[lang]+"  ·  "+label("issuer")+": "+m.issuer[lang]+"  ·  "+d[3].length+" "+label("sections");
+  extra.textContent=label("type")+": "+m.kind[lang]+"  ·  "+d[3].length+" "+label("sections");
   const heads=lang==="en"?["Record Summary","Main Findings","Status and Measures"]:lang==="ja"?["記録概要","主な内容","現状と措置"]:["기록 개요","주요 내용","현황 및 조치"];
   body.innerHTML=d[3].map((p,i)=>"<h3>"+heads[i]+"</h3><p></p>").join("");
   body.querySelectorAll("p").forEach((p,i)=>{p.textContent=d[3][i];});
@@ -1432,14 +1431,16 @@ window.archiveDocuments=archiveDocuments;
   empty.textContent=word.none;
   search.placeholder=l==="en"?"Search title, file number, office or full text…":l==="ja"?"タイトル・文書番号・発行部門・本文を検索…":"제목·문서 번호·발행 부서·원문 검색…";
   search.setAttribute("aria-label",l==="en"?"Search the full archive":l==="ja"?"記録保管所全体を検索":"기록보관소 전체 검색");
+  category.setAttribute("aria-label",l==="en"?"Filter by document category":l==="ja"?"文書分類で絞り込む":"문서 분류 필터");
  }
  function sourceFor(item){
   const id=item.dataset.doc;
   const store=window.archiveDocuments||{};
   const langKey=lang();
+  const versions=["ko","en","ja"].map(code=>store[code]&&store[code][id]).filter(Boolean);
   const localized=(store[langKey]&&store[langKey][id])||(store.ko&&store.ko[id]);
-  if(!localized)return {text:item.textContent,paragraphs:[]};
-  return {text:[localized[0],localized[1],localized[2],...localized[3]].join(" "),paragraphs:localized[3]};
+  if(!localized)return {text:item.textContent,paragraphs:[],versions:[]};
+  return {text:[localized[0],localized[1],localized[2],...localized[3]].join(" "),paragraphs:localized[3],versions};
  }
  function update(){
   const q=normalize(search.value),selected=category.value;
@@ -1447,7 +1448,10 @@ window.archiveDocuments=archiveDocuments;
   items.forEach(item=>{
    const id=item.dataset.doc,source=sourceFor(item);
    const categoryMatch=selected==="all"||typeById[id]===selected;
-   const textMatch=!q||normalize(source.text+" "+item.textContent).includes(q);
+   const terms=q.split(" ").filter(Boolean);
+   const multilingual=source.versions.map(version=>[version[0],version[1],version[2],...version[3]].join(" ")).join(" ");
+   const searchable=normalize(source.text+" "+item.textContent+" "+multilingual);
+   const textMatch=!terms.length||terms.every(term=>searchable.includes(term));
    const match=categoryMatch&&textMatch;
    item.hidden=!match;
    if(match)shown++;
@@ -1455,12 +1459,19 @@ window.archiveDocuments=archiveDocuments;
    if(!preview){preview=document.createElement("span");preview.className="archive-search-preview";const content=item.querySelector("span");if(content)content.appendChild(preview);}
    preview.textContent="";
    if(q&&match){
-    const found=source.paragraphs.find(p=>normalize(p).includes(q))||source.text;
+    const paraTokens=terms;
+    let found=source.paragraphs.find(p=>paraTokens.every(term=>normalize(p).includes(term)));
+    let langPrefix="";
+    if(!found){
+     const fallback=source.versions.map((version,i)=>({version,code:["ko","en","ja"].filter(code=>code)[i]})).find(entry=>entry.version.slice(3).some(p=>paraTokens.every(term=>normalize(p).includes(term))));
+     if(fallback){found=fallback.version.slice(3).find(p=>paraTokens.every(term=>normalize(p).includes(term)));langPrefix=fallback.code.toUpperCase()+" · ";}
+    }
+    found=found||source.text;
     const compact=found.replace(/\s+/g," ").trim();
-    const index=normalize(compact).indexOf(q);
+    const index=compact.toLocaleLowerCase().indexOf(terms[0]);
     let snippet=compact;
-    if(index>=0){const start=Math.max(0,index-46),end=Math.min(compact.length,index+q.length+90);snippet=(start?"…":"")+compact.slice(start,end)+(end<compact.length?"…":"");}
-    preview.textContent=snippet;
+    if(index>=0){const start=Math.max(0,index-46),end=Math.min(compact.length,index+terms[0].length+90);snippet=(start?"…":"")+compact.slice(start,end)+(end<compact.length?"…":"");}
+    preview.textContent=langPrefix+snippet;
    }
   });
   const l=lang();count.textContent=labels[l].count(shown,items.length);empty.hidden=shown!==0;
