@@ -10,6 +10,7 @@
  };
  const t=()=>copy[root.lang]||copy.ko;
  const fs={
+  "":[{name:"WEST_SIBERIA",kind:"folder",type:"File folder",size:"—",date:"11/30/1964",note:"WEST SIBERIAN ADMINISTRATIVE RECORDS",icon:"▧"}],
   "WEST_SIBERIA":[
    {name:"OMSK",kind:"folder",type:"File folder",size:"—",date:"11/30/1964",note:"CENTRAL ADMINISTRATIVE DISTRICT",icon:"▧"},
    {name:"REGIONAL_TRANSPORT",kind:"folder",type:"File folder",size:"—",date:"11/28/1964",note:"RAIL AND SUPPLY CORRIDORS",icon:"▧"},
@@ -28,12 +29,12 @@
    {name:"03_GOVERNMENT_BULLETINS",kind:"folder",type:"File folder",size:"—",date:"11/24/1964",note:"PUBLICATIONS AND NOTICES",icon:"▧"}
   ]
  };
- let folders=["WEST_SIBERIA"],selected=null,busy=false,done=false,started=0,raf=0;
+ let folders=[],selected=null,busy=false,done=false,started=0,raf=0;
  const key=()=>folders.join("/");
  const location=()=> "C:\\"+folders.join("\\");
  function renderPath(){
   pathBar.textContent="";
-  const rootButton=document.createElement("button");rootButton.type="button";rootButton.textContent="▣ C:\\";rootButton.addEventListener("click",()=>{folders=["WEST_SIBERIA"];render();});pathBar.appendChild(rootButton);
+  const rootButton=document.createElement("button");rootButton.type="button";rootButton.textContent="▣ C:\\";rootButton.addEventListener("click",()=>{folders=[];selected=null;render();});pathBar.appendChild(rootButton);
   folders.forEach((part,index)=>{const sep=document.createElement("span");sep.textContent="›";pathBar.appendChild(sep);const button=document.createElement("button");button.type="button";button.textContent=part;button.addEventListener("click",()=>{folders=folders.slice(0,index+1);selected=null;render();});pathBar.appendChild(button);});
  }
  function renderTree(){
@@ -44,7 +45,7 @@
   if(!item){icon.textContent="DIR";name.textContent=t().none;type.textContent=t().status;loc.textContent=location();kind.textContent="—";access.textContent="LOCAL";status.textContent="AWAITING SELECTION";open.disabled=true;open.textContent=t().choose;return;}
   icon.textContent=item.icon;name.textContent=item.name;type.textContent=item.note;loc.textContent=location();kind.textContent=item.kind==="folder"?t().folder:t().file;access.textContent=item.kind==="folder"?"LOCAL":"OPEN COPY";status.textContent=item.kind==="folder"?"DIRECTORY FOUND":t().verified.toUpperCase();open.disabled=false;open.textContent=item.kind==="folder"?t().openFolder:t().openFile;
  }
- function select(item,row){selected=item;list.querySelectorAll(".archive-file").forEach(node=>{const active=node===row;node.classList.toggle("selected",active);node.setAttribute("aria-pressed",String(active));});preview(item);}
+ function select(item,row){selected=item;list.querySelectorAll(".archive-file").forEach(node=>{const active=node===row;node.classList.toggle("selected",active);node.setAttribute("aria-pressed",String(active));});preview(item);if(footer)footer.textContent=(fs[key()]||[]).length+" OBJECTS · 1 SELECTED · "+location();}
  function navigate(name){folders.push(name);selected=null;render();}
  function render(){
   renderPath();renderTree();list.textContent="";
