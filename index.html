@@ -763,6 +763,20 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
  #documentModal .document-sheet h2,#documentModal .document-body,#documentModal .document-body h3,#documentModal .document-body p,#documentModal .document-signature{color:#111!important}
 }
 </style>
+
+<style id="omsks-typing-settings-style">
+.head{position:relative}
+.typing-settings-toggle{flex:0 0 34px;width:34px;height:34px;padding:0;border:1px solid #61454a;background:#151719;color:#d6b878;font:17px var(--pixel-font);cursor:pointer}
+.typing-settings-toggle[aria-expanded="true"]{background:#4a2026;border-color:#be6268;color:#fff0d0}
+.typing-settings[hidden]{display:none!important}
+.typing-settings{position:absolute;z-index:120;right:18px;top:calc(100% + 9px);width:min(320px,calc(100vw - 28px));padding:14px;background:rgba(10,14,15,.98);border:1px solid #806052;box-shadow:0 16px 38px rgba(0,0,0,.55);color:#e4d4b7}
+.typing-settings-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #49393a;color:#c7a976;font:10px var(--pixel-font);letter-spacing:.1em}
+.typing-settings-close{width:28px;height:28px;border:1px solid #61454a;background:#171719;color:#e5d7bf;font-size:18px;cursor:pointer}
+.typing-settings label{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:9px;margin:9px 0;color:#9fa8a1;font:10px var(--pixel-font)}
+.typing-settings select{min-width:0;padding:8px;border:1px solid #594047;background:#15191a;color:#e9ddc6;font:10px var(--pixel-font)}
+#typingFinish{width:100%;margin-top:10px;padding:10px;border:1px solid #8d5c54;background:#29171a;color:#e8d8b9;font:10px var(--pixel-font);cursor:pointer}
+@media(max-width:620px){.typing-settings{right:8px}.typing-settings-toggle{width:31px;height:31px;flex-basis:31px}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot">
@@ -1227,75 +1241,129 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 
 
 
-<script>
-/* One clear-first typewriter controller for language and page changes. */
+<script id="archive-typing-controller">
+/* Unified archive typing controller: speed, sound modes, skip and read-once behavior. */
 (function(){
- let generation=0;
- const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function animateVisibleText(rootOverride){
+ "use strict";
+ let generation=0,currentRun=null;
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const storageKey="omsks_typing_preferences";
+ const defaults={speed:"normal",sound:"all"};
+ let prefs={...defaults};
+ try{const saved=JSON.parse(localStorage.getItem(storageKey)||"{}");if(["slow","normal","fast","instant"].includes(saved.speed))prefs.speed=saved.speed;if(["all","keys","lines","off"].includes(saved.sound))prefs.sound=saved.sound;}catch(e){}
+ const head=document.querySelector(".head"),lang=head&&head.querySelector(".lang");
+ const toggle=document.createElement("button");toggle.type="button";toggle.className="typing-settings-toggle";toggle.id="typingSettingsToggle";toggle.textContent="⌨";toggle.setAttribute("aria-label","타자기 설정");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-controls","typingSettings");
+ const panel=document.createElement("div");panel.className="typing-settings";panel.id="typingSettings";panel.hidden=true;
+ panel.innerHTML='<div class="typing-settings-head"><strong>ARCHIVE TYPEWRITER</strong><button type="button" class="typing-settings-close" aria-label="닫기">×</button></div><label><span>출력 속도</span><select id="typingSpeed"><option value="slow">느림</option><option value="normal">보통</option><option value="fast">빠름</option><option value="instant">즉시 표시</option></select></label><label><span>타자 효과음</span><select id="typingSoundMode"><option value="all">전체</option><option value="keys">키 입력</option><option value="lines">문단 전환</option><option value="off">무음</option></select></label><button type="button" id="typingFinish">현재 구역 전체 표시</button>';
+ if(head){head.insertBefore(toggle,lang||null);head.appendChild(panel);}
+ const speedSelect=panel.querySelector("#typingSpeed"),soundSelect=panel.querySelector("#typingSoundMode");
+ const finishButton=panel.querySelector("#typingFinish"),closeButton=panel.querySelector(".typing-settings-close");
+ speedSelect.value=prefs.speed;soundSelect.value=prefs.sound;
+ function save(){try{localStorage.setItem(storageKey,JSON.stringify(prefs));}catch(e){}}
+ function setPanel(open){panel.hidden=!open;toggle.setAttribute("aria-expanded",String(open));}
+ toggle.addEventListener("click",()=>setPanel(panel.hidden));
+ closeButton.addEventListener("click",()=>setPanel(false));
+ document.addEventListener("click",event=>{if(!panel.hidden&&!panel.contains(event.target)&&event.target!==toggle)setPanel(false);});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!panel.hidden){setPanel(false);toggle.focus();}});
+ function play(kind){
+  if(prefs.sound==="off")return;
+  if(prefs.sound==="keys"&&kind!=="key")return;
+  if(prefs.sound==="lines"&&kind!=="line"&&kind!=="paragraph")return;
+  if(kind==="key"&&window.playTypeTick)window.playTypeTick();
+  else if(kind==="space"&&window.playTypeSpace)window.playTypeSpace();
+  else if(kind==="line"&&window.playTypeLineBreak)window.playTypeLineBreak();
+  else if(kind==="paragraph"&&window.playTypeParagraphBreak)window.playTypeParagraphBreak();
+ }
+ function finishRun(run){
+  if(!run)return;
+  run.entries.forEach(item=>{if(item.node&&item.node.isConnected)item.node.nodeValue=item.value;});
+  run.done=true;
+  if(currentRun===run)currentRun=null;
+  document.querySelectorAll(".typewriter-caret").forEach(el=>el.remove());
   if(window.stopTypeSounds)window.stopTypeSounds();
-  const token=++generation;
-  const boot=document.getElementById('boot');
-  const introVisible=boot&&!boot.classList.contains('done');
-  const root=rootOverride||(introVisible?document.getElementById('bootcopy'):document.querySelector('.section.active'));
+  if(run.root&&run.root.isConnected)run.root.dataset.typedLang=run.language;
+ }
+ function cancelRun(){
+  if(!currentRun)return;
+  const run=currentRun;generation++;finishRun(run);
+ }
+ function nodeDelay(item){
+  if(prefs.speed==="instant"||reduced)return 0;
+  const base={slow:27,normal:15,fast:7}[prefs.speed]||15;
+  const p=item.parent;
+  if(p.closest("h1,h2,h3,.page-title"))return Math.max(3,base*.48);
+  if(p.closest(".kicker,.role,.tag,.record-meta,.hero-meta,.stat,.data-table,time,.document-number"))return 0;
+  if(p.closest(".notice,.red,.alert"))return Math.max(3,base*.65);
+  return base;
+ }
+ function animateVisibleText(rootOverride){
+  const boot=document.getElementById("boot");
+  const introVisible=boot&&!boot.classList.contains("done");
+  const root=rootOverride||(introVisible?document.getElementById("bootcopy"):document.querySelector(".section.active"));
   if(!root)return;
-  const entries=[];
+  const language=document.documentElement.lang||"ko";
+  if(root.dataset.typedLang===language)return;
+  cancelRun();
+  if(window.stopTypeSounds)window.stopTypeSounds();
+  const token=++generation,entries=[];
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){
    const node=walker.currentNode,parent=node.parentElement;
    if(!parent||!node.nodeValue.length||!node.nodeValue.trim())continue;
-   if(parent.closest('button,input,textarea,select,script,style,noscript,[hidden],[aria-hidden="true"]'))continue;
-   entries.push({node,value:node.nodeValue});
+   if(parent.closest("button,input,textarea,select,script,style,noscript,[hidden],[aria-hidden='true'],.typing-settings"))continue;
+   entries.push({node,value:node.nodeValue,parent});
   }
-  // Clear every text node first, before the first character is retyped.
-  entries.forEach(item=>{item.node.nodeValue='';});
-  if(reduced){entries.forEach(item=>{item.node.nodeValue=item.value;});return;}
+  if(!entries.length){root.dataset.typedLang=language;return;}
+  if(reduced||prefs.speed==="instant"){entries.forEach(item=>item.node.nodeValue=item.value);root.dataset.typedLang=language;return;}
+  entries.forEach(item=>item.node.nodeValue="");
+  const run={token,root,language,entries,done:false};currentRun=run;
   let index=0,offset=0;
   function typeNext(){
-   if(token!==generation)return;
+   if(token!==generation||run.done)return;
    if(index>=entries.length){
     if(window.stopTypeSounds)window.stopTypeSounds();
+    root.dataset.typedLang=language;
     const last=entries[entries.length-1];
-    if(last&&last.node.parentNode){
-     const caret=document.createElement('span');caret.className='typewriter-caret';caret.setAttribute('aria-hidden','true');
-     last.node.parentNode.insertBefore(caret,last.node.nextSibling);
-     setTimeout(()=>caret.classList.add('fade-out'),900);
-     setTimeout(()=>caret.remove(),1800);
+    if(last&&last.node.isConnected){
+     const caret=document.createElement("span");caret.className="typewriter-caret";caret.setAttribute("aria-hidden","true");last.node.parentNode.insertBefore(caret,last.node.nextSibling);
+     setTimeout(()=>caret.classList.add("fade-out"),850);setTimeout(()=>caret.remove(),1700);
     }
-    return;
+    run.done=true;currentRun=null;return;
    }
-   const item=entries[index];
+   const item=entries[index],delay=nodeDelay(item);
    if(offset<item.value.length){
-    const ch=item.value.charAt(offset++);
+    const chars=Array.from(item.value),ch=chars[offset++];
     item.node.nodeValue+=ch;
-    if(/[.!?。！？…]/.test(ch)){if(window.playTypeTick)window.playTypeTick();if(window.playSentenceDing)window.playSentenceDing();}
-    else if(ch==='\n'){if(offset<item.value.length&&item.value.charAt(offset)==='\n'){if(window.playTypeParagraphBreak)window.playTypeParagraphBreak();}else if(window.playTypeLineBreak)window.playTypeLineBreak();}
-    else if(ch===' '||ch==='\t'){if(window.playTypeSpace)window.playTypeSpace();}
-    else if(ch.trim()&&window.playTypeTick)window.playTypeTick();
-    setTimeout(typeNext,ch===' '?8:17);
-   }else{
-    index++;offset=0;
-    setTimeout(typeNext,32);
-   }
+    if(/[.!?。！？…]/.test(ch))play("key");
+    else if(ch==="\n"){if(chars[offset]==="\n")play("paragraph");else play("line");}
+    else if(ch===" "||ch==="\t")play("space");
+    else if(ch.trim())play("key");
+    setTimeout(typeNext,ch===" "?Math.max(3,delay*.45):delay);
+   }else{index++;offset=0;setTimeout(typeNext,delay?Math.min(24,delay*1.6):0);}
   }
-  setTimeout(typeNext,120);
+  setTimeout(typeNext,90);
  }
  window.restartArchiveTyping=animateVisibleText;
- document.querySelectorAll('.lang button').forEach(button=>{
-  button.addEventListener('click',()=>setTimeout(animateVisibleText,0));
+ window.stopArchiveTyping=cancelRun;
+ speedSelect.addEventListener("change",()=>{
+  prefs.speed=speedSelect.value;save();
+  if(prefs.speed==="instant"&&currentRun)finishRun(currentRun);
  });
- document.querySelectorAll('nav [data-page]').forEach(button=>{
-  button.addEventListener('click',()=>setTimeout(animateVisibleText,120));
+ soundSelect.addEventListener("change",()=>{prefs.sound=soundSelect.value;save();if(prefs.sound==="off"&&window.stopTypeSounds)window.stopTypeSounds();});
+ finishButton.addEventListener("click",()=>{
+  if(currentRun)finishRun(currentRun);
+  const boot=document.getElementById("boot"),root=boot&&!boot.classList.contains("done")?document.getElementById("bootcopy"):document.querySelector(".section.active");
+  if(root){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const n=walker.currentNode;if(n.parentElement&&!n.parentElement.closest("button,input,textarea,select,script,style,noscript,[hidden],[aria-hidden='true']"))n.nodeValue=n.nodeValue;}}
+  setPanel(false);
  });
- ['bootbtn','bootskip'].forEach(id=>{
+ document.querySelectorAll(".lang button").forEach(button=>button.addEventListener("click",()=>setTimeout(()=>animateVisibleText(),0)));
+ document.querySelectorAll("nav [data-page]").forEach(button=>button.addEventListener("click",()=>setTimeout(()=>animateVisibleText(),180)));
+ document.querySelectorAll(".quick-links [data-page]").forEach(button=>button.addEventListener("click",()=>setTimeout(()=>animateVisibleText(),180)));
+ ["bootbtn","bootskip"].forEach(id=>{
   const button=document.getElementById(id);
-  if(button)button.addEventListener('click',()=>{
-   generation++;
-   if(window.stopTypeSounds)window.stopTypeSounds();
-   setTimeout(()=>animateVisibleText(document.querySelector('.section.active')),420);
-  });
+  if(button)button.addEventListener("click",()=>{generation++;if(window.stopTypeSounds)window.stopTypeSounds();setTimeout(()=>animateVisibleText(document.querySelector(".section.active")),420);});
  });
- window.addEventListener('load',()=>setTimeout(animateVisibleText,220));
+ window.addEventListener("load",()=>setTimeout(()=>animateVisibleText(),220));
 })();
 </script>
 
