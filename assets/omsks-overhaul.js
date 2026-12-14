@@ -275,3 +275,48 @@
  observer.observe(root,{attributes:true,attributeFilter:["lang"]});
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
 })();
+
+/* Translate the remaining visible dashboard labels while preserving archival codes. */
+(function(){
+ "use strict";
+ const root=document.documentElement;
+ const copy={
+  ko:{
+   meta:["옴스크 / 서시베리아","기록 열람: 허가","대시련까지: D−30"],
+   access:"기록망 / 빠른 접근 지점",quick:["국가 현황 대장 ↗","인물 기록 ↗","정부 공보 ↗","문서 색인 ↗"],
+   registry:"중앙 등록부 / 시스템 현황",files:"문서",featured:"선별 공개 기록 / 1960년대",
+   map:"서시베리아 작전 구역 · 참고 지도",mapStatus:"기록 지도",mapIndex:"기록 선택 / 지역 행정",
+   node:"기록망 노드: OMSK-01",status:"상태:"
+  },
+  en:{
+   meta:["OMSK / WEST SIBERIA","ARCHIVE ACCESS: OPEN","TRIAL STATUS: D−30"],
+   access:"ARCHIVE NETWORK / ACCESS POINTS",quick:["STATE REGISTER ↗","PERSONNEL FILES ↗","PUBLIC BULLETINS ↗","DOCUMENT INDEX ↗"],
+   registry:"CENTRAL REGISTRY / SYSTEM STATUS",files:"FILES",featured:"SELECTED PUBLIC RECORDS / 1960s",
+   map:"WEST SIBERIAN THEATER · REFERENCE MAP",mapStatus:"ARCHIVE IMAGE",mapIndex:"SELECT A RECORD / ADM-W-S",
+   node:"NETWORK NODE: OMSK-01",status:"STATUS:"
+  },
+  ja:{
+   meta:["オムスク / 西シベリア","記録閲覧: 許可","大試練まで: D−30"],
+   access:"記録網 / クイックアクセス",quick:["国家現況台帳 ↗","人物記録 ↗","政府公報 ↗","文書索引 ↗"],
+   registry:"中央登録簿 / システム状況",files:"文書",featured:"選定公開記録 / 1960年代",
+   map:"西シベリア作戦地域 · 参考地図",mapStatus:"記録地図",mapIndex:"記録を選択 / 地域行政",
+   node:"記録網ノード: OMSK-01",status:"状態:"
+  }
+ };
+ function apply(){
+  const w=copy[root.lang]||copy.ko;
+  document.querySelectorAll(".hero-meta span").forEach((el,i)=>{if(w.meta[i])el.textContent=w.meta[i];});
+  const access=document.querySelector(".command-heading .kicker");if(access)access.textContent=w.access;
+  document.querySelectorAll(".quick-links button small").forEach((el,i)=>{if(w.quick[i])el.textContent=w.quick[i];});
+  const registry=document.querySelector(".network-panel>.kicker");if(registry)registry.textContent=w.registry;
+  document.querySelectorAll(".registry-row b small").forEach(el=>{if(el.textContent.trim()==="FILES"||el.textContent.trim()==="ファイル")el.textContent=w.files;});
+  const featured=document.querySelector(".home-featured-heading small");if(featured)featured.textContent=w.featured;
+  const mapRole=document.querySelector(".map-heading .role");if(mapRole)mapRole.textContent=w.map;
+  const mapStatus=document.querySelector(".map-heading .map-live");if(mapStatus)mapStatus.textContent=w.mapStatus;
+  const mapIndex=document.querySelector(".map-record-index-title small");if(mapIndex)mapIndex.textContent=w.mapIndex;
+  const foot=document.querySelector(".registry-foot");if(foot){const first=foot.querySelector("span:first-child");if(first)first.textContent=w.node;const second=foot.querySelector("span:last-child");if(second){const strong=second.querySelector("b");second.textContent=w.status+" ";if(strong)second.appendChild(strong);}}
+ }
+ const observer=new MutationObserver(apply);
+ observer.observe(root,{attributes:true,attributeFilter:["lang"]});
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply,{once:true});else apply();
+})();
