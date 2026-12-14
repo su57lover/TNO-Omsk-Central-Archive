@@ -1351,6 +1351,8 @@ const koreanDateline=document.getElementById("dateline").textContent;
 const koreanAlert=document.getElementById("alert").textContent;
 function setLang(code){
  lang=code;document.documentElement.lang=code;
+ document.title=code==="en"?"West Siberian Provisional Authority — Central Archive":code==="ja"?"西シベリア暫定政府 — 中央記録保管所":"서시베리아 임시정부 — 중앙 기록보관소";
+ const description=document.querySelector('meta[name="description"]');if(description)description.content=code==="en"?"A fictional archive of the West Siberian Provisional Authority and the Siberian Black League.":code==="ja"?"西シベリア暫定政府とシベリア黒色同盟の架空記録保管所。":"시베리아 흑색 연맹 및 서시베리아 임시정부의 가상 기록보관소. TNO 팬메이드 세계관 사이트.";
  document.querySelectorAll("[data-i18n]").forEach(el=>{
   const key=el.dataset.i18n;
   if(code==="ko"){if(koreanOriginals.has(el))el.innerHTML=koreanOriginals.get(el);}
@@ -1377,25 +1379,6 @@ function showPage(page){
 document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(typeof window.showPage==="function")window.showPage(b.dataset.page);else showPage(b.dataset.page);}));
 </script>
 
-<script>
-(function(){
- const overlay=document.getElementById("boot"),openButton=document.getElementById("bootbtn"),skip=document.getElementById("bootskip"),file=document.getElementById("archiveFile");
- if(!overlay)return;
- let entered=false,opening=false;
- function finish(){if(entered)return;entered=true;overlay.classList.remove("opening");overlay.classList.add("done");document.body.classList.add("archive-entered");window.scrollTo({top:0,behavior:"instant"});}
- function openFile(){if(entered||opening)return;opening=true;overlay.classList.add("opening");if(openButton){openButton.disabled=true;openButton.textContent="파일 확인 중…";}if(file){file.classList.add("opening-file");file.setAttribute("aria-pressed","true");}window.setTimeout(finish,1900);}
- function skipIntro(){if(entered)return;overlay.classList.add("skip-opening");window.setTimeout(finish,260);}
- if(openButton)openButton.addEventListener("click",openFile);
- if(file){file.addEventListener("click",()=>{file.classList.add("selected");file.setAttribute("aria-pressed","true");});file.addEventListener("dblclick",openFile);file.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();openFile();}});}
- if(skip)skip.addEventListener("click",skipIntro);
- document.addEventListener("keydown",e=>{if(entered)return;if(e.key==="Escape"){e.preventDefault();skipIntro();}else if(e.key==="Enter"&&e.target===document.body){e.preventDefault();openFile();}});
- /* Keep a long idle failsafe, but never bypass the file-opening scene during normal use. */
- window.setTimeout(()=>{if(!entered&&!opening)skipIntro();},120000);
- const labels={ko:"파일 열기 ↗",en:"OPEN FILE ↗",ja:"ファイルを開く ↗"};
- const observer=new MutationObserver(()=>{if(!opening&&!entered&&openButton)openButton.textContent=labels[document.documentElement.lang]||labels.ko;});
- observer.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-})();
-</script>
 
 
 <script src="https://w.soundcloud.com/player/api.js"></script>
