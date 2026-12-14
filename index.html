@@ -243,7 +243,7 @@ body:before{content:"";position:fixed;inset:0;z-index:59;pointer-events:none;bac
 
 /* TNO-inspired type and Omsk identity */
 
-@import url('https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
 
 :root{--pixel-font:'VT323','IBM Plex Mono','Noto Sans Mono CJK KR','NanumGothicCoding',monospace}
 body,button,nav button,.brand-title,.statusbar,.kicker,.copy,.hero-meta,.ticker,.tag,.role,.data-table,.archive-item small,footer{font-family:var(--pixel-font)!important;letter-spacing:.025em}
@@ -930,6 +930,7 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 @media(max-width:760px){.org-branches{grid-template-columns:repeat(2,minmax(0,1fr))}.org-branches:before{display:none}.org-branches article:before{display:none}}
 @media(max-width:620px){.org-branches,.ledger-table,.civilian-service-grid{grid-template-columns:1fr}.org-root{margin-bottom:16px}.org-root:after{display:none}.ledger-table>div{grid-template-columns:1fr}.ledger-table b{text-align:left}.civilian-service-actions .record-open-button{width:100%}}
 </style>
+  <link rel="stylesheet" href="assets/omsks-overhaul.css">
 </head>
 <body>
 <div class="boot" id="boot">
@@ -941,7 +942,7 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
    <p>본 사이트는 어떠한 극단주의 이념도 지지하지 않습니다.</p>
    <p class="red">점멸하는 화면 및 강한 시각 효과 주의</p>
   </div>
-  <div class="boot-actions"><button class="boot-btn" id="bootbtn" type="button">확인하고 계속</button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">♪ 타자기 소리 ON</button><button class="sound-toggle" id="bgmToggle" type="button" aria-pressed="false">♫ 배경음악: OFF</button></div><button class="boot-skip" id="bootskip" type="button">[ INTRO 건너뛰기 / SKIP INTRO ]</button>
+  <div class="boot-actions"><button class="boot-btn" id="bootbtn" type="button">확인하고 계속</button><button class="master-audio-toggle" type="button" aria-pressed="false">♫ 전체 음향: OFF</button></div><button class="boot-skip" id="bootskip" type="button">[ INTRO 건너뛰기 / SKIP INTRO ]</button>
  </div>
 </div>
 <header>
@@ -1347,7 +1348,7 @@ function showPage(page){
  document.getElementById("nav").classList.remove("open");
  window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("click",()=>{if(typeof window.showPage==="function")window.showPage(b.dataset.page);else showPage(b.dataset.page);}));
 </script>
 
 <script>
@@ -1432,7 +1433,29 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
  window.playTypeSpace=()=>playClip('space');
  window.playTypeLineBreak=()=>playClip('forward');
  window.playTypeParagraphBreak=()=>playClip('line');
- window.playSentenceDing=()=>{};
+ let dingContext=null;
+ window.playSentenceDing=()=>{
+  if(!enabled)return;
+  try{
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass)return;
+   if(!dingContext)dingContext=new AudioContextClass();
+   if(dingContext.state==="suspended")dingContext.resume().catch(()=>{});
+   const now=dingContext.currentTime;
+   const oscillator=dingContext.createOscillator();
+   const gain=dingContext.createGain();
+   oscillator.type="sine";
+   oscillator.frequency.setValueAtTime(880,now);
+   oscillator.frequency.exponentialRampToValueAtTime(1320,now+.085);
+   gain.gain.setValueAtTime(.0001,now);
+   gain.gain.exponentialRampToValueAtTime(.045,now+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+.19);
+   oscillator.connect(gain);gain.connect(dingContext.destination);
+   oscillator.start(now);oscillator.stop(now+.2);
+  }catch(error){}
+ };
+ window.setTypeSoundsEnabled=value=>{enabled=!!value;update();if(!enabled)stopAll();window.dispatchEvent(new Event("omsks-audio-state"));};
+ window.getTypeSoundsEnabled=()=>enabled;
  function update(){if(!button)return;button.setAttribute('aria-pressed',String(enabled));button.textContent=enabled?'♪ 타자기 소리: ON':'♪ 타자기 소리: OFF';}
  if(button){update();button.addEventListener('click',()=>{enabled=!enabled;update();if(!enabled)stopAll();});}
 })();
@@ -1489,7 +1512,10 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
    catch(e){failed=true;enabled=false;}
   }
   paint();
+  window.dispatchEvent(new Event("omsks-audio-state"));
  }
+ window.setArchiveMusicEnabled=setEnabled;
+ window.getArchiveMusicEnabled=()=>enabled;
  function onReady(){
   if(ready)return;
   ready=true;failed=false;
@@ -1640,7 +1666,7 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
    if(offset<item.chars.length){
     const chars=item.chars,ch=chars[offset++];
     item.node.nodeValue+=ch;
-    if(/[.!?。！？…]/.test(ch))play("key");
+    if(/[.!?。！？…]/.test(ch)){play("key");if(/[.!?。！？]/.test(ch)&&prefs.sound==="all"&&window.playSentenceDing)window.playSentenceDing();}
     else if(ch==="\n"){if(chars[offset]==="\n")play("paragraph");else play("line");}
     else if(ch===" "||ch==="\t")play("space");
     else if(ch.trim())play("key");
@@ -1655,7 +1681,9 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
   prefs.speed=speedSelect.value;save();
   if(prefs.speed==="instant"&&currentRun)finishRun(currentRun);
  });
- soundSelect.addEventListener("change",()=>{prefs.sound=soundSelect.value;save();if(prefs.sound==="off"&&window.stopTypeSounds)window.stopTypeSounds();});
+ soundSelect.addEventListener("change",()=>{prefs.sound=soundSelect.value;save();if(window.setTypeSoundsEnabled)window.setTypeSoundsEnabled(prefs.sound!=="off");if(prefs.sound==="off"&&window.stopTypeSounds)window.stopTypeSounds();window.dispatchEvent(new Event("omsks-audio-state"));});
+ window.setArchiveTypingSoundEnabled=value=>{prefs.sound=value?"all":"off";soundSelect.value=prefs.sound;save();if(window.setTypeSoundsEnabled)window.setTypeSoundsEnabled(!!value);};
+ window.getArchiveTypingSoundEnabled=()=>prefs.sound!=="off"&&!!(window.getTypeSoundsEnabled&&window.getTypeSoundsEnabled());
  finishButton.addEventListener("click",()=>{
   if(currentRun)finishRun(currentRun);
   const boot=document.getElementById("boot"),root=boot&&!boot.classList.contains("done")?document.getElementById("bootcopy"):document.querySelector(".section.active");
@@ -2375,5 +2403,6 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
  document.addEventListener("keydown",event=>{if(overlay.hidden)return;if(event.key==="Escape"){event.preventDefault();hide();}else if(event.key==="Tab"){event.preventDefault();close.focus();}});
 })();
 </script>
+  <script src="assets/omsks-overhaul.js" defer></script>
 </body>
 </html>
