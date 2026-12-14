@@ -803,6 +803,31 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
  .document-controls #documentFavorite,.document-controls #documentPrint{grid-column:1/-1}
 }
 </style>
+
+<style id="omsks-newspaper-reader-style">
+#news .news{cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+#news .news:focus-visible{outline:2px solid #8f3439;outline-offset:3px}
+#news .news:hover{transform:translateY(-2px);box-shadow:0 5px 16px rgba(50,35,20,.16)}
+#news .news:after{content:"OPEN ARTICLE ↗";display:block;margin-top:8px;color:#8d3939;font:700 8px "Courier New",monospace;letter-spacing:.12em;opacity:.68}
+.document-sheet[data-kind="newspaper"]{width:min(900px,100%);color:#29241d;background-color:#ddd3bc;background-image:repeating-linear-gradient(0deg,rgba(58,45,29,.025) 0 1px,transparent 1px 4px),linear-gradient(90deg,rgba(76,56,34,.06),transparent 5%,transparent 95%,rgba(76,56,34,.06));border:1px solid #95836a;box-shadow:0 24px 78px rgba(0,0,0,.72),inset 0 0 48px rgba(105,79,42,.07)}
+.document-sheet[data-kind="newspaper"]:before{content:"ОМСК · ЦЕНТРАЛЬНЫЙ ВЕСТНИК / WEST SIBERIAN PROVISIONAL AUTHORITY";display:block;padding-bottom:12px;margin-bottom:14px;border-bottom:4px double rgba(47,38,28,.65);color:#3a3026;text-align:center;font:700 10px "Courier New",monospace;letter-spacing:.13em}
+.document-sheet[data-kind="newspaper"] .document-top{color:#853638;border-bottom:1px solid rgba(61,48,36,.28);padding-bottom:8px}
+.document-sheet[data-kind="newspaper"] #documentNumber{color:#853638;font:700 10px "Courier New",monospace;letter-spacing:.1em}
+.document-sheet[data-kind="newspaper"] h2{margin:10px 0 12px;color:#211e19;text-align:center;font:800 clamp(25px,4vw,39px)/1.2 Georgia,"Noto Serif KR",serif;letter-spacing:.01em;border-bottom:3px double rgba(45,37,28,.5);padding-bottom:13px}
+.document-sheet[data-kind="newspaper"] .document-date{color:#6b5d4b;text-align:center;font:10px "Courier New",monospace}
+.document-sheet[data-kind="newspaper"] .document-extra{color:#5d5141;background:rgba(81,59,35,.05);border-color:rgba(90,69,44,.25);text-align:center}
+.document-sheet[data-kind="newspaper"] .document-body{color:#332b22;column-count:2;column-gap:28px;column-rule:1px solid rgba(68,52,32,.2);font:13px/1.9 Georgia,"Noto Serif KR",serif}
+.document-sheet[data-kind="newspaper"] .document-body h3{color:#923b3c;column-span:all;text-align:center;font:700 11px "Courier New",monospace;letter-spacing:.15em;border-bottom:1px solid rgba(60,48,34,.25);padding-bottom:8px}
+.document-sheet[data-kind="newspaper"] .document-body p{margin:10px 0 0;text-align:justify;color:#332b22;font:14px/1.9 Georgia,"Noto Serif KR",serif}
+.document-sheet[data-kind="newspaper"] .document-signature{color:#7d3938;border-top:3px double rgba(50,40,28,.45);font:700 9px "Courier New",monospace;letter-spacing:.1em}
+.document-sheet[data-kind="newspaper"] .document-controls{border-top-color:rgba(70,50,30,.28)}
+.document-sheet[data-kind="newspaper"] .document-controls button{background:#382d25;border-color:#75604a;color:#f0e4d0}
+.document-sheet[data-kind="newspaper"] #documentPosition{color:#6e5b42}
+.document-sheet.paper-flip{animation:omsksNewspaperFlip .46s cubic-bezier(.2,.75,.2,1) both}
+@keyframes omsksNewspaperFlip{0%{opacity:.65;transform:perspective(1000px) rotateY(5deg) translateX(12px)}55%{opacity:1;transform:perspective(1000px) rotateY(-1.5deg) translateX(-2px)}100%{opacity:1;transform:perspective(1000px) rotateY(0) translateX(0)}}
+@media(max-width:620px){.document-sheet[data-kind="newspaper"] .document-body{column-count:1;column-rule:0}.document-sheet[data-kind="newspaper"] h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.document-sheet.paper-flip{animation:none!important}#news .news:hover{transform:none!important}}
+
 </head>
 <body>
 <div class="boot" id="boot">
@@ -1453,7 +1478,8 @@ window.archiveDocuments=archiveDocuments;
  const prev=$("documentPrevious"),next=$("documentNext"),closeButton=$("documentClose"),printButton=$("documentPrint"),favoriteButton=$("documentFavorite");
  const favoritesRoot=$("archiveFavoritesList"),recentRoot=$("archiveRecentList");
  const favoriteTitle=$("archiveFavoritesTitle"),recentTitle=$("archiveRecentTitle"),personalNote=$("archivePersonalNote");
- let activeId=null,returnFocus=null;
+ let activeId=null,returnFocus=null,activeKind="record",activePublication=null,publicationList=[];
+ const documentSheet=modal.querySelector(".document-sheet");
  const favoriteKey="omsks_archive_favorites",recentKey="omsks_archive_recent";
  function readList(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.filter(id=>order.includes(id)):[];}catch(e){return [];}}
  let favorites=readList(favoriteKey),recent=readList(recentKey);
@@ -1498,7 +1524,8 @@ window.archiveDocuments=archiveDocuments;
  function render(id){
   const lang=currentLang(),d=(window.archiveDocuments[lang]||window.archiveDocuments.ko)[id];
   if(!d)return;
-  activeId=id;
+  activeId=id;activeKind="record";activePublication=null;
+  documentSheet.dataset.kind="record";modal.dataset.kind="record";favoriteButton.disabled=false;
   const idx=order.indexOf(id),m=meta[id];
   number.textContent=d[0];
   title.textContent=d[1];
@@ -1521,16 +1548,57 @@ window.archiveDocuments=archiveDocuments;
   render(id);modal.hidden=false;document.body.style.overflow="hidden";syncFavoriteButton();
   closeButton.focus();
  }
+ function renderPublication(article){
+  if(!article)return;
+  activeKind="newspaper";activeId=null;activePublication=article;
+  publicationList=Array.from(document.querySelectorAll("#news .news"));
+  const idx=publicationList.indexOf(article),lang=currentLang();
+  documentSheet.dataset.kind="newspaper";modal.dataset.kind="newspaper";favoriteButton.disabled=true;
+  favoriteButton.textContent=lang==="en"?"NEWSPAPER ITEM":lang==="ja"?"新聞記事":"신문 기사";
+  favoriteButton.classList.remove("is-favorite");favoriteButton.setAttribute("aria-pressed","false");
+  const articleTitle=article.querySelector("b"),articleTime=article.querySelector("time"),articleBody=article.querySelector("p");
+  number.textContent="PUBLIC BULLETIN / "+String(idx+1).padStart(2,"0");
+  title.textContent=articleTitle?articleTitle.textContent.trim():"Central bulletin";
+  date.textContent=articleTime?articleTime.textContent.trim():"";
+  $("documentClass").textContent=lang==="en"?"WEST SIBERIAN CENTRAL BULLETIN":lang==="ja"?"西シベリア中央公報":"서시베리아 중앙 공보";
+  extra.textContent=lang==="en"?"CENTRAL INFORMATION OFFICE · PUBLIC EDITION · ARTICLE "+String(idx+1).padStart(2,"0"):lang==="ja"?"中央公報局 · 公開版 · 記事 "+String(idx+1).padStart(2,"0"):"중앙 공보국 · 공개판 · 기사 "+String(idx+1).padStart(2,"0");
+  const h=lang==="en"?"NEWS DISPATCH":lang==="ja"?"公報記事":"공보 기사";
+  body.innerHTML="<h3>"+h+"</h3><p></p>";
+  body.querySelector("p").textContent=articleBody?articleBody.textContent.trim():"";
+  signature.textContent=lang==="en"?"ОМСК · CENTRAL BULLETIN · END OF ISSUE":lang==="ja"?"オムスク · 中央公報 · 号末":"ОМСК · 중앙 공보 · 해당 호 끝";
+  position.textContent="ISSUE "+String(idx+1).padStart(2,"0")+" / "+String(publicationList.length).padStart(2,"0");
+  prev.textContent=lang==="en"?"← PREVIOUS ARTICLE":lang==="ja"?"← 前の記事":"← 이전 기사";
+  next.textContent=lang==="en"?"NEXT ARTICLE →":lang==="ja"?"次の記事 →":"다음 기사 →";
+  prev.disabled=idx<=0;next.disabled=idx>=publicationList.length-1;
+  documentSheet.classList.remove("paper-flip");void documentSheet.offsetWidth;documentSheet.classList.add("paper-flip");
+ }
+ function openPublication(article){
+  if(!article)return;
+  returnFocus=article;renderPublication(article);modal.hidden=false;document.body.style.overflow="hidden";closeButton.focus();
+ }
+
  function close(){
   modal.hidden=true;document.body.style.overflow="";
   if(returnFocus&&typeof returnFocus.focus==="function")returnFocus.focus();
  }
  function move(delta){
+  if(activeKind==="newspaper"){
+   const idx=publicationList.indexOf(activePublication),target=publicationList[idx+delta];
+   if(target){renderPublication(target);closeButton.focus();}
+   return;
+  }
   const idx=order.indexOf(activeId),target=order[idx+delta];
-  if(target){render(target);closeButton.focus();}
+  if(target){render(target);syncFavoriteButton();closeButton.focus();}
  }
  document.querySelectorAll("#archive .archive-open").forEach(button=>{
   button.addEventListener("click",()=>open(button.dataset.doc,button));
+ });
+ document.querySelectorAll("#news .news").forEach(article=>{
+  article.tabIndex=0;article.setAttribute("role","button");
+  const heading=article.querySelector("b"),headline=heading?heading.textContent.trim():"공보 기사";
+  article.setAttribute("aria-label",(currentLang()==="en"?"Open newspaper article: ":currentLang()==="ja"?"新聞記事を開く: ":"신문 기사 열기: ")+headline);
+  article.addEventListener("click",()=>openPublication(article));
+  article.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();openPublication(article);}});
  });
  closeButton.addEventListener("click",close);
  modal.addEventListener("click",event=>{if(event.target===modal)close();});
@@ -1548,7 +1616,7 @@ window.archiveDocuments=archiveDocuments;
    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
   }
  });
- window.refreshArchiveDocumentLanguage=()=>{renderPersonalIndex();if(!modal.hidden&&activeId){render(activeId);syncFavoriteButton();}};
+ window.refreshArchiveDocumentLanguage=()=>{renderPersonalIndex();if(!modal.hidden){if(activeKind==="newspaper"&&activePublication)renderPublication(activePublication);else if(activeId){render(activeId);syncFavoriteButton();}}};
  window.openArchiveDocument=(id)=>open(id,null);
 })();
 </script>
