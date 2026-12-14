@@ -2233,7 +2233,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
  }
  const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453123;return x-Math.floor(x);};
  function drawCityBase(){
-  if(!hero||!scene)return;
+  if(!hero||!scene||!sceneBase||!sceneCtx||!baseCtx)return;
   const r=hero.getBoundingClientRect();sceneW=Math.max(320,r.width);sceneH=Math.max(420,r.height);sceneDpr=Math.min(1.45,window.devicePixelRatio||1);
   scene.width=sceneBase.width=Math.round(sceneW*sceneDpr);scene.height=sceneBase.height=Math.round(sceneH*sceneDpr);
   scene.style.width="100%";scene.style.height="100%";
@@ -2319,6 +2319,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
  function resizeAmbient(){aw=innerWidth;ah=innerHeight;adpr=Math.min(1.25,devicePixelRatio||1);ambient.width=Math.round(aw*adpr);ambient.height=Math.round(ah*adpr);ambient.style.width=aw+"px";ambient.style.height=ah+"px";flakes=Array.from({length:Math.min(54,Math.max(20,Math.round(aw*ah/22000)))},(_,i)=>({x:Math.random()*aw,y:Math.random()*ah,r:.35+Math.random()*1.1,v:4+Math.random()*13,drift:Math.random()*7-3.5,alpha:.06+Math.random()*.17,ember:i%13===0}));}
  function signalFlash(){flash.classList.remove("fire");void flash.offsetWidth;flash.classList.add("fire");}
  function drawAmbient(ts,dt){
+  if(!actx)return;
   actx.setTransform(adpr,0,0,adpr,0,0);actx.clearRect(0,0,aw,ah);
   flakes.forEach(p=>{if(!reduce){p.y+=p.v*dt;p.x+=p.drift*dt+Math.sin(ts*.0002+p.y*.01)*.08;}if(p.y>ah+4){p.y=-4;p.x=Math.random()*aw;}actx.beginPath();actx.fillStyle=p.ember?"rgba(185,76,59,"+(p.alpha*.7)+")":"rgba(195,210,209,"+p.alpha+")";actx.arc(p.x,p.y,p.r,0,Math.PI*2);actx.fill();});
  }
@@ -2397,6 +2398,17 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
   overlay.hidden=false;document.body.style.overflow="hidden";close.focus();
  }
  images.forEach(image=>{
+  const makeFallback=()=>{
+   if(image.dataset.fallbackBuilt==="true")return;
+   image.dataset.fallbackBuilt="true";image.hidden=true;image.setAttribute("aria-hidden","true");
+   const fallback=document.createElement("div");fallback.className="portrait-placeholder";
+   const label=document.createElement("span");label.textContent="PERSONNEL RECORD";
+   const monogram=document.createElement("b");monogram.textContent=(image.alt||"ARCHIVE").replace(/.*?(?:\s|^)([A-ZА-Я가-힣]).*$/u,"$1").slice(0,1)||"□";
+   const note=document.createElement("small");note.textContent="PORTRAIT IMAGE UNAVAILABLE";
+   fallback.append(label,monogram,note);image.insertAdjacentElement("afterend",fallback);
+  };
+  image.addEventListener("error",makeFallback,{once:true});
+  if(image.complete&&image.naturalWidth===0)makeFallback();
   image.tabIndex=0;image.setAttribute("role","button");image.setAttribute("aria-haspopup","dialog");image.setAttribute("aria-label",(image.alt||"인물 초상화")+" 크게 보기");
   image.addEventListener("click",()=>show(image));
   image.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();show(image);}});
