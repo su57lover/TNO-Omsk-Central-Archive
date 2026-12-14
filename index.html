@@ -458,7 +458,7 @@ html[lang="ja"] body, html[lang="ja"] body * { font-family:"DotGothic16",sans-se
    <p>본 사이트는 어떠한 극단주의 이념도 지지하지 않습니다.</p>
    <p class="red">점멸하는 화면 및 강한 시각 효과 주의</p>
   </div>
-  <div class="boot-actions"><button class="boot-btn" id="bootbtn" type="button" onclick="document.getElementById('boot').classList.add('done')">확인하고 계속</button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">♪ 타자기 소리 ON</button><button class="sound-toggle" id="bgmToggle" type="button" aria-pressed="false">♫ 배경음악: OFF</button></div><button class="boot-skip" id="bootskip" type="button" onclick="document.getElementById('boot').classList.add('done')">[ INTRO 건너뛰기 / SKIP INTRO ]</button>
+  <div class="boot-actions"><button class="boot-btn" id="bootbtn" type="button">확인하고 계속</button><button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">♪ 타자기 소리 ON</button><button class="sound-toggle" id="bgmToggle" type="button" aria-pressed="false">♫ 배경음악: OFF</button></div><button class="boot-skip" id="bootskip" type="button">[ INTRO 건너뛰기 / SKIP INTRO ]</button>
  </div>
 </div>
 <header>
@@ -717,7 +717,7 @@ function setLang(code){
  document.getElementById("bootbtn").textContent=code==="en"?"ACKNOWLEDGE AND CONTINUE":code==="ja"?"確認して続行":"확인하고 계속";
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-document.getElementById("bootbtn").addEventListener("click",()=>document.getElementById("boot").classList.add("done"));
+
 document.getElementById("menutoggle").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
 function showPage(page){
  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));
@@ -908,18 +908,18 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
 (function(){
  let generation=0;
  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- function animateVisibleText(){
+ function animateVisibleText(rootOverride){
   if(window.stopTypeSounds)window.stopTypeSounds();
   const token=++generation;
   const boot=document.getElementById('boot');
   const introVisible=boot&&!boot.classList.contains('done');
-  const root=introVisible?document.getElementById('bootcopy'):document.querySelector('.section.active');
+  const root=rootOverride||(introVisible?document.getElementById('bootcopy'):document.querySelector('.section.active'));
   if(!root)return;
   const entries=[];
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){
    const node=walker.currentNode,parent=node.parentElement;
-   if(!parent||!node.nodeValue.length)continue;
+   if(!parent||!node.nodeValue.length||!node.nodeValue.trim())continue;
    if(parent.closest('button,input,textarea,select,script,style,noscript,[hidden],[aria-hidden="true"]'))continue;
    entries.push({node,value:node.nodeValue});
   }
@@ -965,7 +965,11 @@ document.querySelectorAll("nav [data-page]").forEach(b=>b.addEventListener("clic
  });
  ['bootbtn','bootskip'].forEach(id=>{
   const button=document.getElementById(id);
-  if(button)button.addEventListener('click',()=>setTimeout(animateVisibleText,180));
+  if(button)button.addEventListener('click',()=>{
+   generation++;
+   if(window.stopTypeSounds)window.stopTypeSounds();
+   setTimeout(()=>animateVisibleText(document.querySelector('.section.active')),420);
+  });
  });
  window.addEventListener('load',()=>setTimeout(animateVisibleText,220));
 })();
