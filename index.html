@@ -943,17 +943,21 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
   <div class="desktop-topbar"><span class="desktop-brand-mark">W</span><span>WEST SIBERIAN ADMINISTRATIVE NETWORK</span><span class="desktop-top-status"><i></i> LOCAL WORKSTATION / OMS-01</span></div>
   <div class="desktop-workspace">
    <div class="desktop-icons" aria-label="Desktop shortcuts">
-    <div class="desktop-icon"><span class="desktop-icon-art computer-art">▣</span><span>My Computer</span></div>
-    <div class="desktop-icon"><span class="desktop-icon-art folder-art">▰</span><span>Archive Drives</span></div>
-    <div class="desktop-icon"><span class="desktop-icon-art paper-art">▤</span><span>Public Notices</span></div>
-    <div class="desktop-icon"><span class="desktop-icon-art bin-art">▥</span><span>Recycle Bin</span></div>
+    <button type="button" class="desktop-icon" data-desktop-action="computer" aria-label="My Computer"><span class="desktop-icon-art computer-art">▣</span><span>My Computer</span></button>
+    <button type="button" class="desktop-icon" data-desktop-action="drives" aria-label="Archive Drives"><span class="desktop-icon-art folder-art">▰</span><span>Archive Drives</span></button>
+    <button type="button" class="desktop-icon" data-desktop-action="public" aria-label="Public Notices"><span class="desktop-icon-art paper-art">▤</span><span>Public Notices</span></button>
+    <button type="button" class="desktop-icon" data-desktop-action="recycle" aria-label="Recycle Bin"><span class="desktop-icon-art bin-art">▥</span><span>Recycle Bin</span></button>
    </div>
    <section class="explorer-window" id="explorerWindow" aria-label="File Explorer">
-    <div class="explorer-titlebar"><div class="explorer-title"><span class="explorer-title-icon">▣</span><span>File Explorer — Central Records</span></div><div class="window-controls"><span>−</span><span>□</span><span>×</span></div></div>
+    <div class="explorer-titlebar"><div class="explorer-title"><span class="explorer-title-icon">▣</span><span>File Explorer — Central Records</span></div><div class="window-controls"><button type="button" data-window-action="minimize" aria-label="Minimize window">−</button><button type="button" data-window-action="maximize" aria-label="Maximize or restore window">□</button><button type="button" data-window-action="close" aria-label="Close window">×</button></div></div>
     <div class="explorer-menubar"><span>File</span><span>Edit</span><span>View</span><span>Tools</span><span>Help</span><span class="explorer-menubar-right">ARCHIVE WORKSTATION / BUILD 1964.11</span></div>
     <div class="explorer-toolbar"><button type="button" class="toolbar-arrow" data-explorer-action="back" aria-label="이전 폴더" disabled>←</button><button type="button" class="toolbar-arrow muted" data-explorer-action="forward" aria-label="다음 폴더" disabled>→</button><button type="button" class="toolbar-arrow" data-explorer-action="up" aria-label="상위 폴더">↑</button><span class="toolbar-divider"></span><span class="path-label">Address</span><div class="explorer-path" id="explorerPath"><span>▣</span> C:\  &gt; WEST_SIBERIA</div><button type="button" class="toolbar-go" data-explorer-action="refresh">GO</button></div>
     <div class="explorer-body">
-     <aside class="explorer-sidebar"><div class="sidebar-heading">FOLDERS</div><div class="tree-item"><span>▾</span> Workstation</div><div class="tree-item indent"><span>▾</span> Local Disk (C:)</div><div class="tree-item indent2" data-tree="WEST_SIBERIA"><span>▾</span> WEST_SIBERIA</div><div class="tree-item indent3" data-tree="OMSK"><span>▸</span> OMSK</div><div class="tree-item indent4" data-tree="CENTRAL_ARCHIVE"><span>▸</span> CENTRAL_ARCHIVE</div><div class="tree-item indent4"><span>▸</span> PUBLIC_RECORDS</div><div class="tree-item indent4"><span>▸</span> ADMINISTRATION</div><div class="sidebar-rule"></div><div class="sidebar-heading">SYSTEM LOCATIONS</div><div class="tree-item"><span>▣</span> Recent Files</div><div class="tree-item"><span>☆</span> Starred</div></aside>
+     <aside class="explorer-sidebar"><div class="sidebar-heading">FOLDERS</div><div class="tree-item" data-tree-root="true"><span>▾</span> Workstation</div><div class="tree-item indent" data-tree-root="true"><span>▾</span> Local Disk (C:)</div><div class="tree-item indent2" data-tree="WEST_SIBERIA"><span>▾</span> WEST_SIBERIA</div>
+     <div class="tree-item indent3" data-tree="REGIONAL_TRANSPORT"><span>▸</span> REGIONAL_TRANSPORT</div>
+     <div class="tree-item indent3" data-tree="INDUSTRIAL_REGISTER"><span>▸</span> INDUSTRIAL_REGISTER</div><div class="tree-item indent3" data-tree="OMSK"><span>▸</span> OMSK</div>
+     <div class="tree-item indent4" data-tree="CITY_ADMINISTRATION"><span>▸</span> CITY_ADMINISTRATION</div>
+     <div class="tree-item indent4" data-tree="DISTRICT_OFFICES"><span>▸</span> DISTRICT_OFFICES</div><div class="tree-item indent4" data-tree="CENTRAL_ARCHIVE"><span>▸</span> CENTRAL_ARCHIVE</div><div class="tree-item indent4" data-tree="PUBLIC_RECORDS"><span>▸</span> PUBLIC_RECORDS</div><div class="tree-item indent4" data-tree="ADMINISTRATION"><span>▸</span> ADMINISTRATION</div><div class="sidebar-rule"></div><div class="sidebar-heading">SYSTEM LOCATIONS</div><div class="tree-item" data-explorer-view="recent"><span>▣</span> Recent Files</div><div class="tree-item" data-explorer-view="starred"><span>☆</span> Starred</div></aside>
      <section class="explorer-file-area"><div class="explorer-guide" role="note"><span class="explorer-guide-step">01</span><div class="explorer-guide-copy"><strong id="explorerGuideTitle">중앙 기록보관소 접속 준비 완료</strong><small id="explorerGuideCopy">중앙 공개 색인이 미리 선택되어 있습니다. 아래 열기 버튼을 누르면 기록보관소가 시작됩니다.</small><b id="explorerGuideAction">파일 선택 → 기록보관소 열기</b></div><button type="button" class="explorer-guide-open" id="explorerGuideOpen" disabled>중앙 기록보관소 열기 ↗</button></div><div class="file-area-heading"><span>NAME</span><span>TYPE</span><span>SIZE</span><span>DATE MODIFIED</span></div>
       <div class="explorer-file-list" id="explorerFileList" aria-live="polite"></div>
       <div class="file-area-footer" id="fileAreaFooter">SELECT A FOLDER TO CONTINUE · LOCAL DISK C:</div>
@@ -2524,7 +2528,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
 })();
 </script>
   <script src="assets/omsks-overhaul.js" defer></script>
-  <script src="assets/omsks-desktop-intro.js?v=20261215-5" defer></script>
+  <script src="assets/omsks-desktop-intro.js?v=20261215-6" defer></script>
   <script src="assets/omsks-scroll-cinematic.js?v=20261215-5" defer></script>
   <script src="assets/omsks-numbered-motion.js?v=20261215-1" defer></script>
   <script src="assets/omsks-archive-experience.js?v=20261215-1" defer></script>
