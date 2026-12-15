@@ -1861,6 +1861,8 @@ window.archiveDocuments=archiveDocuments;
 (function(){
  const modal=document.getElementById("documentModal");
  if(!modal)return;
+ /* Keep the fixed reader outside animated sections so opening a record never scroll-jumps the page. */
+ document.body.appendChild(modal);
  const order=["doc1","doc2","doc3","doc4","doc5","doc6","doc7","doc8","doc9","doc10","doc11","doc12","doc13","doc14","doc15","doc16","doc17","doc18"];
  const meta={
   doc1:{kind:{ko:"역사 기록",en:"Historical record",ja:"歴史記録"},issuer:{ko:"역사기록국",en:"Historical Records Office",ja:"歴史記録局"}},
@@ -1995,7 +1997,7 @@ window.archiveDocuments=archiveDocuments;
   returnFocus=(trigger&&(trigger.closest(".archive-personal-entry")||trigger.closest(".document-related-link")))?fallback:(trigger||fallback||document.activeElement);
   recent=[id,...recent.filter(item=>item!==id)].slice(0,8);writeList(recentKey,recent);renderPersonalIndex();
   render(id);modal.hidden=false;document.body.style.overflow="hidden";syncFavoriteButton();
-  closeButton.focus();
+  closeButton.focus({preventScroll:true});
  }
  function renderPublication(article){
   if(!article)return;
@@ -2023,12 +2025,12 @@ window.archiveDocuments=archiveDocuments;
  }
  function openPublication(article){
   if(!article)return;
-  returnFocus=article;renderPublication(article);modal.hidden=false;document.body.style.overflow="hidden";closeButton.focus();
+  returnFocus=article;renderPublication(article);modal.hidden=false;document.body.style.overflow="hidden";closeButton.focus({preventScroll:true});
  }
 
  function close(){
   modal.hidden=true;document.body.style.overflow="";
-  if(returnFocus&&typeof returnFocus.focus==="function")returnFocus.focus();
+  if(returnFocus&&typeof returnFocus.focus==="function")returnFocus.focus({preventScroll:true});
  }
  function move(delta){
   if(activeKind==="newspaper"){
