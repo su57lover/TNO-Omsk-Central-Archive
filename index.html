@@ -937,6 +937,28 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
   <link rel="stylesheet" href="assets/omsks-archive-experience.css?v=20261215-2">
   <link rel="stylesheet" href="assets/omsks-session-sequence.css?v=20261216-2">
   <meta name="color-scheme" content="dark">
+<style id="rail-interlude-style">
+.rail-interlude{position:relative;margin:clamp(24px,4vw,42px) 0;padding:13px 0 11px;border-top:1px solid rgba(190,65,72,.35);border-bottom:1px solid rgba(190,65,72,.25);overflow:hidden;background:linear-gradient(90deg,rgba(9,13,15,.2),rgba(9,13,15,.78) 20%,rgba(9,13,15,.78) 80%,rgba(9,13,15,.2));}
+.rail-interlude-head,.rail-interlude-foot{display:flex;justify-content:space-between;gap:12px;padding:0 14px;color:#b9a477;font:9px/1.5 var(--pixel-font,monospace);letter-spacing:.12em}
+.rail-interlude-foot{color:#74817e;font-size:8px;margin-top:5px}
+.rail-landscape{height:clamp(94px,16vw,148px);position:relative;overflow:hidden;background:linear-gradient(180deg,#10191c 0%,#1c292b 56%,#11191a 57%,#080d0f 100%);isolation:isolate}
+.rail-horizon{position:absolute;inset:0;background:linear-gradient(165deg,transparent 30%,rgba(169,181,166,.08) 31%,transparent 48%),radial-gradient(ellipse at 70% 45%,rgba(180,74,68,.16),transparent 45%);}
+.rail-signal{position:absolute;right:13%;top:18%;height:52%;width:2px;background:#8e9a8e;opacity:.65}.rail-signal:before{content:"";position:absolute;top:0;left:-4px;width:10px;height:7px;background:#b7484e;box-shadow:0 0 12px #b7484e}
+.rail-track{position:absolute;left:-5%;right:-5%;bottom:18%;height:17px;border-top:2px solid #8d8878;border-bottom:2px solid #8d8878;transform:perspective(100px) rotateX(18deg);opacity:.8}
+.rail-track i{position:absolute;inset:3px 0;background:repeating-linear-gradient(90deg,#8a8170 0 2px,transparent 2px 18px)}
+.rail-train{position:absolute;left:-62%;bottom:29%;height:43%;width:58%;display:flex;align-items:stretch;gap:3px;filter:drop-shadow(0 5px 5px rgba(0,0,0,.55));}
+.rail-engine,.rail-car{position:relative;display:block;background:linear-gradient(180deg,#59615d,#283536 42%,#151e20);border:1px solid rgba(189,174,140,.5);border-radius:3px 3px 1px 1px;flex:1}
+.rail-engine{flex:1.25;background:linear-gradient(180deg,#79514b,#3d2929 48%,#171d1d)}
+.rail-engine:before,.rail-car:before{content:"";position:absolute;left:8%;right:8%;top:16%;height:34%;background:repeating-linear-gradient(90deg,rgba(206,187,145,.55) 0 2px,transparent 2px 13px);border-bottom:1px solid rgba(206,187,145,.35)}
+.rail-engine:after{content:"";position:absolute;right:-7px;bottom:0;width:8px;height:8px;border-radius:50%;background:#090d0e;box-shadow:-24px 0 #090d0e}
+.rail-snow{position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(180deg,rgba(179,190,181,.12),rgba(179,190,181,.02))}
+.rail-interlude.is-passing .rail-train{animation:railPass 5.2s cubic-bezier(.22,.65,.25,1) both}
+.rail-interlude.is-passing .rail-landscape:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(196,173,128,.12),transparent);animation:railLight 5.2s ease both;pointer-events:none}
+@keyframes railPass{0%{transform:translateX(0)}12%{transform:translateX(0)}82%{transform:translateX(230%)}100%{transform:translateX(230%)}}
+@keyframes railLight{0%,100%{opacity:0}28%,68%{opacity:1}}
+@media(max-width:600px){.rail-interlude{margin:22px 0}.rail-interlude-head,.rail-interlude-foot{font-size:7px;padding-inline:8px}.rail-train{width:76%;left:-82%}}
+@media(prefers-reduced-motion:reduce){.rail-interlude.is-passing .rail-train,.rail-interlude.is-passing .rail-landscape:after{animation:none!important}.rail-train{left:22%;transform:none}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot" aria-label="Archive workstation">
@@ -1237,6 +1259,16 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
    <article class="panel city-record" id="cityRecordOmsk"><div class="record-meta">DISTRICT FILE 01 · CAPITAL REGION</div><h2 data-i18n="cityOmskTitle">중앙 행정구 — 옴스크</h2><p data-i18n="cityOmskDesc">국가 행정과 군 지휘 체계가 집중된 중심 도시. 철도와 산업 시설, 관청 구역이 도시 기능을 지탱한다. 시민 생활은 배급 일정과 통행 규정, 공공기관의 운영 지침에 직접적인 영향을 받는다.</p><div class="city-data"><span>STATUS <b data-i18n="cityOmskStatus">중앙 통제</b></span><span>PRIORITY <b data-i18n="cityOmskPriority">행정·산업</b></span></div></article>
    <article class="panel city-record" id="cityRecordIndustry"><div class="record-meta">DISTRICT FILE 02 · INDUSTRIAL ZONE</div><h2 data-i18n="cityIndustryTitle">산업 생산 구역 — 칼라친스크 · 나지바옙스크</h2><p data-i18n="cityIndustryDesc">공장과 정비 시설, 물류 창고가 연결된 생산 권역. 작업 교대와 원자재 배정은 중앙 계획에 따라 조정된다. 생산 보고서에는 완제품뿐 아니라 설비 가동률과 수송 지연도 기록한다.</p><div class="city-data"><span>STATUS <b data-i18n="cityIndustryStatus">계획 생산</b></span><span>PRIORITY <b data-i18n="cityIndustryPriority">전략 산업</b></span></div></article>
    <article class="panel city-record" id="cityRecordRail"><div class="record-meta">DISTRICT FILE 03 · TRANSPORT CORRIDOR</div><h2 data-i18n="cityRailTitle">철도·수송 회랑 — 이실쿨 · 칼라친스크</h2><p data-i18n="cityRailDesc">철도망은 도시와 생산 구역을 잇는 수송의 중추다. 운행 변경은 관련 기관의 공고로 전달하며, 민간 승객에게는 변경된 시간표와 이용 제한을 별도로 고지한다.</p><div class="city-data"><span>STATUS <b data-i18n="cityRailStatus">운송 우선</b></span><span>PRIORITY <b data-i18n="cityRailPriority">물류·연결</b></span></div></article>
+   <div class="rail-interlude" id="railInterlude" aria-label="Freight train passing through the transport corridor">
+    <div class="rail-interlude-head"><span>TRANSPORT CORRIDOR / LIVE PASSAGE</span><span>TRN-044</span></div>
+    <div class="rail-landscape" aria-hidden="true">
+     <div class="rail-horizon"></div><div class="rail-signal"></div>
+     <div class="rail-track"><i></i><i></i></div>
+     <div class="rail-train"><span class="rail-engine"></span><span class="rail-car"></span><span class="rail-car"></span><span class="rail-car"></span></div>
+     <div class="rail-snow"></div>
+    </div>
+    <div class="rail-interlude-foot"><span>WEST SIBERIAN RAIL NETWORK</span><span>PASSAGE RECORDED · ROUTINE SERVICE</span></div>
+   </div>
    <article class="panel city-record" id="cityRecordResidential"><div class="record-meta">DISTRICT FILE 04 · CIVILIAN QUARTERS</div><h2 data-i18n="cityResidentialTitle">주거 구역 — 타라 · 튜칼린스크 · 체를락</h2><p data-i18n="cityResidentialDesc">주요 현안은 난방, 식량 배급, 의료 접근성, 겨울철 도로 관리다. 구 행정소는 민원과 배급 공지를 유지하고, 반복되는 공급 문제는 월간 보고서에 별도 기재한다.</p><div class="city-data"><span>STATUS <b data-i18n="cityResidentialStatus">민간 생활</b></span><span>PRIORITY <b data-i18n="cityResidentialPriority">난방·배급</b></span></div></article>
   </div>
   <div class="notice" data-i18n="citiesNote">본 지역철은 역할극 설정에 맞춘 행정 개요다. 확정되지 않은 경계·인구·생산 통계는 임의로 기재하지 않는다.</div>
@@ -2539,5 +2571,8 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
   <script src="assets/omsks-scroll-cinematic.js?v=20261215-5" defer></script>
   <script src="assets/omsks-numbered-motion.js?v=20261215-1" defer></script>
   <script src="assets/omsks-archive-experience.js?v=20261215-2" defer></script>
+<script id="rail-interlude-controller">
+(()=>{const el=document.getElementById("railInterlude");if(!el||!("IntersectionObserver"in window))return;let played=false;const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting&&!played){played=true;el.classList.add("is-passing");observer.disconnect();}}},{threshold:.48});observer.observe(el);})();
+</script>
 </body>
 </html>
