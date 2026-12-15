@@ -103,3 +103,42 @@
  .oa-home-dossier,.oa-route-module,.oa-activity-module{animation:none!important}
  .oa-activity-entry,.oa-route-stop:before,#people .portrait-card,#people .portrait-card .portrait-img{transition:none!important}
 }
+
+/* Roster entries and district cards are true controls, not decorative text. */
+#people .command-roster .roster-list{gap:8px}
+#people .command-roster .roster-list .roster-person{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;
+ width:100%;min-width:0;min-height:62px;padding:10px 12px;
+ border:1px solid rgba(169,132,93,.23);border-left:2px solid rgba(178,62,69,.72);
+ background:linear-gradient(100deg,rgba(48,31,29,.5),rgba(8,16,19,.72));
+ color:#d9cfbf;text-align:left;font:inherit;cursor:pointer;
+ transition:transform .22s,border-color .22s,background .22s,box-shadow .22s;
+}
+#people .command-roster .roster-list .roster-person strong{color:#eee0c8}
+#people .command-roster .roster-list .roster-person br{display:block}
+#people .command-roster .roster-list .roster-person-action{
+ color:#bd9b68;font:9px var(--pixel-font);letter-spacing:.07em;
+}
+#people .command-roster .roster-list .roster-person:hover{
+ transform:translateY(-2px);border-color:rgba(203,165,112,.68);
+ background:linear-gradient(100deg,rgba(72,38,37,.65),rgba(10,20,23,.88));
+ box-shadow:0 7px 16px rgba(0,0,0,.2);
+}
+#people .command-roster .roster-list .roster-person:focus-visible,
+.city-record-open:focus-visible{outline:2px solid #d3b77d;outline-offset:3px}
+.city-record-open{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ margin-top:14px;padding:8px 11px;border:1px solid rgba(190,151,100,.4);
+ background:rgba(24,19,19,.72);color:#d8bc8d;
+ font:10px var(--pixel-font);letter-spacing:.04em;cursor:pointer;
+ transition:background .2s,border-color .2s,transform .2s;
+}
+.city-record-open:hover{background:rgba(104,42,47,.42);border-color:#bd7c69;transform:translateX(3px)}
+.city-record-open:after{content:"↗";color:#db9c81}
+@media(max-width:620px){
+ #people .command-roster .roster-list .roster-person{min-height:56px}
+ .city-record-open{width:100%;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ #people .command-roster .roster-list .roster-person,.city-record-open{transition:none!important}
+}
