@@ -3,7 +3,7 @@
 #home .hero{position:relative;isolation:isolate;overflow:hidden}
 #home .hero>*:not(#oa-atmosphere-canvas){position:relative;z-index:2}
 #oa-atmosphere-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.72;mix-blend-mode:screen}
-#home .hero:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent,rgba(196,157,107,.035),transparent 70%);transform:translate3d(calc(var(--oa-pointer-x,0)*1px),calc(var(--oa-pointer-y,0)*1px),0)}
+#oa-atmosphere-canvas{transform:translate3d(calc(var(--oa-pointer-x,0)*.2px),calc(var(--oa-pointer-y,0)*.2px),0)}
 #home .hero:after{transform:translate3d(0,var(--oa-hero-drift,0px),0);will-change:transform}
 #home .hero .kicker:before{content:"";display:inline-block;width:18px;height:1px;margin:0 9px 4px 0;background:#c3a36c;box-shadow:0 0 8px rgba(195,163,108,.7);animation:oaSignalBlink 2.6s steps(2,end) infinite}
 @keyframes oaSignalBlink{0%,100%{opacity:.45}50%{opacity:1}}
