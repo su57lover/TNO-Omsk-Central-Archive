@@ -1993,11 +1993,13 @@ window.archiveDocuments=archiveDocuments;
  }
  function open(id,trigger){
   if(!order.includes(id))return;
+  readerScrollY=window.scrollY;
   const fallback=document.querySelector('#archive .archive-open[data-doc="'+id+'"]');
   returnFocus=(trigger&&(trigger.closest(".archive-personal-entry")||trigger.closest(".document-related-link")))?fallback:(trigger||fallback||document.activeElement);
   recent=[id,...recent.filter(item=>item!==id)].slice(0,8);writeList(recentKey,recent);renderPersonalIndex();
   render(id);modal.hidden=false;document.body.style.overflow="hidden";syncFavoriteButton();
-  closeButton.focus({preventScroll:true});
+  /* Do not focus a control at the end of the document on mobile: it can drag the page to the reader. */
+  window.scrollTo({left:0,top:readerScrollY,behavior:"instant"});
  }
  function renderPublication(article){
   if(!article)return;
@@ -2025,21 +2027,23 @@ window.archiveDocuments=archiveDocuments;
  }
  function openPublication(article){
   if(!article)return;
+  readerScrollY=window.scrollY;
   returnFocus=article;renderPublication(article);modal.hidden=false;document.body.style.overflow="hidden";closeButton.focus({preventScroll:true});
  }
 
  function close(){
   modal.hidden=true;document.body.style.overflow="";
   if(returnFocus&&typeof returnFocus.focus==="function")returnFocus.focus({preventScroll:true});
+  window.scrollTo({left:0,top:readerScrollY,behavior:"instant"});
  }
  function move(delta){
   if(activeKind==="newspaper"){
    const idx=publicationList.indexOf(activePublication),target=publicationList[idx+delta];
-   if(target){renderPublication(target);closeButton.focus();}
+   if(target){renderPublication(target);}
    return;
   }
   const idx=order.indexOf(activeId),target=order[idx+delta];
-  if(target){recent=[target,...recent.filter(item=>item!==target)].slice(0,8);writeList(recentKey,recent);renderPersonalIndex();render(target);syncFavoriteButton();closeButton.focus();}
+  if(target){recent=[target,...recent.filter(item=>item!==target)].slice(0,8);writeList(recentKey,recent);renderPersonalIndex();render(target);syncFavoriteButton();}
  }
  document.querySelectorAll("#archive .archive-open,[data-open-doc]").forEach(button=>{
   const id=button.dataset.doc||button.dataset.openDoc;
@@ -2499,7 +2503,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
  const enlarged=document.createElement("img");enlarged.alt="";
  const caption=document.createElement("strong"),credit=document.createElement("small");
  sheet.append(close,enlarged,caption,credit);overlay.appendChild(sheet);document.body.appendChild(overlay);
- let returnFocus=null;
+ let returnFocus=null,readerScrollY=0;
  function hide(){overlay.hidden=true;document.body.style.overflow="";if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
  function show(image){
   returnFocus=image;enlarged.src=image.currentSrc||image.src;enlarged.alt=image.alt||"Portrait photograph";
