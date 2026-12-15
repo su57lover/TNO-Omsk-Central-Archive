@@ -114,3 +114,87 @@ body[data-oa-chapter="archive"]{--oa-v2-accent:#d0b67d}
  .oa-v2-scene-enter>.oa-v2-scene-wash{animation:none!important}
  #home .hero>.oa-v2-lens{display:none!important}
 }
+
+/* Keep personnel register readable at every point in the scroll timeline. */
+#people .command-roster,
+#people .command-roster.omsks-view-reveal,
+#people .command-roster.motion-item{
+ opacity:1!important;visibility:visible!important;filter:none!important;
+ transform:none!important;animation:none!important;
+}
+#people .command-roster{
+ position:relative;padding:clamp(18px,3vw,28px)!important;
+ border:1px solid rgba(190,157,108,.48)!important;
+ border-top:2px solid #a7444b!important;
+ background:
+  linear-gradient(115deg,rgba(40,27,25,.72),rgba(11,17,18,.98) 48%,rgba(20,24,22,.96))!important;
+ box-shadow:0 16px 38px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.045)!important;
+}
+#people .command-roster:before{
+ content:"CENTRAL COMMAND / PERSONNEL INDEX";
+ display:block;margin:0 0 12px;color:#c0a16f;
+ font:9px/1.5 "Courier New",monospace;letter-spacing:.14em;
+}
+#people .command-roster h2{color:#f0e8d7!important;margin-bottom:9px}
+#people .command-roster>p{color:#c1c5bb!important;font-size:13px;line-height:1.75}
+#people .command-roster .roster-list{
+ counter-reset:command-person;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:8px;margin-top:16px;
+}
+#people .command-roster .roster-list span{
+ counter-increment:command-person;
+ position:relative;display:block;min-width:0;min-height:66px;
+ padding:12px 12px 10px 48px!important;
+ border:1px solid rgba(183,156,112,.24)!important;
+ border-left:2px solid #a7444b!important;
+ background:linear-gradient(105deg,rgba(43,43,36,.92),rgba(10,17,19,.96))!important;
+ color:#d9d7cb!important;font-size:12px!important;line-height:1.65!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.035),0 4px 10px rgba(0,0,0,.12);
+}
+#people .command-roster .roster-list span:before{
+ content:counter(command-person,decimal-leading-zero);
+ position:absolute;left:13px;top:50%;transform:translateY(-50%);
+ color:#d0ad76;font:11px "Courier New",monospace;letter-spacing:.06em;
+}
+#people .command-roster .roster-list span:after{
+ content:"";position:absolute;left:39px;top:12px;bottom:12px;
+ border-left:1px solid rgba(190,157,108,.27);
+}
+#people .command-roster .roster-list span strong{
+ color:#fff1dc!important;font-size:13px!important;font-weight:800!important;
+}
+#people .command-roster .roster-list span:hover{
+ border-color:rgba(208,173,118,.52)!important;
+ background:linear-gradient(105deg,rgba(62,44,38,.96),rgba(14,22,23,.98))!important;
+}
+.oa-v2-scene .oa-v2-heading{
+ transform:translate3d(0,var(--oa-v2-heading-shift,0px),0);
+ transition:transform .18s linear;
+ will-change:transform;
+}
+.oa-v2-scene>.oa-v2-scene-wash:after{
+ content:"";position:absolute;top:0;bottom:0;left:-42%;width:34%;
+ pointer-events:none;opacity:0;
+ background:linear-gradient(90deg,transparent,rgba(213,190,145,.11),rgba(190,72,78,.055),transparent);
+ transform:skewX(-17deg);
+}
+.oa-v2-scene-enter>.oa-v2-scene-wash:after{
+ animation:oaV2SceneSweep 1.45s .08s cubic-bezier(.15,.7,.2,1) both;
+}
+@keyframes oaV2SceneSweep{
+ 0%{left:-42%;opacity:0}
+ 18%{opacity:1}
+ 100%{left:112%;opacity:0}
+}
+@media(max-width:620px){
+ #people .command-roster{padding:16px 13px!important}
+ #people .command-roster .roster-list{grid-template-columns:1fr!important;gap:7px}
+ #people .command-roster .roster-list span{min-height:58px;padding:10px 10px 9px 45px!important;font-size:11px!important}
+ #people .command-roster .roster-list span strong{font-size:12px!important}
+ .oa-v2-scene .oa-v2-heading{transform:translate3d(0,calc(var(--oa-v2-heading-shift,0px)*.55),0)}
+}
+@media(prefers-reduced-motion:reduce){
+ .oa-v2-scene .oa-v2-heading{transition:none!important;transform:none!important}
+ .oa-v2-scene>.oa-v2-scene-wash:after{display:none!important}
+}
