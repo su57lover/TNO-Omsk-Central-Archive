@@ -272,8 +272,12 @@
     }
     if(footer)footer.textContent=copied?(root.lang==="en"?"PATH COPIED: ":root.lang==="ja"?"パスをコピー: ":"경로 복사됨: ")+value:(root.lang==="en"?"CURRENT PATH: ":root.lang==="ja"?"現在のパス: ":"현재 경로: ")+value;
    }else if(action==="view"){
-    if(explorerWindowForMenus)explorerWindowForMenus.classList.toggle("preview-hidden");
-    button.setAttribute("aria-pressed",String(!!(explorerWindowForMenus&&explorerWindowForMenus.classList.contains("preview-hidden"))));
+    if(explorerWindowForMenus){
+     const show=explorerWindowForMenus.classList.contains("preview-hidden");
+     explorerWindowForMenus.classList.toggle("preview-hidden",!show);
+     explorerWindowForMenus.classList.toggle("preview-visible",show);
+    }
+    button.setAttribute("aria-pressed",String(!!(explorerWindowForMenus&&explorerWindowForMenus.classList.contains("preview-visible"))));
    }else if(action==="tools"){
     if(explorerWindowForMenus){explorerWindowForMenus.hidden=false;explorerWindowForMenus.classList.remove("is-minimized","is-closed");}
     setPath(["WEST_SIBERIA","OMSK","CENTRAL_ARCHIVE"]);
