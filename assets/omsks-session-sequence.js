@@ -4,7 +4,7 @@
  if(!boot||document.getElementById("omsks-session-sequence"))return;
  const root=document.documentElement;
  const copy={
-  ko:{top:"서시베리아 임시정부 · 중앙 기록보관소",title:"기록보관소 세션을 시작합니다",lines:["공개 색인 무결성 확인","옴스크 행정 기록 연결","열람 권한 및 언어 설정 적용","중앙 기록보관소 접속 완료"],bottom:"접속 노드",ready:"OMSК / CENTRAL ARCHIVE"},
+  ko:{top:"서시베리아 임시정부 · 중앙 기록보관소",title:"기록보관소 세션을 시작합니다",lines:["공개 색인 무결성 확인","옴스크 행정 기록 연결","열람 권한 및 언어 설정 적용","중앙 기록보관소 접속 완료"],bottom:"접속 노드",ready:"OMSK / CENTRAL ARCHIVE"},
   en:{top:"WEST SIBERIAN PROVISIONAL AUTHORITY · CENTRAL ARCHIVE",title:"Establishing archive session",lines:["Verifying public index integrity","Connecting Omsk administrative records","Applying access and language profile","Central archive session established"],bottom:"ACCESS NODE",ready:"OMSK / CENTRAL ARCHIVE"},
   ja:{top:"西シベリア暫定政府 · 中央記録保管所",title:"アーカイブ・セッションを開始",lines:["公開索引の整合性を確認","オムスク行政記録に接続","閲覧権限と言語設定を適用","中央記録保管所への接続完了"],bottom:"接続ノード",ready:"OMSK / CENTRAL ARCHIVE"}
  };
