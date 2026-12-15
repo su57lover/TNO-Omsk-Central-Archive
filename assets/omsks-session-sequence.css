@@ -1,21 +1,12 @@
-/* NUMBERED-inspired loading choreography, integrated into the existing archive loader.
-   This styles the existing dialog instead of creating a second overlay. */
+/* NUMBERED-inspired loading choreography, integrated into the existing archive loader. */
 .boot.opening .file-loading{
  border-color:rgba(190,65,72,.82);
  background:linear-gradient(145deg,rgba(18,17,18,.985),rgba(5,10,12,.985));
  box-shadow:0 0 0 1px rgba(190,65,72,.16),0 22px 80px rgba(0,0,0,.72),inset 0 0 34px rgba(190,65,72,.055);
  animation:omsksLoaderArrive .48s cubic-bezier(.16,.72,.2,1) both;
 }
-.boot.opening .file-loading:before{
- content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
- background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(220,205,174,.035) 4px);
- opacity:.8;
-}
-.boot.opening .file-loading:after{
- content:"";position:absolute;left:-45%;top:0;bottom:0;width:28%;pointer-events:none;
- background:linear-gradient(90deg,transparent,rgba(199,164,112,.12),rgba(190,72,78,.07),transparent);
- transform:skewX(-16deg);animation:omsksLoaderSweep 1.5s .12s ease-out both;
-}
+.boot.opening .file-loading:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(220,205,174,.035) 4px);opacity:.8}
+.boot.opening .file-loading:after{content:"";position:absolute;left:-45%;top:0;bottom:0;width:28%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(199,164,112,.12),rgba(190,72,78,.07),transparent);transform:skewX(-16deg);animation:omsksLoaderSweep 1.5s .12s ease-out both}
 .boot.opening .loading-title,.boot.opening .loading-subtitle,.boot.opening .loading-track,.boot.opening .loading-percent{position:relative;z-index:1}
 .boot.opening .loading-title{animation:omsksLoaderText .38s .08s both}
 .boot.opening .loading-subtitle{animation:omsksLoaderText .38s .22s both}
@@ -26,7 +17,4 @@
 @keyframes omsksLoaderText{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes omsksLoaderSweep{0%{left:-45%;opacity:0}18%{opacity:1}100%{left:125%;opacity:0}}
 @media(max-width:620px){.boot.opening .file-loading{width:min(390px,calc(100% - 28px));padding:21px 18px}}
-@media(prefers-reduced-motion:reduce){
- .boot.opening .file-loading,.boot.opening .loading-title,.boot.opening .loading-subtitle,.boot.opening .file-loading:after{animation:none!important;filter:none!important}
- .boot.opening .file-loading{opacity:1;transform:translate(-50%,-50%) scale(1)}
-}
+@media(prefers-reduced-motion:reduce){.boot.opening .file-loading,.boot.opening .loading-title,.boot.opening .loading-subtitle,.boot.opening .file-loading:after{animation:none!important;filter:none!important}.boot.opening .file-loading{opacity:1;transform:translate(-50%,-50%) scale(1)}}
