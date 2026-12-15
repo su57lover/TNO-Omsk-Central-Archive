@@ -2069,7 +2069,7 @@ window.archiveDocuments=archiveDocuments;
  function syncNewsLabels(){document.querySelectorAll("#news .news").forEach(article=>{const heading=article.querySelector("b"),headline=heading?heading.textContent.trim():"";const l=currentLang();article.setAttribute("aria-label",(l==="en"?"Open newspaper article: ":l==="ja"?"新聞記事を開く: ":"신문 기사 열기: ")+headline);});}
  syncNewsLabels();
  window.refreshArchiveDocumentLanguage=()=>{renderPersonalIndex();syncNewsLabels();if(!modal.hidden){if(activeKind==="newspaper"&&activePublication)renderPublication(activePublication);else if(activeId){render(activeId);syncFavoriteButton();}}};
- window.openArchiveDocument=(id)=>open(id,null);
+ window.openArchiveDocument=(id,trigger)=>open(id,trigger||document.activeElement);
 })();
 </script>
 <script id="archive-language-preference">
