@@ -91,10 +91,12 @@
    const focus=1-Math.abs(distance);
    scene.style.setProperty("--oa-v2-progress",progress.toFixed(4));
    scene.style.setProperty("--oa-v2-focus",focus.toFixed(4));
-   scene.style.setProperty("--oa-v2-wash-opacity",(0.025+focus*0.075).toFixed(4));
+   scene.style.setProperty("--oa-v2-wash-opacity",(0.035+focus*0.105).toFixed(4));
    scene.style.setProperty("--oa-v2-distance",distance.toFixed(4));
    scene.style.setProperty("--oa-v2-offset",(-distance*9).toFixed(2)+"px");
    scene.style.setProperty("--oa-v2-wash-shift",(-distance*18).toFixed(2)+"px");
+   const heading=scene.querySelector(".oa-v2-heading");
+   if(heading)heading.style.setProperty("--oa-v2-heading-shift",(-distance*12).toFixed(2)+"px");
    const map=scene.querySelector(".territory-map-figure");
    if(map)map.style.setProperty("--oa-v2-map-shift",(-distance*9).toFixed(2)+"px");
    if(rect.top<=probe)active=scene;
