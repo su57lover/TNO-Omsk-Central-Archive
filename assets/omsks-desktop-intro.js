@@ -128,7 +128,7 @@
    const icon=document.createElement("span");icon.className="file-document-icon";icon.textContent=item.icon;
    const title=document.createElement("span");const bold=document.createElement("b");bold.textContent=item.name;const small=document.createElement("small");small.textContent=item.note;title.append(bold,small);name.append(icon,title);
    const type=document.createElement("span");type.textContent=item.type;const size=document.createElement("span");size.textContent=item.size||"—";const date=document.createElement("span");date.textContent=item.date;
-   row.append(name,type,size,date);row.addEventListener("click",()=>select(raw,row));row.addEventListener("dblclick",()=>{select(raw,row);openSelected();});row.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();select(raw,row);openSelected();}});
+   row.append(name,type,size,date);row.addEventListener("click",()=>select(raw,row));row.addEventListener("dblclick",()=>{select(raw,row);open.click();});row.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();select(raw,row);open.click();}});
    list.appendChild(row);
   });
   if(selected){const selectedRow=list.querySelector('[data-filename="'+CSS.escape(selected.name)+'"]');if(selectedRow){selectedRow.classList.add("selected");selectedRow.setAttribute("aria-pressed","true");}preview(localize(selected));if(footer)footer.textContent=entries.length+" "+t().objects+" · 1 "+t().selected+" · "+location();}
@@ -157,7 +157,7 @@
   else if(action==="up"&&folders.length)setPath(folders.slice(0,-1));
   else if(action==="refresh"){render();}
  }));
- open.addEventListener("click",openSelected);if(guideOpen)guideOpen.addEventListener("click",openSelected);
+ open.addEventListener("click",openSelected);if(guideOpen)guideOpen.addEventListener("click",()=>open.click());
  if(skip)skip.addEventListener("click",()=>{if(done)return;busy=true;boot.classList.add("skip-opening");window.setTimeout(finish,260);});
  document.addEventListener("keydown",e=>{if(done)return;if(e.key==="Escape"){e.preventDefault();if(skip)skip.click();}else if(e.key==="Enter"&&e.target===document.body){e.preventDefault();openSelected();}});
  const observer=new MutationObserver(()=>{applyLocale();});
