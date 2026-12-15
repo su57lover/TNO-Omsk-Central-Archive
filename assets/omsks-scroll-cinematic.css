@@ -198,3 +198,17 @@ body[data-oa-chapter="archive"]{--oa-v2-accent:#d0b67d}
  .oa-v2-scene .oa-v2-heading{transition:none!important;translate:none!important}
  .oa-v2-scene>.oa-v2-scene-wash:after{display:none!important}
 }
+
+/* Readability guard: chapter reveals should animate the entrance, never obscure the record. */
+@keyframes oaViewReveal{
+ from{opacity:.64;transform:translate3d(0,16px,0) scale(.998);filter:blur(1.1px)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+.motion-item:not(.is-visible){
+ opacity:.64!important;transform:translate3d(0,12px,0)!important;
+ filter:blur(.8px)!important;
+}
+.motion-item.is-visible{opacity:1!important;transform:none!important;filter:none!important}
+@media(prefers-reduced-motion:reduce){
+ .motion-item:not(.is-visible),.motion-item.is-visible{opacity:1!important;transform:none!important;filter:none!important}
+}
