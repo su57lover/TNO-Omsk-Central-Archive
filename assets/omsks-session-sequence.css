@@ -1,0 +1,52 @@
+/* TNO Omsk — staged archive handoff, inspired by NUMBERED's timed reveal language */
+#omsks-session-sequence{
+ position:absolute;inset:0;z-index:8;display:grid;place-items:center;
+ padding:clamp(18px,4vw,38px);background:rgba(2,5,7,.94);
+ opacity:0;visibility:hidden;pointer-events:none;
+ transition:opacity .24s ease,visibility .24s ease;
+}
+.boot.opening #omsks-session-sequence{opacity:1;visibility:visible}
+.boot.done #omsks-session-sequence{opacity:0;visibility:hidden}
+.omsks-session-panel{
+ width:min(100%,560px);padding:clamp(20px,4vw,34px);
+ border:1px solid rgba(190,65,72,.72);
+ background:linear-gradient(145deg,rgba(22,19,19,.98),rgba(5,9,11,.98));
+ box-shadow:0 0 0 4px rgba(190,65,72,.055),0 22px 70px rgba(0,0,0,.6),inset 0 0 38px rgba(190,65,72,.045);
+ text-align:left;position:relative;overflow:hidden;
+}
+.omsks-session-panel:before{content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(220,205,174,.035) 4px);
+}
+.omsks-session-top,.omsks-session-bottom{position:relative;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ color:#b69a63;font:10px/1.5 var(--pixel-font,monospace);letter-spacing:.12em}
+.omsks-session-title{position:relative;margin:22px 0 18px;color:#eee3cf;font:700 clamp(18px,3vw,25px)/1.35 var(--pixel-font,monospace);letter-spacing:.04em}
+.omsks-session-lines{position:relative;display:grid;gap:11px;margin:0;padding:0;list-style:none}
+.omsks-session-lines li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;
+ color:#a7b8b5;font:11px/1.6 var(--pixel-font,monospace);opacity:0;transform:translateX(-8px)}
+.omsks-session-lines li:before{content:"›";color:#c34b52;font-size:16px}
+.omsks-session-lines li:after{content:"WAIT";color:#697d7d;font-size:9px;letter-spacing:.1em}
+.omsks-session-lines li:nth-child(1){animation:omsksSessionLine .3s .08s ease forwards}
+.omsks-session-lines li:nth-child(2){animation:omsksSessionLine .3s .43s ease forwards}
+.omsks-session-lines li:nth-child(3){animation:omsksSessionLine .3s .78s ease forwards}
+.omsks-session-lines li:nth-child(4){animation:omsksSessionLine .3s 1.13s ease forwards}
+.omsks-session-lines li:nth-child(1):after{content:"OK"}
+.omsks-session-lines li:nth-child(2):after{content:"OK"}
+.omsks-session-lines li:nth-child(3):after{content:"OK"}
+.omsks-session-lines li:nth-child(4):after{content:"READY";color:#d1b477}
+.omsks-session-meter{position:relative;height:3px;margin:22px 0 12px;background:#263033;overflow:hidden}
+.omsks-session-meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,#8d2631,#c6a76a,#62c7bd);box-shadow:0 0 10px rgba(198,167,106,.4)}
+.boot.opening .omsks-session-meter i{animation:omsksSessionLoad 1.72s cubic-bezier(.2,.7,.2,1) forwards}
+.omsks-session-bottom{color:#758a89;font-size:9px}
+.omsks-session-bottom b{color:#d1b477;font-weight:500}
+@keyframes omsksSessionLine{to{opacity:1;transform:none}}
+@keyframes omsksSessionLoad{to{width:100%}}
+@media(max-width:520px){
+ #omsks-session-sequence{padding:12px}
+ .omsks-session-panel{padding:20px 16px}
+ .omsks-session-lines li{font-size:10px;grid-template-columns:17px minmax(0,1fr) auto}
+}
+@media(prefers-reduced-motion:reduce){
+ #omsks-session-sequence,.omsks-session-lines li,.omsks-session-meter i{transition:none!important;animation:none!important}
+ .boot.opening .omsks-session-lines li{opacity:1;transform:none}
+ .boot.opening .omsks-session-meter i{width:100%}
+}
