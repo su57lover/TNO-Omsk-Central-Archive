@@ -934,6 +934,7 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
   <link rel="stylesheet" href="assets/omsks-desktop-intro.css?v=20261215-5">
   <link rel="stylesheet" href="assets/omsks-scroll-cinematic.css?v=20261215-7">
   <link rel="stylesheet" href="assets/omsks-numbered-motion.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/omsks-archive-experience.css?v=20261215-1">
   <meta name="color-scheme" content="dark">
 </head>
 <body>
@@ -1042,6 +1043,53 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
     <div class="registry-foot"><span>NETWORK NODE: OMSK-01</span><span>STATUS: <b data-i18n="networkOnline">정상</b></span></div>
    </article>
   </div>
+  <section class="oa-home-dossier" id="dailyDesk" aria-label="Daily administration summary">
+   <div class="oa-dossier-heading">
+    <div><span class="kicker" data-oa-copy="kicker">DAILY ADMINISTRATION / 1964.11.30</span><h2 data-oa-copy="title">도시가 멈추지 않도록</h2><p data-oa-copy="intro">중앙 기록망에 접수된 공개 행정 요약과 지역별 전달 사항입니다. 아래 지표는 세계관 연출을 위한 가상 기록값입니다.</p></div>
+    <span class="oa-dossier-seal" data-oa-copy="seal">공개 요약본</span>
+   </div>
+   <div class="oa-dossier-grid">
+    <article class="oa-desk-panel">
+     <div class="oa-desk-panel-head"><span data-oa-copy="briefHead">일일 상황 보고 / OMSK-01</span><span class="oa-led" data-oa-copy="updated">최종 접수 06:00</span></div>
+     <div class="oa-desk-tabs" role="tablist" aria-label="Daily reports">
+      <button type="button" data-oa-desk-tab="transport" role="tab" aria-selected="true">수송</button>
+      <button type="button" data-oa-desk-tab="industry" role="tab" aria-selected="false" tabindex="-1">산업</button>
+      <button type="button" data-oa-desk-tab="civilian" role="tab" aria-selected="false" tabindex="-1">시민 생활</button>
+     </div>
+     <span class="oa-brief-label" id="oaBriefCode">TRN-044 / PUBLIC NOTICE</span>
+     <strong class="oa-brief-title" id="oaBriefTitle">철도 수송표 일부 조정</strong>
+     <p class="oa-brief-body" id="oaBriefBody">이실쿨 방면 화물 편성의 연결 시간이 변경되었습니다. 민간 승객은 각 역의 게시 공고를 확인하고, 공공 운송은 개정된 시간표에 따릅니다.</p>
+     <span class="oa-brief-state" id="oaBriefState">수송 상황: 조정 중</span>
+     <div class="oa-desk-metrics" id="oaBriefMetrics"><span>철도 운행표</span><span>지역 공지</span><span>일일 접수</span></div>
+    </article>
+    <article class="oa-desk-panel">
+     <div class="oa-desk-panel-head"><span data-oa-copy="supplyHead">공공 물자 등록부</span><span data-oa-copy="supplyMeta">가상 행정 지표 / 공개 열람용</span></div>
+     <div id="oaSupplyLabels">
+      <div class="oa-supply-row"><span class="oa-supply-label">난방 연료 배정</span><span class="oa-supply-state">관리 중</span><div class="oa-supply-track"><i style="--oa-level:78%"></i></div></div>
+      <div class="oa-supply-row"><span class="oa-supply-label">생활필수품 공급</span><span class="oa-supply-state">배급 조정</span><div class="oa-supply-track"><i style="--oa-level:61%"></i></div></div>
+      <div class="oa-supply-row"><span class="oa-supply-label">산업 설비 정비</span><span class="oa-supply-state">점검 진행</span><div class="oa-supply-track"><i style="--oa-level:69%"></i></div></div>
+     </div>
+     <div class="oa-supply-note" data-oa-copy="supplyNote">표시 막대는 실제 통계가 아닌 팬메이드 설정용 지표입니다.</div>
+    </article>
+   </div>
+   <div class="oa-route-module">
+    <div class="oa-route-head"><strong data-oa-copy="routeTitle">서시베리아 행정 연결망</strong><small data-oa-copy="routeMeta">지역 기록으로 이동</small></div>
+    <div class="oa-route-track" id="oaRouteStops">
+     <button class="oa-route-stop" type="button" data-oa-route-target="cityRecordOmsk"><b>옴스크</b><small>중앙 행정</small></button>
+     <button class="oa-route-stop" type="button" data-oa-route-target="cityRecordIndustry"><b>칼라친스크</b><small>산업 구역</small></button>
+     <button class="oa-route-stop" type="button" data-oa-route-target="cityRecordRail"><b>이실쿨</b><small>수송 회랑</small></button>
+     <button class="oa-route-stop" type="button" data-oa-route-target="cityRecordResidential"><b>타라</b><small>주거 지역</small></button>
+    </div>
+   </div>
+   <div class="oa-activity-module">
+    <div class="oa-activity-head"><strong data-oa-copy="activityTitle">일일 접수 기록</strong><span data-oa-copy="activityMeta">1964.11.30 / 발췌</span></div>
+    <div class="oa-activity-list" id="oaActivityEntries">
+     <article class="oa-activity-entry"><time>06:10</time><b>중앙 등록부 갱신</b><p>공개 문서 색인과 부서별 접수 번호가 정리되었습니다.</p></article>
+     <article class="oa-activity-entry"><time>08:35</time><b>지역 사무소 회람</b><p>주거 및 공공시설 관련 안내가 각 구역에 전달되었습니다.</p></article>
+     <article class="oa-activity-entry"><time>11:20</time><b>수송국 정기 보고</b><p>철도 운행 변경 사항이 중앙 기록망에 반영되었습니다.</p></article>
+    </div>
+   </div>
+  </section>
   <div class="home-featured-records">
    <div class="home-featured-heading"><span data-i18n="featuredRecordsTitle">대표 기록 열람</span><small>SELECTED PUBLIC RECORDS / 1960s</small></div>
    <div class="home-featured-grid">
@@ -2431,5 +2479,6 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
   <script src="assets/omsks-desktop-intro.js?v=20261215-5" defer></script>
   <script src="assets/omsks-scroll-cinematic.js?v=20261215-5" defer></script>
   <script src="assets/omsks-numbered-motion.js?v=20261215-1" defer></script>
+  <script src="assets/omsks-archive-experience.js?v=20261215-1" defer></script>
 </body>
 </html>
