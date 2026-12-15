@@ -87,7 +87,10 @@
  const location=()=>"C:\\"+folders.join("\\");
  function localize(item){
   const entry=t().items[item.name]||null;
-  const defaults=item.kind==="folder"?[t().folder,item.name.replaceAll("_"," ")] : item.kind==="record"?[t().record,item.note||item.name] : [item.name.endsWith(".html")?(root.lang==="ko"?"HTML 문서":root.lang==="ja"?"HTML文書":"HTML Document"):(root.lang==="ko"?"텍스트 문서":root.lang==="ja"?"テキスト文書":"Text Document"),item.name];
+  const language=["ko","en","ja"].includes(root.lang)?root.lang:"ko";
+  const documentRecord=item.kind==="record"&&item.docId&&window.archiveDocuments
+   ?((window.archiveDocuments[language]&&window.archiveDocuments[language][item.docId])||(window.archiveDocuments.ko&&window.archiveDocuments.ko[item.docId])):null;
+  const defaults=item.kind==="folder"?[t().folder,item.name.replaceAll("_"," ")] : item.kind==="record"?[t().record,documentRecord?documentRecord[1]:(item.note||item.name)] : [item.name.endsWith(".html")?(root.lang==="ko"?"HTML 문서":root.lang==="ja"?"HTML文書":"HTML Document"):(root.lang==="ko"?"텍스트 문서":root.lang==="ja"?"テキスト文書":"Text Document"),item.name];
   return {...item,type:entry?entry[0]:defaults[0],note:entry?entry[1]:defaults[1]};
  }
  function setText(selector,value){const el=document.querySelector(selector);if(el)el.textContent=value;}
@@ -124,8 +127,10 @@
   const tree=document.querySelectorAll(".explorer-sidebar .tree-item");
   if(tree[0])tree[0].lastChild.nodeValue=" "+(root.lang==="en"?"Workstation":root.lang==="ja"?"ワークステーション":"워크스테이션");
   if(tree[1])tree[1].lastChild.nodeValue=" "+(root.lang==="en"?"Local Disk (C:)":root.lang==="ja"?"ローカルディスク (C:)":"로컬 디스크 (C:)");
-  if(tree[7])tree[7].lastChild.nodeValue=" "+w.recent;
-  if(tree[8])tree[8].lastChild.nodeValue=" "+w.starred;
+  const recentNode=document.querySelector('[data-explorer-view="recent"]');
+  const starredNode=document.querySelector('[data-explorer-view="starred"]');
+  if(recentNode)recentNode.lastChild.nodeValue=" "+w.recent;
+  if(starredNode)starredNode.lastChild.nodeValue=" "+w.starred;
   document.querySelectorAll(".file-area-heading span").forEach((el,i)=>{if(w.columns[i])el.textContent=w.columns[i];});
   setText(".explorer-preview .preview-heading",w.details);
   const dts=document.querySelectorAll(".explorer-preview dt");[w.location,w.itemType,w.access,w.statusLabel].forEach((v,i)=>{if(dts[i])dts[i].textContent=v;});
@@ -133,6 +138,9 @@
   const statusParts=document.querySelectorAll(".explorer-statusbar span");if(statusParts[1])statusParts[1].textContent=w.read;
   const notice=document.querySelector(".notice-heading span:first-child");if(notice)notice.textContent=w.security;
   if(skip)skip.textContent=w.skip;
+  const restoreCopy=document.getElementById("explorerRestoreCopy"),restoreButton=document.getElementById("explorerRestoreButton");
+  if(restoreCopy)restoreCopy.textContent=root.lang==="en"?"The Explorer window is closed.":root.lang==="ja"?"エクスプローラーは閉じています。":"탐색기 창이 닫혔습니다.";
+  if(restoreButton)restoreButton.textContent=root.lang==="en"?"RESTORE WINDOW":root.lang==="ja"?"ウィンドウを復元":"창 다시 열기";
   setText(".loading-title",w.loading);setText(".loading-subtitle",w.verifyLine);
   setTail(".taskbar-start",w.start);setTail(".taskbar-running",w.running);setText(".taskbar-clock span",w.localSystem);
   if(!busy&&!done)preview(selected?localize(selected):null);
@@ -144,7 +152,12 @@
   folders.forEach((part,index)=>{const sep=document.createElement("span");sep.textContent="›";pathBar.appendChild(sep);const button=document.createElement("button");button.type="button";button.textContent=part;button.addEventListener("click",()=>setPath(folders.slice(0,index+1)));pathBar.appendChild(button);});
  }
  function renderTree(){
-  document.querySelectorAll("[data-tree]").forEach(node=>{const active=folders.includes(node.dataset.tree);node.classList.toggle("current",active);const mark=node.querySelector("span");if(mark)mark.textContent=active?"▾":"▸";});
+  document.querySelectorAll("[data-tree]").forEach(node=>{
+   const destination=treePaths[node.dataset.tree];
+   const active=destination?destination.join("/")===folders.join("/"):folders.includes(node.dataset.tree);
+   node.classList.toggle("current",active);
+   const mark=node.querySelector("span");if(mark)mark.textContent=active?"▾":"▸";
+  });
  }
  function preview(item){
   const icon=document.getElementById("previewIcon"),name=document.getElementById("previewName"),type=document.getElementById("previewType"),loc=document.getElementById("previewLocation"),kind=document.getElementById("previewKind"),access=document.getElementById("previewAccess"),status=document.getElementById("previewStatus");
@@ -227,9 +240,10 @@
  let restoreNotice=document.getElementById("explorerRestoreNotice");
  if(!restoreNotice&&explorerWindow){
   restoreNotice=document.createElement("div");restoreNotice.id="explorerRestoreNotice";restoreNotice.className="explorer-restore-notice";restoreNotice.hidden=true;
-  const label=root.lang==="en"?"The Explorer window is closed.":root.lang==="ja"?"エクスプローラーは閉じています。":"탐색기 창이 닫혔습니다.";
-  const restore=document.createElement("button");restore.type="button";restore.textContent=root.lang==="en"?"RESTORE WINDOW":root.lang==="ja"?"ウィンドウを復元":"창 다시 열기";
-  restore.addEventListener("click",restoreExplorer);restoreNotice.append(document.createTextNode(label+" "),restore);explorerWindow.parentElement.appendChild(restoreNotice);
+  const label=document.createElement("span");label.id="explorerRestoreCopy";
+  const restore=document.createElement("button");restore.type="button";restore.id="explorerRestoreButton";
+  restore.addEventListener("click",restoreExplorer);restoreNotice.append(label,restore);explorerWindow.parentElement.appendChild(restoreNotice);
+  if(typeof applyLocale==="function")applyLocale();
  }
  document.querySelectorAll("[data-window-action]").forEach(button=>button.addEventListener("click",()=>{
   if(!explorerWindow)return;
@@ -239,7 +253,12 @@
   else if(action==="restore")explorerWindow.classList.remove("is-maximized");
   else if(action==="close"){explorerWindow.classList.add("is-closed");explorerWindow.hidden=true;if(restoreNotice)restoreNotice.hidden=false;}
  }));
- document.querySelectorAll("[data-tree-root]").forEach(node=>node.addEventListener("click",()=>setPath([])));
+ document.querySelectorAll("[data-tree-root]").forEach(node=>{
+  node.setAttribute("role","button");node.tabIndex=0;
+  const reset=()=>setPath([]);
+  node.addEventListener("click",reset);
+  node.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();reset();}});
+ });
  
  document.querySelectorAll("[data-explorer-action]").forEach(button=>button.addEventListener("click",()=>{
   const action=button.dataset.explorerAction;
