@@ -212,3 +212,21 @@ body[data-oa-chapter="archive"]{--oa-v2-accent:#d0b67d}
 @media(prefers-reduced-motion:reduce){
  .motion-item:not(.is-visible),.motion-item.is-visible{opacity:1!important;transform:none!important;filter:none!important}
 }
+
+/* FINAL READABILITY FIX — preserve movement, remove opacity and blur from all archive text. */
+.motion-item,
+.motion-item:not(.is-visible),
+.motion-item.is-visible,
+.omsks-view-reveal{
+ opacity:1!important;
+ filter:none!important;
+ visibility:visible!important;
+}
+@keyframes oaViewReveal{
+ from{opacity:1;transform:translate3d(0,16px,0) scale(.998);filter:none}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:none}
+}
+@keyframes archiveItemIn{
+ from{opacity:1;transform:translate3d(0,14px,0);filter:none}
+ to{opacity:1;transform:translate3d(0,0,0);filter:none}
+}
