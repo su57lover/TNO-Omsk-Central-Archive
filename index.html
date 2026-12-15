@@ -931,8 +931,8 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
 @media(max-width:620px){.org-branches,.ledger-table,.civilian-service-grid{grid-template-columns:1fr}.org-root{margin-bottom:16px}.org-root:after{display:none}.ledger-table>div{grid-template-columns:1fr}.ledger-table b{text-align:left}.civilian-service-actions .record-open-button{width:100%}}
 </style>
   <link rel="stylesheet" href="assets/omsks-overhaul.css">
-  <link rel="stylesheet" href="assets/omsks-desktop-intro.css">
-  <link rel="stylesheet" href="assets/omsks-scroll-cinematic.css">
+  <link rel="stylesheet" href="assets/omsks-desktop-intro.css?v=20261215-4">
+  <link rel="stylesheet" href="assets/omsks-scroll-cinematic.css?v=20261215-4">
   <meta name="color-scheme" content="dark">
 </head>
 <body>
@@ -949,10 +949,10 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
    <section class="explorer-window" id="explorerWindow" aria-label="File Explorer">
     <div class="explorer-titlebar"><div class="explorer-title"><span class="explorer-title-icon">▣</span><span>File Explorer — Central Records</span></div><div class="window-controls"><span>−</span><span>□</span><span>×</span></div></div>
     <div class="explorer-menubar"><span>File</span><span>Edit</span><span>View</span><span>Tools</span><span>Help</span><span class="explorer-menubar-right">ARCHIVE WORKSTATION / BUILD 1964.11</span></div>
-    <div class="explorer-toolbar"><span class="toolbar-arrow">←</span><span class="toolbar-arrow muted">→</span><span class="toolbar-arrow">↑</span><span class="toolbar-divider"></span><span class="path-label">Address</span><div class="explorer-path" id="explorerPath"><span>▣</span> C:\  &gt; WEST_SIBERIA</div><span class="toolbar-go">GO</span></div>
+    <div class="explorer-toolbar"><button type="button" class="toolbar-arrow" data-explorer-action="back" aria-label="이전 폴더" disabled>←</button><button type="button" class="toolbar-arrow muted" data-explorer-action="forward" aria-label="다음 폴더" disabled>→</button><button type="button" class="toolbar-arrow" data-explorer-action="up" aria-label="상위 폴더">↑</button><span class="toolbar-divider"></span><span class="path-label">Address</span><div class="explorer-path" id="explorerPath"><span>▣</span> C:\  &gt; WEST_SIBERIA</div><button type="button" class="toolbar-go" data-explorer-action="refresh">GO</button></div>
     <div class="explorer-body">
      <aside class="explorer-sidebar"><div class="sidebar-heading">FOLDERS</div><div class="tree-item"><span>▾</span> Workstation</div><div class="tree-item indent"><span>▾</span> Local Disk (C:)</div><div class="tree-item indent2" data-tree="WEST_SIBERIA"><span>▾</span> WEST_SIBERIA</div><div class="tree-item indent3" data-tree="OMSK"><span>▸</span> OMSK</div><div class="tree-item indent4" data-tree="CENTRAL_ARCHIVE"><span>▸</span> CENTRAL_ARCHIVE</div><div class="tree-item indent4"><span>▸</span> PUBLIC_RECORDS</div><div class="tree-item indent4"><span>▸</span> ADMINISTRATION</div><div class="sidebar-rule"></div><div class="sidebar-heading">SYSTEM LOCATIONS</div><div class="tree-item"><span>▣</span> Recent Files</div><div class="tree-item"><span>☆</span> Starred</div></aside>
-     <section class="explorer-file-area"><div class="file-area-heading"><span>NAME</span><span>TYPE</span><span>SIZE</span><span>DATE MODIFIED</span></div>
+     <section class="explorer-file-area"><div class="explorer-guide" role="note"><span class="explorer-guide-step">01</span><div class="explorer-guide-copy"><strong id="explorerGuideTitle">중앙 기록보관소 접속 준비 완료</strong><small id="explorerGuideCopy">중앙 공개 색인이 미리 선택되어 있습니다. 아래 열기 버튼을 누르면 기록보관소가 시작됩니다.</small><b id="explorerGuideAction">파일 선택 → 기록보관소 열기</b></div><button type="button" class="explorer-guide-open" id="explorerGuideOpen" disabled>중앙 기록보관소 열기 ↗</button></div><div class="file-area-heading"><span>NAME</span><span>TYPE</span><span>SIZE</span><span>DATE MODIFIED</span></div>
       <div class="explorer-file-list" id="explorerFileList" aria-live="polite"></div>
       <div class="file-area-footer" id="fileAreaFooter">SELECT A FOLDER TO CONTINUE · LOCAL DISK C:</div>
      </section>
@@ -2351,7 +2351,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
  const originalShow=window.showPage;
  if(typeof originalShow==="function"){window.showPage=function(page){originalShow(page);signalOnChapterChange();};}
  /* Observe every chapter from the start: section changes must not leave passed titles invisible. */
- const revealTargets=document.querySelectorAll(".page-title,.panel,.command-panel,.stat,.event,.card,.city-record,.archive-item,.news,.portrait-card");
+ const revealTargets=Array.from(document.querySelectorAll(".page-title,.panel,.command-panel,.stat,.event,.card,.city-record,.archive-item,.news,.portrait-card")).filter(element=>!element.matches(".command-roster"));
  const supportsViewTimeline=!!(window.CSS&&CSS.supports&&CSS.supports("animation-timeline:view()")&&CSS.supports("animation-range:entry 0% cover 30%"));
  let continuousReveal=null;
  if(!reduce&&!supportsViewTimeline&&"IntersectionObserver" in window){
@@ -2427,7 +2427,7 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
 })();
 </script>
   <script src="assets/omsks-overhaul.js" defer></script>
-  <script src="assets/omsks-desktop-intro.js" defer></script>
-  <script src="assets/omsks-scroll-cinematic.js" defer></script>
+  <script src="assets/omsks-desktop-intro.js?v=20261215-4" defer></script>
+  <script src="assets/omsks-scroll-cinematic.js?v=20261215-4" defer></script>
 </body>
 </html>
