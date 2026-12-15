@@ -113,6 +113,12 @@
   setText(".desktop-icon:nth-child(2) > span:last-child",w.desktop[1]);
   setText(".desktop-icon:nth-child(3) > span:last-child",w.desktop[2]);
   setText(".desktop-icon:nth-child(4) > span:last-child",w.desktop[3]);
+  document.querySelectorAll("[data-desktop-action]").forEach((button,index)=>button.setAttribute("aria-label",w.desktop[index]||""));
+  const windowLabels=root.lang==="en"?["Minimize window","Maximize or restore window","Close window"]:root.lang==="ja"?["ウィンドウを最小化","ウィンドウを最大化または復元","ウィンドウを閉じる"]:["창 최소화","창 최대화 또는 복원","창 닫기"];
+  document.querySelectorAll("[data-window-action]").forEach(button=>{
+   const index=["minimize","maximize","close"].indexOf(button.dataset.windowAction);
+   if(index>=0)button.setAttribute("aria-label",windowLabels[index]);
+  });
   const win=document.getElementById("explorerWindow");if(win)win.setAttribute("aria-label",w.window);
   const shell=document.getElementById("desktopShell");if(shell)shell.setAttribute("aria-label",w.top);
   const icons=document.querySelector(".desktop-icons");if(icons)icons.setAttribute("aria-label",root.lang==="ko"?"바탕화면 바로가기":root.lang==="ja"?"デスクトップのショートカット":"Desktop shortcuts");
@@ -284,7 +290,7 @@
     if(explorerWindowForMenus){explorerWindowForMenus.hidden=false;explorerWindowForMenus.classList.remove("is-minimized","is-closed");}
     setPath(["WEST_SIBERIA","OMSK","CENTRAL_ARCHIVE"]);
    }else if(action==="help"){
-    if(explorerGuide){explorerGuide.hidden=!explorerGuide.hidden;if(!explorerGuide.hidden){const heading=document.getElementById("explorerGuideTitle");if(heading)heading.focus?.();}}
+    if(explorerGuide){explorerGuide.hidden=!explorerGuide.hidden;if(!explorerGuide.hidden){const guideButton=document.getElementById("explorerGuideOpen");if(guideButton)guideButton.focus();}}
    }
   });
  });
