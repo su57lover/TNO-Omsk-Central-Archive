@@ -435,3 +435,13 @@ body:after{opacity:.045!important;background:repeating-linear-gradient(to bottom
 @media(prefers-reduced-motion:reduce){
  #boot .desktop-icon,#boot .desktop-taskbar button{transition:none!important}
 }
+@media(max-width:900px){
+ #boot .explorer-window.preview-visible .explorer-preview{
+  display:flex!important;flex-direction:column;position:relative;width:100%;
+  min-height:150px;border-left:0;border-top:1px solid #b7c4be;
+  padding:11px 12px;
+ }
+ #boot .explorer-window.preview-visible .explorer-body{display:block}
+ #boot .explorer-window.preview-visible .explorer-preview .boot-btn{display:block!important}
+ #boot .explorer-window.preview-visible .explorer-preview .master-audio-toggle{display:block!important}
+}
