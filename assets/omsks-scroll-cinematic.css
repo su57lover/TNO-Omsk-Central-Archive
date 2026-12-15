@@ -217,3 +217,66 @@ body[data-oa-chapter="archive"]{--oa-v2-accent:#d0b67d}
  from{opacity:1;transform:translate3d(0,14px,0);filter:none}
  to{opacity:1;transform:translate3d(0,0,0);filter:none}
 }
+
+
+/* NUMBERED-inspired cinematic scene transitions — Omsk adaptation.
+   Reuses the existing scene state; no extra overlays or scroll listeners. */
+.oa-v2-scene{
+ overflow:clip;
+}
+.oa-v2-scene>.oa-v2-scene-wash{
+ background:
+  radial-gradient(ellipse at 18% 12%,rgba(183,68,75,.13),transparent 58%),
+  linear-gradient(180deg,rgba(5,8,9,.18),transparent 48%,rgba(5,8,9,.22));
+}
+.oa-v2-scene>.oa-v2-scene-wash:after{
+ content:"";position:absolute;left:-22%;right:-22%;top:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(207,177,122,.62),rgba(183,68,75,.42),transparent);
+ opacity:calc(.12 + var(--oa-v2-focus,0)*.72);
+ transform:translate3d(calc(var(--oa-v2-distance,0)*-3%),0,0);
+ box-shadow:0 0 15px rgba(183,68,75,.18);
+}
+.oa-v2-scene-enter>.oa-v2-scene-wash{
+ animation:oaV2SceneArrival .95s cubic-bezier(.16,.72,.2,1) both;
+}
+.oa-v2-scene-enter>.oa-v2-scene-wash:after{
+ animation:oaV2SceneSignal 1.25s .12s cubic-bezier(.2,.7,.2,1) both;
+}
+.oa-v2-scene .oa-v2-heading{
+ transform:translate3d(0,var(--oa-v2-heading-shift,0px),0);
+}
+.oa-v2-scene-enter .oa-v2-heading{
+ animation:oaV2HeadingReveal .82s cubic-bezier(.16,.72,.2,1) both;
+}
+.oa-v2-scene .omsks-chapter-mark{
+ text-shadow:0 0 12px rgba(194,161,107,calc(var(--oa-v2-focus,0)*.16));
+}
+.oa-v2-scene .page-title:before{
+ content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+ background:linear-gradient(180deg,transparent,var(--oa-v2-accent),transparent);
+ opacity:calc(.12 + var(--oa-v2-focus,0)*.58);
+ pointer-events:none;
+}
+#home .hero>.oa-v2-lens{
+ background:
+  radial-gradient(ellipse 34% 42% at var(--oa-v2-pointer-x,55%) var(--oa-v2-pointer-y,40%),rgba(206,174,126,.15),transparent 72%),
+  linear-gradient(115deg,transparent 20%,rgba(190,65,72,.045) 48%,transparent 72%);
+}
+@keyframes oaV2SceneSignal{
+ 0%{opacity:0;transform:translate3d(-12%,0,0) scaleX(.55)}
+ 28%{opacity:.9}
+ 100%{opacity:0;transform:translate3d(12%,0,0) scaleX(1)}
+}
+@keyframes oaV2HeadingReveal{
+ 0%{opacity:.72;filter:blur(3px);clip-path:inset(0 0 18% 0);translate:0 13px}
+ 65%{opacity:1;filter:blur(0);clip-path:inset(0 0 0 0)}
+ 100%{translate:0 0}
+}
+@media(max-width:620px){
+ .oa-v2-scene-enter .oa-v2-heading{animation-duration:.62s}
+ .oa-v2-scene>.oa-v2-scene-wash:after{opacity:calc(.08 + var(--oa-v2-focus,0)*.45)}
+}
+@media(prefers-reduced-motion:reduce){
+ .oa-v2-scene-enter>.oa-v2-scene-wash:after{animation:none!important}
+ .oa-v2-scene-enter .oa-v2-heading{animation:none!important;filter:none!important;clip-path:none!important;translate:none!important}
+}
