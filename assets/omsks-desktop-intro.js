@@ -154,7 +154,9 @@
  function renderTree(){
   document.querySelectorAll("[data-tree]").forEach(node=>{
    const destination=treePaths[node.dataset.tree];
-   const active=destination?destination.join("/")===folders.join("/"):folders.includes(node.dataset.tree);
+   const currentPath=folders.join("/");
+   const destinationPath=destination&&destination.join("/");
+   const active=destination?currentPath===destinationPath||currentPath.startsWith(destinationPath+"/"):folders.includes(node.dataset.tree);
    node.classList.toggle("current",active);
    const mark=node.querySelector("span");if(mark)mark.textContent=active?"▾":"▸";
   });
