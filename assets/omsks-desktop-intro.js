@@ -189,7 +189,7 @@
    else{if(footer)footer.textContent=entries.length+" "+t().objects+" · "+t().noSelected+" · "+location();preview(null);}
   }
  }
- function openSelected(){if(!selected||busy||done)return;if(selected.kind==="folder"){navigate(selected.name);return;}if(selected.kind==="record"){if(typeof window.openArchiveDocument==="function"){window.openArchiveDocument(selected.docId);return;}launch();return;}launch();}
+ function openSelected(){if(!selected||busy||done)return;if(selected.kind==="folder"){navigate(selected.name);return;}if(selected.kind==="record"){if(typeof window.openArchiveDocument==="function"){const row=list.querySelector('[data-filename="'+CSS.escape(selected.name)+'"]');window.openArchiveDocument(selected.docId,row||open);return;}launch();return;}launch();}
  function finish(){if(done)return;done=true;cancelAnimationFrame(raf);boot.classList.remove("opening");boot.classList.add("done");document.body.classList.add("archive-entered");window.scrollTo({top:0,behavior:"instant"});}
  function updatePercent(now){if(!busy)return;const p=Math.min(100,Math.floor((now-started)/17.2));if(percent)percent.textContent=p+"%";if(p<100)raf=requestAnimationFrame(updatePercent);}
  function launch(){if(busy||done)return;busy=true;boot.classList.add("opening");open.disabled=true;open.textContent=t().busy;if(guideOpen){guideOpen.disabled=true;guideOpen.textContent=t().busy;}started=performance.now();raf=requestAnimationFrame(updatePercent);window.setTimeout(finish,1900);}
