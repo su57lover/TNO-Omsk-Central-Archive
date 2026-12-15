@@ -120,7 +120,7 @@
   setText("#explorerGuideTitle",w.guideTitle);setText("#explorerGuideCopy",w.guideCopy);setText("#explorerGuideAction",w.guideAction);
   const toolLabels={back:root.lang==="ko"?"이전 폴더":root.lang==="ja"?"前のフォルダー":"Back",forward:root.lang==="ko"?"다음 폴더":root.lang==="ja"?"次のフォルダー":"Forward",up:root.lang==="ko"?"상위 폴더":root.lang==="ja"?"上のフォルダー":"Up",refresh:root.lang==="ko"?"현재 폴더 새로고침":root.lang==="ja"?"現在のフォルダーを更新":"Refresh folder"};
   document.querySelectorAll("[data-explorer-action]").forEach(button=>button.setAttribute("aria-label",toolLabels[button.dataset.explorerAction]||""));
-  document.querySelectorAll(".explorer-menubar > span:not(.explorer-menubar-right)").forEach((el,i)=>{if(w.menus[i])el.textContent=w.menus[i];});
+  document.querySelectorAll("[data-explorer-menu]").forEach((el,i)=>{if(w.menus[i])el.textContent=w.menus[i];});
   setText(".explorer-menubar-right",w.build);setText(".path-label",w.address);setText(".toolbar-go",w.go);
   setText(".sidebar-heading",w.folders);
   const sideHeads=document.querySelectorAll(".explorer-sidebar .sidebar-heading");if(sideHeads[1])sideHeads[1].textContent=w.system;
@@ -252,6 +252,42 @@
   else if(action==="maximize")explorerWindow.classList.toggle("is-maximized");
   else if(action==="restore")explorerWindow.classList.remove("is-maximized");
   else if(action==="close"){explorerWindow.classList.add("is-closed");explorerWindow.hidden=true;if(restoreNotice)restoreNotice.hidden=false;}
+ }));
+ /* Explorer menu commands have visible, useful outcomes. */
+ const explorerMenus=document.querySelectorAll("[data-explorer-menu]");
+ const explorerGuide=document.querySelector(".explorer-guide");
+ const explorerPreview=document.querySelector(".explorer-preview");
+ const explorerWindowForMenus=document.getElementById("explorerWindow");
+ explorerMenus.forEach(button=>{
+  button.addEventListener("click",async()=>{
+   const action=button.dataset.explorerMenu;
+   if(action==="file"){openSelected();return;}
+   if(action==="edit"){
+    const value=location();
+    let copied=false;
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);copied=true;}}catch(error){}
+    if(!copied){
+     const area=document.createElement("textarea");area.value=value;area.setAttribute("readonly","");area.style.position="fixed";area.style.opacity="0";
+     document.body.appendChild(area);area.select();try{copied=document.execCommand("copy");}catch(error){}area.remove();
+    }
+    if(footer)footer.textContent=copied?(root.lang==="en"?"PATH COPIED: ":root.lang==="ja"?"パスをコピー: ":"경로 복사됨: ")+value:(root.lang==="en"?"CURRENT PATH: ":root.lang==="ja"?"現在のパス: ":"현재 경로: ")+value;
+   }else if(action==="view"){
+    if(explorerWindowForMenus)explorerWindowForMenus.classList.toggle("preview-hidden");
+    button.setAttribute("aria-pressed",String(!!(explorerWindowForMenus&&explorerWindowForMenus.classList.contains("preview-hidden"))));
+   }else if(action==="tools"){
+    if(explorerWindowForMenus){explorerWindowForMenus.hidden=false;explorerWindowForMenus.classList.remove("is-minimized","is-closed");}
+    setPath(["WEST_SIBERIA","OMSK","CENTRAL_ARCHIVE"]);
+   }else if(action==="help"){
+    if(explorerGuide){explorerGuide.hidden=!explorerGuide.hidden;if(!explorerGuide.hidden){const heading=document.getElementById("explorerGuideTitle");if(heading)heading.focus?.();}}
+   }
+  });
+ });
+ document.querySelectorAll("[data-taskbar-action]").forEach(button=>button.addEventListener("click",()=>{
+  const win=document.getElementById("explorerWindow"),notice=document.getElementById("explorerRestoreNotice");
+  if(win){win.hidden=false;win.classList.remove("is-minimized","is-closed");}
+  if(notice)notice.hidden=true;
+  if(button.dataset.taskbarAction==="start")setPath([]);
+  else setPath(["WEST_SIBERIA","OMSK","CENTRAL_ARCHIVE"]);
  }));
  document.querySelectorAll("[data-tree-root]").forEach(node=>{
   node.setAttribute("role","button");node.tabIndex=0;
