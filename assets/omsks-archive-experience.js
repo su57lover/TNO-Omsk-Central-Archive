@@ -122,3 +122,51 @@
   });
  }
 })();
+
+/* Make public roster entries and district dossiers open the relevant archive records. */
+(function(){
+ "use strict";
+ const root=document.documentElement;
+ const labels={
+  ko:{personnel:"인물 명부 열람 →",district:"관련 기록 열람 →"},
+  en:{personnel:"OPEN PERSONNEL REGISTER →",district:"OPEN RELATED RECORD →"},
+  ja:{personnel:"人物名簿を開く →",district:"関連記録を開く →"}
+ };
+ const lang=()=>labels[["ko","en","ja"].includes(root.lang)?root.lang:"ko"];
+ const roster=document.querySelector("#people .command-roster .roster-list");
+ if(roster&&!roster.dataset.clickable){
+  roster.dataset.clickable="true";
+  Array.from(roster.children).forEach((entry,index)=>{
+   const button=document.createElement("button");button.type="button";button.className="roster-person";
+   const name=document.createElement("span");while(entry.firstChild)name.appendChild(entry.firstChild);
+   const action=document.createElement("small");action.className="roster-person-action";action.textContent=lang().personnel;
+   button.append(name,action);
+   const strong=name.querySelector("strong");const person=strong?strong.textContent.trim():"";
+   button.setAttribute("aria-label",person+" · "+lang().personnel);
+   button.addEventListener("click",()=>{if(window.openArchiveDocument)window.openArchiveDocument("doc18",button);});
+   entry.replaceWith(button);
+  });
+ }
+ const districtDocs={
+  cityRecordOmsk:"doc4",
+  cityRecordIndustry:"doc14",
+  cityRecordRail:"doc11",
+  cityRecordResidential:"doc12"
+ };
+ Object.entries(districtDocs).forEach(([id,docId])=>{
+  const card=document.getElementById(id);if(!card||card.querySelector(".city-record-open"))return;
+  const button=document.createElement("button");button.type="button";button.className="city-record-open";button.textContent=lang().district;button.dataset.recordId=docId;
+  button.addEventListener("click",()=>{if(window.openArchiveDocument)window.openArchiveDocument(docId,button);});
+  card.appendChild(button);
+ });
+ function refreshLabels(){
+  document.querySelectorAll(".roster-person-action").forEach(el=>el.textContent=lang().personnel);
+  document.querySelectorAll(".roster-person").forEach(button=>{
+   const person=button.querySelector("strong")?.textContent.trim()||"";
+   button.setAttribute("aria-label",person+" · "+lang().personnel);
+  });
+  document.querySelectorAll(".city-record-open").forEach(el=>el.textContent=lang().district);
+ }
+ new MutationObserver(refreshLabels).observe(root,{attributes:true,attributeFilter:["lang"]});
+ refreshLabels();
+})();
