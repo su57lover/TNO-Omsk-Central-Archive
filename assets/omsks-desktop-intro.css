@@ -204,3 +204,160 @@ body:after{opacity:.045!important;background:repeating-linear-gradient(to bottom
 #boot .taskbar-running{font-family:"Courier New","Noto Sans KR",monospace;font-size:9px}
 #boot .explorer-menubar,#boot .file-area-heading,#boot .explorer-preview dt,#boot .explorer-preview dd,#boot .file-area-footer,#boot .explorer-statusbar{font-family:"Courier New","Noto Sans KR",monospace}
 #boot .explorer-menubar,#boot .file-area-heading,#boot .explorer-preview dt,#boot .explorer-preview dd{letter-spacing:.025em}
+
+/* Omsk workstation usability pass: explain the route and keep the action visible. */
+#boot .explorer-guide{
+ display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:11px;
+ margin:2px 0 12px;padding:12px 13px;
+ border:1px solid #c8b99d;border-left:3px solid #94444a;
+ background:linear-gradient(110deg,#f0ede3 0%,#e8e8df 58%,#f3f0e7 100%);
+ box-shadow:0 4px 12px rgba(45,54,48,.08),inset 0 1px rgba(255,255,255,.85);
+ color:#344447;
+}
+#boot .explorer-guide-step{
+ display:grid;place-items:center;width:30px;height:30px;
+ border:1px solid #b9a888;background:linear-gradient(145deg,#fffdf5,#e5ddc9);
+ color:#8a4548;font:700 13px "Courier New",monospace;
+ box-shadow:0 2px 4px rgba(50,50,40,.1);
+}
+#boot .explorer-guide-copy{display:grid;gap:4px;min-width:0}
+#boot .explorer-guide-copy strong{color:#283a3e;font-size:12px;line-height:1.45}
+#boot .explorer-guide-copy small{color:#687775;font-size:10px;line-height:1.55}
+#boot .explorer-guide-copy b{color:#8b5b50;font:700 8px "Courier New",monospace;letter-spacing:.08em}
+#boot .explorer-guide-open{
+ min-height:38px;padding:8px 13px;border:1px solid #7b4748;
+ background:linear-gradient(180deg,#8b5655,#674044);color:#fff8eb;
+ box-shadow:0 2px 0 #493338,0 5px 12px rgba(66,38,37,.15);
+ font:700 10px Arial,"Noto Sans KR",sans-serif;cursor:pointer;
+ transition:transform .16s,filter .16s,box-shadow .16s;
+}
+#boot .explorer-guide-open:hover{filter:brightness(1.12);transform:translateY(-1px)}
+#boot .explorer-guide-open:active{transform:translateY(1px);box-shadow:0 1px 0 #493338}
+#boot .explorer-guide-open:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.5);transform:none}
+#boot .toolbar-arrow{font:16px Arial,sans-serif;cursor:pointer}
+#boot .toolbar-arrow:disabled{opacity:.38;cursor:not-allowed}
+#boot .toolbar-go{border:1px solid #a6b2b0;cursor:pointer;font:10px Arial,sans-serif}
+#boot .toolbar-go:hover{background:#d9e1da}
+#boot .tree-item[data-tree]{cursor:pointer}
+#boot .tree-item[data-tree]:hover{background:#dfe7e1}
+#boot .tree-item[data-tree]:focus-visible{outline:2px solid #708f8c;outline-offset:-2px}
+#boot .file-area-footer{color:#63736e}
+#boot .archive-file{color:#43504e}
+#boot .archive-file .file-name small{color:#667570}
+
+/* Use a flow layout on tablets so the preview panel and open action cannot disappear. */
+@media(max-width:900px){
+ #boot{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain}
+ #boot .desktop-shell{height:auto;min-height:100svh;overflow:visible}
+ #boot .desktop-workspace{
+  height:auto;min-height:0;overflow:visible;padding:14px 12px 12px;
+  display:flex;flex-direction:column;gap:13px;
+ }
+ #boot .desktop-icons{
+  position:relative;top:auto;left:auto;width:auto;margin:0;
+  display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:9px 15px;
+ }
+ #boot .desktop-icon{width:64px;gap:4px;font-size:9px}
+ #boot .desktop-icon-art{width:34px;height:31px;font-size:19px}
+ #boot .explorer-window{width:100%;min-width:0;margin:0}
+ #boot .explorer-body{grid-template-columns:150px minmax(0,1fr);min-height:0}
+ #boot .explorer-preview{
+  display:grid!important;grid-column:1/-1;
+  grid-template-columns:54px minmax(0,1fr) minmax(185px,.78fr);
+  grid-template-rows:auto auto auto;align-items:center;gap:5px 12px;
+  padding:12px 14px;background:linear-gradient(145deg,#f2f3ed,#e7ebe5);
+  border-top:1px solid #c8d0cb;border-left:0;
+ }
+ #boot .explorer-preview .preview-heading{grid-column:1/-1;padding-bottom:2px}
+ #boot .explorer-preview .preview-file-icon{grid-column:1;grid-row:2/4;width:48px;height:52px;margin:0}
+ #boot .explorer-preview>strong{grid-column:2;grid-row:2;align-self:end}
+ #boot .explorer-preview .preview-type{grid-column:2;grid-row:3;align-self:start}
+ #boot .explorer-preview .preview-rule{display:none}
+ #boot .explorer-preview dl{
+  grid-column:3;grid-row:2/4;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 9px;
+  margin:0;width:100%;
+ }
+ #boot .explorer-preview dt{font-size:7px}
+ #boot .explorer-preview dd{font-size:9px;margin:0 0 3px;overflow-wrap:anywhere}
+ #boot .explorer-preview .boot-btn{grid-column:3;grid-row:4;margin:2px 0 0;min-height:34px}
+ #boot .explorer-preview .master-audio-toggle{grid-column:2;grid-row:4;margin:2px 0 0}
+ #boot .desktop-notice{position:relative;left:auto;bottom:auto;width:auto;margin:0}
+ #boot .desktop-taskbar{position:relative;left:auto;right:auto;bottom:auto;width:100%;height:34px}
+ #boot .boot-skip{position:fixed;top:42px;right:10px;bottom:auto;z-index:120}
+ #boot .file-loading{position:fixed}
+}
+@media(max-width:620px){
+ #boot .desktop-topbar{height:31px;padding:0 9px;font-size:7px;letter-spacing:.06em}
+ #boot .desktop-top-status{font-size:7px;letter-spacing:0}
+ #boot .desktop-workspace{padding:11px 8px 10px;gap:10px}
+ #boot .desktop-icons{gap:7px;justify-content:flex-start}
+ #boot .desktop-icon{width:55px;font-size:8px}
+ #boot .desktop-icon-art{width:30px;height:27px;font-size:16px}
+ #boot .explorer-window{width:100%;margin:0}
+ #boot .explorer-titlebar{height:35px}
+ #boot .explorer-menubar{height:25px;gap:12px;padding:0 8px;font-size:8px}
+ #boot .explorer-toolbar{height:38px;gap:5px;padding:0 7px}
+ #boot .explorer-toolbar .path-label,
+ #boot .explorer-toolbar .toolbar-divider{display:none}
+ #boot .explorer-path{font-size:8px}
+ #boot .explorer-body{display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
+ #boot .explorer-sidebar{display:none}
+ #boot .explorer-file-area{padding:9px 7px 10px;border-top:0}
+ #boot .explorer-guide{
+  grid-template-columns:25px minmax(0,1fr);gap:7px;
+  margin-bottom:9px;padding:9px 8px;
+ }
+ #boot .explorer-guide-step{width:24px;height:25px;font-size:11px}
+ #boot .explorer-guide-copy strong{font-size:10px}
+ #boot .explorer-guide-copy small{font-size:9px}
+ #boot .explorer-guide-copy b{font-size:7px}
+ #boot .explorer-guide-open{grid-column:1/-1;width:100%;min-height:40px;font-size:11px}
+ #boot .file-area-heading,#boot .archive-file{grid-template-columns:minmax(0,1fr) 54px 38px;gap:4px}
+ #boot .file-area-heading span:nth-child(2),
+ #boot .archive-file>span:nth-child(2){display:none}
+ #boot .file-area-heading span:last-child,
+ #boot .archive-file>span:last-child{display:none}
+ #boot .archive-file{min-height:46px;padding:5px 5px}
+ #boot .file-name{gap:7px}
+ #boot .file-name b{font-size:9px}
+ #boot .file-name small{font-size:7px}
+ #boot .file-document-icon{flex-basis:24px;height:28px;font-size:14px}
+ #boot .archive-file>span:nth-child(3){font-size:8px}
+ #boot .file-area-footer{margin-top:8px;font-size:7px;line-height:1.45;letter-spacing:.02em}
+ #boot .explorer-preview{
+  grid-template-columns:42px minmax(0,1fr);
+  grid-template-rows:auto auto auto auto;gap:4px 9px;padding:10px 9px;
+ }
+ #boot .explorer-preview .preview-heading{grid-column:1/-1}
+ #boot .explorer-preview .preview-file-icon{grid-column:1;grid-row:2/4;width:38px;height:43px;font-size:10px}
+ #boot .explorer-preview>strong{grid-column:2;grid-row:2;font-size:10px}
+ #boot .explorer-preview .preview-type{grid-column:2;grid-row:3;font-size:9px}
+ #boot .explorer-preview dl{grid-column:1/-1;grid-row:4;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 6px}
+ #boot .explorer-preview dt{font-size:6px;letter-spacing:0}
+ #boot .explorer-preview dd{font-size:8px;line-height:1.35}
+ #boot .explorer-preview .boot-btn{display:none!important}
+ #boot .explorer-preview .master-audio-toggle{grid-column:1/-1;grid-row:5;min-height:32px}
+ #boot .explorer-statusbar{height:25px;font-size:7px}
+ #boot .explorer-statusbar span:nth-child(2){display:none}
+ #boot .desktop-notice{padding:9px 10px}
+ #boot .desktop-notice .boot-copy{font-size:8px;line-height:1.48}
+ #boot .desktop-notice .boot-copy p{margin:3px 0}
+ #boot .desktop-notice .boot-logo{width:30px!important;height:26px!important}
+ #boot .desktop-taskbar{height:31px;gap:6px;padding:0 6px}
+ #boot .taskbar-start{height:23px;padding:0 6px;font-size:7px}
+ #boot .taskbar-running{flex:1;min-width:0;height:22px;padding:0 7px;font-size:7px}
+ #boot .taskbar-clock{font-size:7px;gap:3px}
+ #boot .taskbar-clock span{display:none}
+ #boot .boot-skip{top:37px;right:7px;padding:6px 8px;font-size:7px}
+ #boot .file-loading{width:min(360px,calc(100% - 24px));padding:19px 17px}
+}
+@media(max-height:680px){
+ #boot{overflow-y:auto!important}
+ #boot .desktop-shell{height:auto;min-height:100svh;overflow:visible}
+ #boot .desktop-workspace{height:auto;min-height:0;overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){
+ #boot .explorer-guide-open{transition:none!important}
+ #boot .explorer-guide-open:hover{transform:none!important}
+}
