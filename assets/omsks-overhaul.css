@@ -500,7 +500,7 @@ main>.section:last-child{margin-bottom:0}
 #backToTop{border:1px solid rgba(190,157,108,.55)!important;background:rgba(12,15,15,.92)!important;color:#d7c095!important;backdrop-filter:blur(8px)}
 /* Motion is restrained and never blocks reading */
 .motion-item{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.72,.18,1)!important}
-.motion-item:not(.is-visible){opacity:0;transform:translateY(18px)}
+.motion-item:not(.is-visible){opacity:1;filter:none;transform:translateY(18px)}
 .motion-item.is-visible{opacity:1;transform:none}
 .card:hover,.archive-item:hover,.quick-links button:hover{transform:translateY(-3px)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #d7b879!important;outline-offset:3px!important}
@@ -570,8 +570,8 @@ main>.section:not(#home):after{
  }
 }
 @keyframes oaViewReveal{
- from{opacity:.08;transform:translate3d(0,30px,0) scale(.992);filter:blur(3px)}
- to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+ from{opacity:1;transform:translate3d(0,16px,0) scale(.998);filter:none}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:none}
 }
 /* Give the archive terminal a quiet live-system pulse, not a flashy neon effect. */
 .oa-terminal-meter i{
