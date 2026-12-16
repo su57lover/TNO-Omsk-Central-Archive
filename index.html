@@ -968,6 +968,43 @@ body.omsks-train-shake main>section{animation:omsksTrainShake .11s linear 17}
 @media(max-width:620px){.rail-pass-trigger{font-size:7px;padding:9px 8px}.rail-pass-trigger i{width:100%}#omsksTrainPass .cars{width:82vw;height:430vh}}
 @media(prefers-reduced-motion:reduce){#omsksTrainPass{display:none!important}body.omsks-train-shake main>section{animation:none!important}}
 </style>
+<style id="omsks-train-pass-correction">
+/* Clear modern freight consist, using NUMBERED's vertical pass direction and scale. */
+#omsksTrainPass{position:fixed;inset:0;z-index:48;overflow:hidden;pointer-events:none;visibility:hidden;isolation:isolate}
+#omsksTrainPass.go{visibility:visible}
+#omsksTrainPass .approach-glow{position:absolute;left:50%;top:-12vh;width:115vw;height:42vh;transform:translateX(-50%);opacity:0;background:radial-gradient(ellipse at 50% 100%,rgba(196,164,111,.28),transparent 68%);filter:blur(12px)}
+#omsksTrainPass.go .approach-glow{animation:omsksApproach .95s ease-out both}
+#omsksTrainPass .cars{position:absolute;left:50%;top:0;width:min(62vw,370px);height:430vh;transform:translate(-50%,-442vh);background:
+ linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.08) 11%,rgba(177,187,178,.12) 49%,rgba(0,0,0,.08) 89%,rgba(0,0,0,.76)),
+ repeating-linear-gradient(90deg,transparent 0 9px,rgba(215,205,183,.18) 10px 11px,transparent 12px 24px),
+ repeating-linear-gradient(180deg,#30383a 0 53vh,#11191b 53vh 56vh);
+ border-left:1px solid rgba(202,174,127,.56);border-right:1px solid rgba(202,174,127,.56);
+ box-shadow:0 0 78px 34px rgba(0,0,0,.72),inset 0 0 28px rgba(0,0,0,.68)}
+#omsksTrainPass .cars:before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(180deg,transparent 0 52vh,rgba(190,65,72,.48) 52.2vh 52.45vh,transparent 52.7vh 56vh),
+ repeating-linear-gradient(90deg,transparent 0 17%,rgba(0,0,0,.48) 17.4% 18.1%,transparent 18.5% 81%,rgba(0,0,0,.48) 81.4% 82%,transparent 82.5%)}
+#omsksTrainPass .cars:after{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(180deg,transparent 0 49vh,rgba(205,190,160,.24) 49.2vh 49.5vh,transparent 49.8vh 56vh),
+ linear-gradient(90deg,rgba(0,0,0,.36),transparent 28% 72%,rgba(0,0,0,.36))}
+#omsksTrainPass .freight-engine{position:absolute;left:0;right:0;bottom:0;height:56vh;display:block;background:
+ linear-gradient(90deg,#111719 0 12%,#374143 13% 87%,#111719 88%),
+ linear-gradient(180deg,#58615e,#293336 45%,#141b1d);border-top:3px solid #a18b66;box-shadow:inset 0 0 24px #080c0d}
+#omsksTrainPass .freight-engine:before{content:"";position:absolute;left:18%;right:18%;top:12%;height:25%;background:linear-gradient(180deg,#596d70,#202a2d);border:1px solid rgba(205,190,160,.6);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+#omsksTrainPass .freight-engine:after{content:"";position:absolute;left:22%;right:22%;top:4%;height:5px;background:linear-gradient(90deg,transparent,#d6c08e 18%,#d6c08e 82%,transparent);box-shadow:0 0 14px rgba(214,192,142,.55)}
+#omsksTrainPass .freight-engine i{position:absolute;left:12%;right:12%;bottom:14%;height:7px;background:repeating-linear-gradient(90deg,#090d0e 0 12px,#626b68 13px 18px);border-radius:2px}
+#omsksTrainPass .freight-engine b{position:absolute;left:18%;right:18%;bottom:27%;height:4px;background:#a64245;box-shadow:0 0 9px rgba(166,66,69,.4)}
+#omsksTrainPass.go .cars{animation:omsksTrainPass 2.45s cubic-bezier(.5,.05,.4,1) both}
+body.omsks-train-shake main>section{animation:omsksTrainShake .11s linear 11}
+@keyframes omsksTrainPass{from{transform:translate(-50%,-442vh)}to{transform:translate(-50%,108vh)}}
+@keyframes omsksApproach{0%{opacity:0;transform:translate(-50%,-8vh)}55%{opacity:.9}100%{opacity:0;transform:translate(-50%,28vh)}}
+@keyframes omsksTrainShake{0%,100%{translate:0 0}25%{translate:1px -.7px}50%{translate:-.8px .9px}75%{translate:.8px .7px}}
+.rail-pass-trigger{transition:border-color .5s,background .5s,box-shadow .5s}
+.rail-pass-trigger.rail-warning{border-color:rgba(198,167,106,.7);background:linear-gradient(90deg,rgba(12,15,16,.82),rgba(67,42,32,.3),rgba(12,15,16,.82));box-shadow:0 0 22px rgba(198,167,106,.08)}
+.archive-boot-status{display:none!important}
+body.archive-entered .archive-boot-status,body.archive-entered #fileLoading{display:none!important;visibility:hidden!important;opacity:0!important}
+@media(max-width:620px){#omsksTrainPass .cars{width:82vw;height:430vh}.rail-pass-trigger{font-size:7px;padding:9px 8px}}
+@media(prefers-reduced-motion:reduce){#omsksTrainPass{display:none!important}body.omsks-train-shake main>section{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="boot" id="boot" aria-label="Archive workstation">
@@ -2206,15 +2243,7 @@ window.archiveDocuments=archiveDocuments;
 <script id="omsks-cinematic-script">
 (function(){
 "use strict";
-const bootInner=document.querySelector(".boot-inner");
-if(bootInner&&!bootInner.querySelector(".archive-boot-status")){
- const status=document.createElement("div");
- status.className="archive-boot-status";
- status.setAttribute("aria-label","기록망 가동 상태");
- status.innerHTML='<div class="archive-boot-status-head"><span>ARCHIVE NETWORK / SYSTEM CHECK</span><b>ONLINE</b></div><div class="archive-boot-lines"><span>INDEXING CENTRAL RECORDS</span><span>VERIFYING PUBLIC DOCUMENTS</span><span>ESTABLISHING OMSK CONNECTION</span></div><div class="archive-boot-meter"><i></i></div>';
- const actions=bootInner.querySelector(".boot-actions");
- bootInner.insertBefore(status,actions||null);
-}
+/* Boot status panel removed: it duplicated the loading window and covered the hero. */
 const progress=document.createElement("div");
 progress.id="archiveReadingProgress";
 progress.setAttribute("aria-hidden","true");
@@ -2574,9 +2603,31 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
   <script src="assets/omsks-numbered-motion.js?v=20261215-1" defer></script>
   <script src="assets/omsks-archive-experience.js?v=20261215-2" defer></script>
 <script id="omsks-train-pass-controller">
-(()=>{const trigger=document.getElementById("railInterlude");if(!trigger)return;const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce)return;
-const pass=document.createElement("div");pass.id="omsksTrainPass";pass.setAttribute("aria-hidden","true");pass.innerHTML='<div class="glow"></div><div class="cars"></div>';document.body.appendChild(pass);
-let played=false;const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting&&!played){played=true;observer.disconnect();pass.classList.add("go");document.body.classList.add("omsks-train-shake");window.setTimeout(()=>document.body.classList.remove("omsks-train-shake"),1850);window.setTimeout(()=>{pass.classList.remove("go");},2650);}}},{threshold:.45});observer.observe(trigger);
+(()=> {
+ const trigger=document.getElementById("railInterlude");
+ if(!trigger||!("IntersectionObserver" in window))return;
+ const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce)return;
+ const pass=document.createElement("div");
+ pass.id="omsksTrainPass";pass.setAttribute("aria-hidden","true");
+ pass.innerHTML='<div class="approach-glow"></div><div class="cars"><span class="freight-engine"><i></i><b></b></span></div>';
+ document.body.appendChild(pass);
+ let played=false,timer=0;
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(entry.isIntersecting&&!played){
+    played=true;observer.disconnect();
+    trigger.classList.add("rail-warning");
+    timer=window.setTimeout(()=>{
+     pass.classList.add("go");
+     document.body.classList.add("omsks-train-shake");
+     window.setTimeout(()=>document.body.classList.remove("omsks-train-shake"),1250);
+     window.setTimeout(()=>{pass.classList.remove("go");trigger.classList.remove("rail-warning");},2850);
+    },950);
+   }
+  }
+ },{threshold:.18,rootMargin:"0px 0px -18% 0px"});
+ observer.observe(trigger);
 })();
 </script>
 </body>
