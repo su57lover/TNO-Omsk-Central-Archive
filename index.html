@@ -937,27 +937,36 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
   <link rel="stylesheet" href="assets/omsks-archive-experience.css?v=20261215-2">
   <link rel="stylesheet" href="assets/omsks-session-sequence.css?v=20261216-2">
   <meta name="color-scheme" content="dark">
-<style id="rail-interlude-style">
-.rail-interlude{position:relative;margin:clamp(24px,4vw,42px) 0;padding:13px 0 11px;border-top:1px solid rgba(190,65,72,.35);border-bottom:1px solid rgba(190,65,72,.25);overflow:hidden;background:linear-gradient(90deg,rgba(9,13,15,.2),rgba(9,13,15,.78) 20%,rgba(9,13,15,.78) 80%,rgba(9,13,15,.2));}
-.rail-interlude-head,.rail-interlude-foot{display:flex;justify-content:space-between;gap:12px;padding:0 14px;color:#b9a477;font:9px/1.5 var(--pixel-font,monospace);letter-spacing:.12em}
-.rail-interlude-foot{color:#74817e;font-size:8px;margin-top:5px}
-.rail-landscape{height:clamp(94px,16vw,148px);position:relative;overflow:hidden;background:linear-gradient(180deg,#10191c 0%,#1c292b 56%,#11191a 57%,#080d0f 100%);isolation:isolate}
-.rail-horizon{position:absolute;inset:0;background:linear-gradient(165deg,transparent 30%,rgba(169,181,166,.08) 31%,transparent 48%),radial-gradient(ellipse at 70% 45%,rgba(180,74,68,.16),transparent 45%);}
-.rail-signal{position:absolute;right:13%;top:18%;height:52%;width:2px;background:#8e9a8e;opacity:.65}.rail-signal:before{content:"";position:absolute;top:0;left:-4px;width:10px;height:7px;background:#b7484e;box-shadow:0 0 12px #b7484e}
-.rail-track{position:absolute;left:-5%;right:-5%;bottom:18%;height:17px;border-top:2px solid #8d8878;border-bottom:2px solid #8d8878;transform:perspective(100px) rotateX(18deg);opacity:.8}
-.rail-track i{position:absolute;inset:3px 0;background:repeating-linear-gradient(90deg,#8a8170 0 2px,transparent 2px 18px)}
-.rail-train{position:absolute;left:-62%;bottom:29%;height:43%;width:58%;display:flex;align-items:stretch;gap:3px;filter:drop-shadow(0 5px 5px rgba(0,0,0,.55));}
-.rail-engine,.rail-car{position:relative;display:block;background:linear-gradient(180deg,#59615d,#283536 42%,#151e20);border:1px solid rgba(189,174,140,.5);border-radius:3px 3px 1px 1px;flex:1}
-.rail-engine{flex:1.25;background:linear-gradient(180deg,#79514b,#3d2929 48%,#171d1d)}
-.rail-engine:before,.rail-car:before{content:"";position:absolute;left:8%;right:8%;top:16%;height:34%;background:repeating-linear-gradient(90deg,rgba(206,187,145,.55) 0 2px,transparent 2px 13px);border-bottom:1px solid rgba(206,187,145,.35)}
-.rail-engine:after{content:"";position:absolute;right:-7px;bottom:0;width:8px;height:8px;border-radius:50%;background:#090d0e;box-shadow:-24px 0 #090d0e}
-.rail-snow{position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(180deg,rgba(179,190,181,.12),rgba(179,190,181,.02))}
-.rail-interlude.is-passing .rail-train{animation:railPass 5.2s cubic-bezier(.22,.65,.25,1) both}
-.rail-interlude.is-passing .rail-landscape:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(196,173,128,.12),transparent);animation:railLight 5.2s ease both;pointer-events:none}
-@keyframes railPass{0%{transform:translateX(0)}12%{transform:translateX(0)}82%{transform:translateX(230%)}100%{transform:translateX(230%)}}
-@keyframes railLight{0%,100%{opacity:0}28%,68%{opacity:1}}
-@media(max-width:600px){.rail-interlude{margin:22px 0}.rail-interlude-head,.rail-interlude-foot{font-size:7px;padding-inline:8px}.rail-train{width:76%;left:-82%}}
-@media(prefers-reduced-motion:reduce){.rail-interlude.is-passing .rail-train,.rail-interlude.is-passing .rail-landscape:after{animation:none!important}.rail-train{left:22%;transform:none}}
+<style id="omsks-train-pass-style">
+/* NUMBERED-inspired vertical train pass: a long freight consist crosses the viewport. */
+.rail-pass-trigger{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:clamp(20px,3vw,34px) 0;padding:10px 12px;border-top:1px solid rgba(190,65,72,.32);border-bottom:1px solid rgba(190,65,72,.24);background:linear-gradient(90deg,rgba(12,15,16,.5),rgba(12,15,16,.18));color:#b9a477;font:8px/1.5 var(--pixel-font,monospace);letter-spacing:.1em}
+.rail-pass-trigger b{color:#d5c7a9;font-weight:500}.rail-pass-trigger i{color:#8c7770;font-style:normal}
+#omsksTrainPass{position:fixed;inset:0;z-index:48;overflow:hidden;pointer-events:none;visibility:hidden}
+#omsksTrainPass.go{visibility:visible}
+#omsksTrainPass .glow{position:absolute;left:50%;top:0;width:150vw;height:72vh;transform:translate(-50%,-82vh);background:radial-gradient(ellipse 44% 62% at 50% 100%,rgba(210,177,126,.38),rgba(210,177,126,0) 72%);filter:blur(8px)}
+#omsksTrainPass .cars{position:absolute;left:50%;top:0;width:min(72vw,430px);height:430vh;transform:translate(-50%,-440vh);background:
+ linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.08) 13%,rgba(205,185,147,.12) 49%,rgba(0,0,0,.08) 87%,rgba(0,0,0,.78)),
+ repeating-linear-gradient(90deg,transparent 0 8px,rgba(220,201,162,.1) 9px 10px,transparent 11px 22px),
+ repeating-linear-gradient(180deg,#302b27 0 calc(56vh - 13px),#090d0e calc(56vh - 13px) 56vh);
+ border-left:1px solid rgba(202,174,127,.48);border-right:1px solid rgba(202,174,127,.48);
+ box-shadow:0 0 80px 34px rgba(0,0,0,.72),inset 0 0 28px rgba(0,0,0,.65)}
+#omsksTrainPass .cars:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 calc(56vh - 40px),rgba(190,65,72,.38) calc(56vh - 40px) calc(56vh - 37px),transparent calc(56vh - 36px) 56vh),repeating-linear-gradient(90deg,transparent 0 18%,rgba(0,0,0,.3) 18.3% 18.8%,transparent 19% 81%,rgba(0,0,0,.3) 81.2% 81.8%,transparent 82%)}
+#omsksTrainPass .cars:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 calc(56vh - 76px),rgba(197,175,138,.2) calc(56vh - 75px) calc(56vh - 72px),transparent calc(56vh - 71px) 56vh),linear-gradient(90deg,rgba(0,0,0,.42),transparent 30% 70%,rgba(0,0,0,.42))}
+#omsksTrainPass.go .cars{animation:omsksTrainPass 2.5s cubic-bezier(.5,.05,.4,1) both}
+#omsksTrainPass.go .glow{animation:omsksTrainGlow 2.5s ease-out both}
+@keyframes omsksTrainPass{from{transform:translate(-50%,-440vh)}to{transform:translate(-50%,108vh)}}
+@keyframes omsksTrainGlow{0%{transform:translate(-50%,-82vh);opacity:0}12%{opacity:1}42%{transform:translate(-50%,38vh);opacity:.8}74%,100%{transform:translate(-50%,112vh);opacity:0}}
+body.omsks-train-shake main>section{animation:omsksTrainShake .11s linear 17}
+@keyframes omsksTrainShake{0%,100%{translate:0 0}25%{translate:1.2px -1px}50%{translate:-1px 1.2px}75%{translate:1px 1px}}
+/* Keep only one reading indicator; move attention away from the right edge. */
+#omsks-vertical-rail{display:none!important}
+#readingProgress{display:none!important}
+#archiveReadingProgress{top:0;left:0;right:0;width:100%;height:3px;z-index:151;background:rgba(198,167,106,.12)}
+#archiveReadingProgress i{background:linear-gradient(90deg,#8f2732,#c6a76a);box-shadow:0 0 7px rgba(198,167,106,.28)}
+.archive-boot-status{display:none!important}
+.boot.done .file-loading{display:none!important}
+@media(max-width:620px){.rail-pass-trigger{font-size:7px;padding:9px 8px}.rail-pass-trigger i{width:100%}#omsksTrainPass .cars{width:82vw;height:430vh}}
+@media(prefers-reduced-motion:reduce){#omsksTrainPass{display:none!important}body.omsks-train-shake main>section{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1259,15 +1268,8 @@ body[data-archive-time="day"] .omsks-city-canvas{filter:saturate(.82) brightness
    <article class="panel city-record" id="cityRecordOmsk"><div class="record-meta">DISTRICT FILE 01 · CAPITAL REGION</div><h2 data-i18n="cityOmskTitle">중앙 행정구 — 옴스크</h2><p data-i18n="cityOmskDesc">국가 행정과 군 지휘 체계가 집중된 중심 도시. 철도와 산업 시설, 관청 구역이 도시 기능을 지탱한다. 시민 생활은 배급 일정과 통행 규정, 공공기관의 운영 지침에 직접적인 영향을 받는다.</p><div class="city-data"><span>STATUS <b data-i18n="cityOmskStatus">중앙 통제</b></span><span>PRIORITY <b data-i18n="cityOmskPriority">행정·산업</b></span></div></article>
    <article class="panel city-record" id="cityRecordIndustry"><div class="record-meta">DISTRICT FILE 02 · INDUSTRIAL ZONE</div><h2 data-i18n="cityIndustryTitle">산업 생산 구역 — 칼라친스크 · 나지바옙스크</h2><p data-i18n="cityIndustryDesc">공장과 정비 시설, 물류 창고가 연결된 생산 권역. 작업 교대와 원자재 배정은 중앙 계획에 따라 조정된다. 생산 보고서에는 완제품뿐 아니라 설비 가동률과 수송 지연도 기록한다.</p><div class="city-data"><span>STATUS <b data-i18n="cityIndustryStatus">계획 생산</b></span><span>PRIORITY <b data-i18n="cityIndustryPriority">전략 산업</b></span></div></article>
    <article class="panel city-record" id="cityRecordRail"><div class="record-meta">DISTRICT FILE 03 · TRANSPORT CORRIDOR</div><h2 data-i18n="cityRailTitle">철도·수송 회랑 — 이실쿨 · 칼라친스크</h2><p data-i18n="cityRailDesc">철도망은 도시와 생산 구역을 잇는 수송의 중추다. 운행 변경은 관련 기관의 공고로 전달하며, 민간 승객에게는 변경된 시간표와 이용 제한을 별도로 고지한다.</p><div class="city-data"><span>STATUS <b data-i18n="cityRailStatus">운송 우선</b></span><span>PRIORITY <b data-i18n="cityRailPriority">물류·연결</b></span></div></article>
-   <div class="rail-interlude" id="railInterlude" aria-label="Freight train passing through the transport corridor">
-    <div class="rail-interlude-head"><span>TRANSPORT CORRIDOR / LIVE PASSAGE</span><span>TRN-044</span></div>
-    <div class="rail-landscape" aria-hidden="true">
-     <div class="rail-horizon"></div><div class="rail-signal"></div>
-     <div class="rail-track"><i></i><i></i></div>
-     <div class="rail-train"><span class="rail-engine"></span><span class="rail-car"></span><span class="rail-car"></span><span class="rail-car"></span></div>
-     <div class="rail-snow"></div>
-    </div>
-    <div class="rail-interlude-foot"><span>WEST SIBERIAN RAIL NETWORK</span><span>PASSAGE RECORDED · ROUTINE SERVICE</span></div>
+   <div class="rail-pass-trigger" id="railInterlude" aria-label="Rail transport corridor">
+    <span>WEST SIBERIAN RAIL NETWORK</span><b>FREIGHT TRANSIT / OMSK DIVISION</b><i>ROUTINE MOVEMENT</i>
    </div>
    <article class="panel city-record" id="cityRecordResidential"><div class="record-meta">DISTRICT FILE 04 · CIVILIAN QUARTERS</div><h2 data-i18n="cityResidentialTitle">주거 구역 — 타라 · 튜칼린스크 · 체를락</h2><p data-i18n="cityResidentialDesc">주요 현안은 난방, 식량 배급, 의료 접근성, 겨울철 도로 관리다. 구 행정소는 민원과 배급 공지를 유지하고, 반복되는 공급 문제는 월간 보고서에 별도 기재한다.</p><div class="city-data"><span>STATUS <b data-i18n="cityResidentialStatus">민간 생활</b></span><span>PRIORITY <b data-i18n="cityResidentialPriority">난방·배급</b></span></div></article>
   </div>
@@ -2571,8 +2573,11 @@ document.querySelectorAll(".quick-links [data-page],nav [data-page]").forEach(fu
   <script src="assets/omsks-scroll-cinematic.js?v=20261215-5" defer></script>
   <script src="assets/omsks-numbered-motion.js?v=20261215-1" defer></script>
   <script src="assets/omsks-archive-experience.js?v=20261215-2" defer></script>
-<script id="rail-interlude-controller">
-(()=>{const el=document.getElementById("railInterlude");if(!el||!("IntersectionObserver"in window))return;let played=false;const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting&&!played){played=true;el.classList.add("is-passing");observer.disconnect();}}},{threshold:.48});observer.observe(el);})();
+<script id="omsks-train-pass-controller">
+(()=>{const trigger=document.getElementById("railInterlude");if(!trigger)return;const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce)return;
+const pass=document.createElement("div");pass.id="omsksTrainPass";pass.setAttribute("aria-hidden","true");pass.innerHTML='<div class="glow"></div><div class="cars"></div>';document.body.appendChild(pass);
+let played=false;const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting&&!played){played=true;observer.disconnect();pass.classList.add("go");document.body.classList.add("omsks-train-shake");window.setTimeout(()=>document.body.classList.remove("omsks-train-shake"),1850);window.setTimeout(()=>{pass.classList.remove("go");},2650);}}},{threshold:.45});observer.observe(trigger);
+})();
 </script>
 </body>
 </html>
